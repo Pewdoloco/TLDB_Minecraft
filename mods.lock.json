@@ -205,6 +205,189 @@
    "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/lefqbuOP/Structory_Towers_1.21.x_v1.0.15.jar",
    "sha512": "4068a07e0b6b21da6f77b65ac731e01c920f0269830c5bdf4b27b5d8f5a384f170781123feaed83aff05fcd94738aa6e8c29ef1d01c2c9c5cc87c3b4ac52903a",
    "requires": []
+  },
+  "enhanced-ai": {
+   "version": "4.2.4.0",
+   "file": "enhancedai-4.2.4.0.jar",
+   "url": "https://cdn.modrinth.com/data/TDdoftI1/versions/hhprRtJq/enhancedai-4.2.4.0.jar",
+   "sha512": "deaacf0382abd9fd4bf2fb396bf063b2abec676ffd6408063c7377822c19f1d33d49b644e522530002f2b872f8f3eb09ad88c1d1a4bd1664942d711bf2f2f8d4",
+   "requires": [
+    "USZyvOJq"
+   ]
+  },
+  "insanelib": {
+   "version": "2.4.33.1",
+   "file": "insanelib-2.4.33.1.jar",
+   "url": "https://cdn.modrinth.com/data/USZyvOJq/versions/2eLMveao/insanelib-2.4.33.1.jar",
+   "sha512": "8927aea553bd0a55c2a97a9148fed199b562e41c76fbe2ec2df2a3d599b81b833fb0056ece2a606628dfdc72e00e548547702390d3cd1ae2ab99081200ffb7f5",
+   "requires": []
+  },
+  "improved-mobs": {
+   "version": "1.21.1-1.16.0.b-neoforge",
+   "file": "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/23MovWyi/versions/bgyn3PYl/improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
+   "sha512": "412a0672ca5e80cf9b7a62dbc0d69c6bee9d33b3a9234cd939c6dc53c43ac647e04afe4801192e4c301708f08c65f9f4da6ef203bab18f6e30bf441f776269eb",
+   "requires": [
+    "P2rffivS"
+   ]
+  },
+  "tenshilib": {
+   "version": "1.21.1-2.3.1-neoforge",
+   "file": "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/P2rffivS/versions/fcNC0Ok0/tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "sha512": "25cea06beb1ee84f70b3d94d5f903e059976de48f4cbcaef2feff88ef5d4c90d9eb4d5acab87db8470d702218d5493a910a5137af8cc0fef17f662e37bace565",
+   "requires": []
+  },
+  "attract-to-sound": {
+   "version": "6.3.8d",
+   "file": "soundattract-6.3.8d.jar",
+   "url": "https://cdn.modrinth.com/data/zZluixcp/versions/gCBXBgLy/soundattract-6.3.8d.jar",
+   "sha512": "a4cff185d36cd4aa00ff507efe3b33b9bf7e5905592fd2189a280f736b7aba60ea2435393edb57d448a8cac4d37ec19353c4e524cd47713e39a1bdbd3f9ec9ec",
+   "requires": []
+  },
+  "stormies-spiders": {
+   "version": "3.3.2-neoforge",
+   "file": "stormiespiders-neoforge-1.21.1-3.3.2.jar",
+   "url": "https://cdn.modrinth.com/data/3dsI6Hle/versions/66uh8Po8/stormiespiders-neoforge-1.21.1-3.3.2.jar",
+   "sha512": "b1ef9743c0a66712d167d8cffb28564c02ac4f4c44f6e7e35807cc2597b47395865bb5e78c9b1acae9a9deb18cfec6188bcd0a3c62679c59010c060bb7b27033",
+   "requires": []
+  },
+  "chunky": {
+   "version": "1.4.23",
+   "file": "Chunky-NeoForge-1.4.23.jar",
+   "url": "https://cdn.modrinth.com/data/fALzjamp/versions/LuFhm4eU/Chunky-NeoForge-1.4.23.jar",
+   "sha512": "2db769dd723f243a21e1881e7c9f825e9c193da6f2bed454b70cb6fa9e51c57f63fdcf017c0657bbd26f7bba30815413e27c74d3c7be0783390a96ee9baa4bf7",
+   "requires": []
+  },
+  "enhanced_hordes": {
+   "version": "2.0",
+   "file": "eh2.0-neoforge1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/WzjqFyWg/versions/ObJh2tRg/eh2.0-neoforge1.21.1.jar",
+   "sha512": "5b0b259d8eafedbb13b30f6d3002091fbbe2967a36fa63a692e7cef9f18f6d51961c91bf30ed70019e27f0cc136f6a9507bd8dbf7de21129d330ddb6040ce727",
+   "requires": []
+  },
+  "in-control": {
+   "version": "1.21-10.3.0",
+   "file": "incontrol-1.21-10.3.0.jar",
+   "url": "https://cdn.modrinth.com/data/KpICtuVx/versions/L0dof2WQ/incontrol-1.21-10.3.0.jar",
+   "sha512": "0ae78ea710f8e88668c88d317d8b5b7d078dc69490707d5f2d7dcc092dee472e050044b3fcb383ef655ca6a93acc019243460d240c8643ac9b1e8048fd2fee4c",
+   "requires": []
+  },
+  "civillis": {
+   "version": "2.0.1-release",
+   "file": "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/Dx2SPPEi/versions/VSlynytd/civillis-neoforge-2.0.1-release%2Bmc1.21.1.jar",
+   "sha512": "e9fe54f0ed70f31ca2f2a4728a4caec61877c290ace284865643a019b03aea4deb1aa5d242d072943b5e4770c616cfcf86d15ab060808c0fbc8cb6cd1e0dfd26",
+   "requires": []
+  },
+  "blood-moon": {
+   "version": "1.3.15+mod",
+   "file": "[1.21.x] Horde Nights v1.3.15.jar",
+   "url": "https://cdn.modrinth.com/data/jGO2ac1X/versions/ZCjTMGZR/%5B1.21.x%5D%20Horde%20Nights%20v1.3.15.jar",
+   "sha512": "9f12ab4603fef0c6a2129a57b2c0ba6411fc7de7f83bcdb42b0816d66e5cdc97bb47d48dc82b5f704b1cc87bb475f2a2ba3bd92dd1fd640e25e1277d82707cfe",
+   "requires": []
+  },
+  "stevesrealisticsleep": {
+   "version": "1.12.1",
+   "file": "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/ZPywkPEo/versions/yyV1Sr0e/stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
+   "sha512": "eb24d71a8303810b9d4e03b15ab419c5885efddc4369da6419cd9f549b5469beb3181b1af62a4fc5b6ee8d5179884b28cb67e484ebce0854d4977f41220f03e0",
+   "requires": []
+  },
+  "hardcore-torches": {
+   "version": "1.21.0-2.7",
+   "file": "hardcore_torches-1.21.0-2.7.jar",
+   "url": "https://cdn.modrinth.com/data/Ru97clEJ/versions/nVvSqFGD/hardcore_torches-1.21.0-2.7.jar",
+   "sha512": "23d59c597bb143b892e1cf27259107671d996475509f3d6017314a57f9b07df5fc6028118b056fcacedfcb0ef7432990723cb644e3c8b46dc2ba5d25a22404f4",
+   "requires": []
+  },
+  "more-darkness": {
+   "version": "2.0.1+1.21.1+neoforge",
+   "file": "more_darkness-neoforge-1.21.1-2.0.1+1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/ghnOnAJe/versions/6jywYHaX/more_darkness-neoforge-1.21.1-2.0.1%2B1.21.1.jar",
+   "sha512": "e08c8e75c249e2c74cc2f223bbd8c89b66270533d1835fc525e5223813009c6ccd406f5b81c0893fa315fdbf60ab2e379ff8fb0f22ffed84f5963776158773d1",
+   "requires": [
+    "1eAoo2KR"
+   ]
+  },
+  "yacl": {
+   "version": "3.8.2+1.21.1-neoforge",
+   "file": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
+   "sha512": "583de19b927ce8050c2b7d5e60b75accc69e325e5aac85c27994c82a9dec2e4e078343fa1d4c3a10d4bd7e0e524e0b3b246a18cf03db01e363a1e6f865adcf48",
+   "requires": []
+  },
+  "hardcore-revival": {
+   "version": "21.1.22+neoforge-1.21.1",
+   "file": "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+   "url": "https://cdn.modrinth.com/data/HqKoXaXz/versions/uz0zlIe3/hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+   "sha512": "5e29cf3d17747e374b373e5430a432e3ae77d3470fad4391d3656238c160d4f574e00db27428ac66c08c4f57b7099fe390e126a1c3fa5e923891f1a958516c9b",
+   "requires": [
+    "MBAkmtvl"
+   ]
+  },
+  "balm": {
+   "version": "21.0.66+neoforge-1.21.1",
+   "file": "balm-neoforge-1.21.1-21.0.66.jar",
+   "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/CquiaiDj/balm-neoforge-1.21.1-21.0.66.jar",
+   "sha512": "0262d51c0e931d10c3dccefb3b5426a1622edecab243d4b15dce07a23309641370184776739765067d292d808242d088c6fbf249762689824eff9ba42c2d1e63",
+   "requires": []
+  },
+  "cloth-config": {
+   "version": "15.0.140+neoforge",
+   "file": "cloth-config-15.0.140-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar",
+   "sha512": "aaf9b010955b8cd294e5a92f069985b18729fd5e2cf22d351f1dff9680f15488688803ec41e77e941cbde130ceb535014ca4c868047d80ab69c2d508e216654d",
+   "requires": []
+  },
+  "cave-dweller-reevolved": {
+   "version": "1.4-rc2",
+   "file": "cave_dweller-1.4-rc2.jar",
+   "url": "https://cdn.modrinth.com/data/82njC4TT/versions/bdzL1Nsp/cave_dweller-1.4-rc2.jar",
+   "sha512": "03eb32133de06dab595320fc0ffb109a8141c173dbcbdb3b4b17b61cf603bada7162c7044d9baa282422401afa7cbf1ccc4373c339965336e6f1ffce97e6dcbf",
+   "requires": [
+    "8BmcQJ2H",
+    "hYykXjDp"
+   ]
+  },
+  "geckolib": {
+   "version": "4.9.3",
+   "file": "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/Grwn5rUB/geckolib-neoforge-1.21.1-4.9.3.jar",
+   "sha512": "8dfa5f8c57224a5e34e5098367ea9819ca6dc9c11357cd3062c16da3455c8bd1a483098af7383debc4b9ce8e4d7ab3fdc799b415644eb829da83eb72a7335dfd",
+   "requires": []
+  },
+  "fzzy-config": {
+   "version": "0.7.7+1.21+neoforge",
+   "file": "fzzy_config-0.7.7+1.21+neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/uG7oHgw6/fzzy_config-0.7.7%2B1.21%2Bneoforge.jar",
+   "sha512": "ef03b411b0e1b241a9952e1a8fdac61979665953eb5f28116aac06530964e7378eb20a78594a47ba4d942c74dfa20d550c292014b5de8e63c42b882a33aef5a5",
+   "requires": [
+    "ordsPcFz"
+   ]
+  },
+  "the-knocker": {
+   "version": "1.5.2",
+   "file": "the_knocker-1.5.2-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/hTju2zcV/versions/JnhR7dWq/the_knocker-1.5.2-neoforge-1.21.1.jar",
+   "sha512": "074df56e2158a39e9c5e1ae91f5809e50495ec8864e74b0f15a834b82c0bcf294da4b689f8fa1f5378a92c85ad5d3bead52aa30359c17a12c26b77ad806252bd",
+   "requires": []
+  },
+  "obsessed": {
+   "version": "1.5.2g",
+   "file": "the_obsessed-1.5.2g-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/e2UrUTKG/versions/rsG7Bv6I/the_obsessed-1.5.2g-neoforge-1.21.1.jar",
+   "sha512": "f72176f1cca7b7e3531662d8e444f6c081531c0a2e3e4c01aeeabcce7ece7b271a43247edb86cd94cb244ddea86e55d902a58e8a87c0cf3678a3c9d119ffce73",
+   "requires": [
+    "8BmcQJ2H"
+   ]
+  },
+  "kotlin-for-forge": {
+   "version": "5.12.0",
+   "file": "kotlinforforge-5.12.0-all.jar",
+   "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/uhJhCT7X/kotlinforforge-5.12.0-all.jar",
+   "sha512": "b8c3942f4d33179edf3f102f3d870b99dd436f8b8236dbbd31aa51b888162c692cfd88927295f24dc8b4375232f4c6c17360c5d6c4823f93cbcd7cf4bdc8bd14",
+   "requires": []
   }
  },
  "deployed": {
@@ -227,18 +410,42 @@
    "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
    "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+   "[1.21.x] Horde Nights v1.3.15.jar",
+   "balm-neoforge-1.21.1-21.0.66.jar",
+   "cave_dweller-1.4-rc2.jar",
+   "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
+   "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
+   "eh2.0-neoforge1.21.1.jar",
+   "enhancedai-4.2.4.0.jar",
    "entityculling-neoforge-1.11.3-mc1.21.1.jar",
    "ferritecore-7.0.3-neoforge.jar",
+   "fzzy_config-0.7.7+1.21+neoforge.jar",
+   "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "hardcore_torches-1.21.0-2.7.jar",
+   "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+   "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
+   "incontrol-1.21-10.3.0.jar",
+   "insanelib-2.4.33.1.jar",
+   "kotlinforforge-5.12.0-all.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
    "lithostitched-1.8.1-neoforge-21.1.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
+   "more_darkness-neoforge-1.21.1-2.0.1+1.21.1.jar",
    "sodium-neoforge-0.8.13+mc1.21.1.jar",
+   "soundattract-6.3.8d.jar",
    "spark-1.10.124-neoforge.jar",
-   "tectonic-3.0.28-neoforge-21.1.jar"
+   "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
+   "stormiespiders-neoforge-1.21.1-3.3.2.jar",
+   "tectonic-3.0.28-neoforge-21.1.jar",
+   "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "the_knocker-1.5.2-neoforge-1.21.1.jar",
+   "the_obsessed-1.5.2g-neoforge-1.21.1.jar",
+   "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar"
   ],
   "server": [
    "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "Chunky-NeoForge-1.4.23.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
@@ -255,13 +462,34 @@
    "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
    "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+   "[1.21.x] Horde Nights v1.3.15.jar",
+   "balm-neoforge-1.21.1-21.0.66.jar",
+   "cave_dweller-1.4-rc2.jar",
+   "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
+   "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
+   "eh2.0-neoforge1.21.1.jar",
+   "enhancedai-4.2.4.0.jar",
    "ferritecore-7.0.3-neoforge.jar",
+   "fzzy_config-0.7.7+1.21+neoforge.jar",
+   "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "hardcore_torches-1.21.0-2.7.jar",
+   "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+   "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
+   "incontrol-1.21-10.3.0.jar",
+   "insanelib-2.4.33.1.jar",
+   "kotlinforforge-5.12.0-all.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
    "lithostitched-1.8.1-neoforge-21.1.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
+   "soundattract-6.3.8d.jar",
    "spark-1.10.124-neoforge.jar",
-   "tectonic-3.0.28-neoforge-21.1.jar"
+   "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
+   "stormiespiders-neoforge-1.21.1-3.3.2.jar",
+   "tectonic-3.0.28-neoforge-21.1.jar",
+   "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "the_knocker-1.5.2-neoforge-1.21.1.jar",
+   "the_obsessed-1.5.2g-neoforge-1.21.1.jar"
   ]
  }
 }

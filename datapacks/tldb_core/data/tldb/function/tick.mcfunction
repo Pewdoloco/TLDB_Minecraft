@@ -1,0 +1,1 @@
+function tldb:hearts/tick

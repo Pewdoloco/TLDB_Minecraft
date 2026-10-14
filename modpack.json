@@ -147,6 +147,126 @@
       "slug": "forgeendertech",
       "side": "both",
       "batch": 2
+    },
+    {
+      "slug": "enhanced-ai",
+      "side": "both",
+      "batch": "3a"
+    },
+    {
+      "slug": "insanelib",
+      "side": "both",
+      "batch": "3a"
+    },
+    {
+      "slug": "improved-mobs",
+      "side": "both",
+      "batch": "3a"
+    },
+    {
+      "slug": "tenshilib",
+      "side": "both",
+      "batch": "3a"
+    },
+    {
+      "slug": "attract-to-sound",
+      "side": "both",
+      "batch": "3a"
+    },
+    {
+      "slug": "stormies-spiders",
+      "side": "both",
+      "batch": "3a"
+    },
+    {
+      "slug": "chunky",
+      "side": "server",
+      "batch": "tools"
+    },
+    {
+      "slug": "enhanced_hordes",
+      "side": "both",
+      "batch": "3b"
+    },
+    {
+      "slug": "in-control",
+      "side": "both",
+      "batch": "3c"
+    },
+    {
+      "slug": "civillis",
+      "side": "both",
+      "batch": "3c"
+    },
+    {
+      "slug": "blood-moon",
+      "side": "both",
+      "batch": "3c"
+    },
+    {
+      "slug": "stevesrealisticsleep",
+      "side": "both",
+      "batch": "3c"
+    },
+    {
+      "slug": "hardcore-torches",
+      "side": "both",
+      "batch": "3c"
+    },
+    {
+      "slug": "more-darkness",
+      "side": "client",
+      "batch": "3c"
+    },
+    {
+      "slug": "yacl",
+      "side": "client",
+      "batch": "3c"
+    },
+    {
+      "slug": "hardcore-revival",
+      "side": "both",
+      "batch": "3e"
+    },
+    {
+      "slug": "balm",
+      "side": "both",
+      "batch": "3e"
+    },
+    {
+      "slug": "cloth-config",
+      "side": "both",
+      "batch": "3c"
+    },
+    {
+      "slug": "cave-dweller-reevolved",
+      "side": "both",
+      "batch": "3d"
+    },
+    {
+      "slug": "geckolib",
+      "side": "both",
+      "batch": "3d"
+    },
+    {
+      "slug": "fzzy-config",
+      "side": "both",
+      "batch": "3d"
+    },
+    {
+      "slug": "the-knocker",
+      "side": "both",
+      "batch": "3d"
+    },
+    {
+      "slug": "obsessed",
+      "side": "both",
+      "batch": "3d"
+    },
+    {
+      "slug": "kotlin-for-forge",
+      "side": "both",
+      "batch": "3d"
     }
   ]
 }

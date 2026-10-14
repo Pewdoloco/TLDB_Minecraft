@@ -9,7 +9,9 @@ deploy удаляет из клиента/сервера только jar-фай
 (список в mods.lock.json → "deployed"), чужие файлы не трогает.
 """
 import hashlib
+import io
 import json
+import zipfile
 import shutil
 import sys
 import urllib.parse
@@ -60,6 +62,12 @@ def fetch():
         data = urllib.request.urlopen(urllib.request.Request(f["url"], headers=UA)).read()
         if hashlib.sha512(data).hexdigest() != f["hashes"]["sha512"]:
             sys.exit(f"!! {slug}: sha512 не совпал, файл не сохранён")
+        jar = zipfile.ZipFile(io.BytesIO(data))
+        names = set(jar.namelist())
+        manifest = jar.read("META-INF/MANIFEST.MF").decode("utf-8", "replace") if "META-INF/MANIFEST.MF" in names else ""
+        # Обычный мод — neoforge.mods.toml; библиотеки/языковые провайдеры (Kotlin for Forge) — FMLModType в манифесте
+        if not (names & {"META-INF/neoforge.mods.toml", "META-INF/mods.toml"} or "FMLModType" in manifest):
+            sys.exit(f"!! {slug}: в jar нет метаданных NeoForge (только {', '.join(n for n in names if n.endswith('mod.json')) or '—'}), не сохранён")
         (MODS / f["filename"]).write_bytes(data)
         lock["mods"][slug] = {"version": v["version_number"], "file": f["filename"],
                               "url": f["url"], "sha512": f["hashes"]["sha512"],
@@ -107,6 +115,32 @@ def deploy():
                 print(f"+ {side}: {name}")
         lock["deployed"][side] = sorted(want)
     save_lock(lock)
+    deploy_datapacks()
+
+
+def deploy_datapacks():
+    """datapacks/<пак> и datapacks/vendor/*.zip → <server>/<level-name>/datapacks (полная замена наших паков)."""
+    server = Path(PACK["paths"]["server"])
+    props = server / "server.properties"
+    level = "world"
+    if props.exists():
+        for line in props.read_text(encoding="utf-8").splitlines():
+            if line.startswith("level-name="):
+                level = line.split("=", 1)[1].strip() or level
+    target = server / level / "datapacks"
+    target.mkdir(parents=True, exist_ok=True)
+    src = ROOT / "datapacks"
+    packs = [p for p in src.iterdir() if p.is_dir() and (p / "pack.mcmeta").exists()]
+    packs += sorted((src / "vendor").glob("*.zip"))
+    for p in packs:
+        dst = target / p.name
+        if dst.is_dir():
+            shutil.rmtree(dst)
+        if p.is_dir():
+            shutil.copytree(p, dst)
+        else:
+            shutil.copy2(p, dst)
+        print(f"+ datapack: {p.name}")
 
 
 def status():
