@@ -2,18 +2,47 @@
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "loader_version": "21.1.259",
+  "java": "C:/Program Files/Java/jdk-21.0.12/bin/java.exe",
   "paths": {
     "client": "D:/Games/curseforge/Instances/The Long Dark Below",
     "server": "D:/Modding/Servers/NeoForge/The Long Dark Below"
   },
   "_side": "client = только клиент (в ServerExcludeMods), server = только сервер, both = обе стороны",
   "mods": [
-    {"slug": "sodium",         "side": "client", "batch": 1},
-    {"slug": "immediatelyfast", "side": "client", "batch": 1},
-    {"slug": "entityculling",  "side": "client", "batch": 1},
-    {"slug": "modernfix",      "side": "both",   "batch": 1},
-    {"slug": "ferrite-core",   "side": "both",   "batch": 1},
-    {"slug": "lithium",        "side": "both",   "batch": 1},
-    {"slug": "spark",          "side": "both",   "batch": 1}
+    {
+      "slug": "sodium",
+      "side": "client",
+      "batch": 1
+    },
+    {
+      "slug": "immediatelyfast",
+      "side": "client",
+      "batch": 1
+    },
+    {
+      "slug": "entityculling",
+      "side": "client",
+      "batch": 1
+    },
+    {
+      "slug": "modernfix",
+      "side": "both",
+      "batch": 1
+    },
+    {
+      "slug": "ferrite-core",
+      "side": "both",
+      "batch": 1
+    },
+    {
+      "slug": "lithium",
+      "side": "both",
+      "batch": 1
+    },
+    {
+      "slug": "spark",
+      "side": "both",
+      "batch": 1
+    }
   ]
 }
