@@ -43,6 +43,110 @@
       "slug": "spark",
       "side": "both",
       "batch": 1
+    },
+    {
+      "slug": "lithostitched",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "terralith",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "tectonic",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-api",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-caves",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-mineshafts",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-dungeons",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-strongholds",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-desert-temples",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-jungle-temples",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-witch-huts",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "yungs-better-ocean-monuments",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "dungeons-and-taverns",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "structory",
+      "side": "both",
+      "batch": 2,
+      "version_id": "MXU49bpN",
+      "note": "последний 1.21.x-билд; 26.x-билды помечены 1.21.1, но не грузятся"
+    },
+    {
+      "slug": "structory-towers",
+      "side": "both",
+      "batch": 2,
+      "version_id": "lefqbuOP",
+      "note": "последний 1.21.x-билд; 1.0.17 (26.2) падает: Missing ModLoader"
+    },
+    {
+      "slug": "mmr-moogs-mineshafts-reimagined",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "philips-ruins",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "large-ore-deposits",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "moogs-structure-lib",
+      "side": "both",
+      "batch": 2
+    },
+    {
+      "slug": "forgeendertech",
+      "side": "both",
+      "batch": 2
     }
   ]
 }

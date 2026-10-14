@@ -32,8 +32,8 @@
 | YUNG's Better Dungeons | 5.1.4 | S | ✅ | |
 | YUNG's Better Strongholds | 5.1.3 | S | ✅ | |
 | YUNG's Better Desert/Jungle Temples, Witch Huts, Ocean Monuments | — | S | ✅ | Ванильные структуры, только лучше |
-| Dungeons and Taverns | 4.4.4 | S | ✅ | Руины, лагеря, подземелья, оверхол ancient city |
-| Structory + Structory: Towers | 1.3.17 / 1.0.17 | S | ✅ | Мелкие руины, следы прошлого |
+| Dungeons and Taverns | 4.4.4 | S | ✅ | Руины, лагеря, подземелья, оверхол ancient city. Безвредная ошибка advancements (`wander_add_map`, `give_quest_trader_trade`) — заглушить своим датапаком |
+| Structory + Structory: Towers | 1.3.14 / 1.0.15 (пин) | S | ✅ | Мелкие руины, следы прошлого. **Пин на 1.21.x-билды:** новейшие (26.x) помечены как 1.21.1, но Towers 1.0.17 не грузится (Missing ModLoader) |
 | Philip's Ruins | 2.0 | C+S | 🧪 | Руины. Нужен сравнительный осмотр |
 | YUNG's Cave Biomes | 3.1.1 | C+S | ⏸ | Новые блоки и биомы. Под вопросом по правилу «ваниль в основе» |
 | Large Ore Deposits | 9.1.7.0 | S | ✅ | Редчайшие огромные жилы, «легендарная находка» (нужна ForgeEndertech) |
@@ -95,3 +95,9 @@
 | `tldb_structures` | kubejs/data | Частоты структур, тематизация лута |
 | In Control rules | config | Спавн по глубине, свету, времени |
 | Ресурс-пак | resourcepacks | Переводы, иконка сборки, меню. Позже — текстуры |
+
+## Заметки по тестам
+
+- **Партия 2 (14 окт):** все структуры находятся через `/locate`. `mmr:mineshaft` ближайшая в 9000 блоках — Moog's редкие, сравнить визуально с YUNG's.
+- `/locate` по структуре, которой нет в мире (например, ванильная `#minecraft:mineshaft` при YUNG's), уходит в бесконечный поиск и роняет сервер по watchdog (60 с) — не баг сборки, просто не делать так на живом сервере.
+- Генерация тяжёлая (Tectonic + Terralith): 256 чанков разом через forceload — фриз 18.7 с. В установившемся режиме тик 3 мс медиана. → **Мир нужно прогенерировать заранее (Chunky).**

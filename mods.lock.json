@@ -41,23 +41,227 @@
    "file": "spark-1.10.124-neoforge.jar",
    "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar",
    "sha512": "f86ce34f2759c69df82578c397ff55b666c84626229a98f598458b960c21b38c95d6bfef4772af7f963c4f4868e5e2d9aef6b99c1d51bab55bf45e0e6e6b5ed4"
+  },
+  "lithostitched": {
+   "version": "1.8.1-neoforge-21.1",
+   "file": "lithostitched-1.8.1-neoforge-21.1.jar",
+   "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar",
+   "sha512": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57",
+   "requires": []
+  },
+  "terralith": {
+   "version": "2.6.2",
+   "file": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "sha512": "35298f1682567f63dc16658b04cee5498b30819f1c05f9712b4480d7f5eb17059db3b13ab14f81a05fe257149d11ced2cce2030d3727c1747edd8657c53e2a85",
+   "requires": [
+    "XaDC71GB"
+   ]
+  },
+  "tectonic": {
+   "version": "3.0.28-neoforge-21.1",
+   "file": "tectonic-3.0.28-neoforge-21.1.jar",
+   "url": "https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar",
+   "sha512": "e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81",
+   "requires": [
+    "XaDC71GB"
+   ]
+  },
+  "yungs-api": {
+   "version": "1.21.1-NeoForge-5.1.9",
+   "file": "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+   "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/2prKITKh/YungsApi-1.21.1-NeoForge-5.1.9.jar",
+   "sha512": "7e3cf0b429e8a1c51dca094c2d8eabf12245bb42cbcd8b6e3e54959f931bef93201b81a08d200b417059aaa438e8eb445c3978a09568597bfb588199b7775967",
+   "requires": []
+  },
+  "yungs-better-caves": {
+   "version": "1.21.1-NeoForge-3.1.6",
+   "file": "YungsBetterCaves-1.21.1-NeoForge-3.1.6.jar",
+   "url": "https://cdn.modrinth.com/data/Dfu00ggU/versions/Feo6YOjN/YungsBetterCaves-1.21.1-NeoForge-3.1.6.jar",
+   "sha512": "a5fa3881a32a96c25c8012aac347221363792d68491ae1f6e26d345264f7acff7c7562d6c96e0ee2f00c63ad50351742763a740f0965cc9ca0b97808f8847bba",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-mineshafts": {
+   "version": "1.21.1-NeoForge-5.1.1",
+   "file": "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "url": "https://cdn.modrinth.com/data/HjmxVlSr/versions/Go3nbneL/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "sha512": "8b01b386f53feeaa55f0c62697578b82e00501e45e428b2a68df6bda34efb6a4b3b4e3582abf13fe767ebcb61aef9368186f53c03999958bef38f31c41a7f8b2",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-dungeons": {
+   "version": "1.21.1-NeoForge-5.1.4",
+   "file": "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+   "url": "https://cdn.modrinth.com/data/o1C1Dkj5/versions/D6aZn0Em/YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+   "sha512": "40513bacd13fa9860abcab507b1fc09dc51649af4b615ce466e0ec361557f02d35e6e44bea1cc17cb4120805f862aad01394eb185f46611e7be63dfd97f272df",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-strongholds": {
+   "version": "1.21.1-NeoForge-5.1.3",
+   "file": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+   "url": "https://cdn.modrinth.com/data/kidLKymU/versions/8U0dIfSM/YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+   "sha512": "385d67e07f2c67af5ea387d92d92949d8f671e8f99204457b6396dbe987ac3b14c2bff765df5fcbaa68016604f82a1fc6ec5a69c012ca22ad088d1a7c9bc135d",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-desert-temples": {
+   "version": "1.21.1-NeoForge-4.1.5",
+   "file": "YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+   "url": "https://cdn.modrinth.com/data/XNlO7sBv/versions/GQ9iNWkI/YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+   "sha512": "6454c955f75f66104810e967a59ae032ddf1ccc5a854346af6bfba6e44cd456e755cd8feb1e0968be4e9132ea6c5d1cb2126fe5e85d3eb18c8d3ea3c81ffdf9a",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-jungle-temples": {
+   "version": "1.21.1-NeoForge-3.1.2",
+   "file": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+   "url": "https://cdn.modrinth.com/data/z9Ve58Ih/versions/P00i2hJn/YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+   "sha512": "eca4233e874a55886c63d2111b8685d479771d3627bad2922582e65b78c51ba74733dc4624aabf91f2a2178a940a72d9209ae33eef74e34f84f07d62256709d9",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-witch-huts": {
+   "version": "1.21.1-NeoForge-4.1.1",
+   "file": "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+   "url": "https://cdn.modrinth.com/data/t5FRdP87/versions/AvedwcIe/YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+   "sha512": "9baa8a1f36a2a36efc3df58ab9347fd9f326b551ad78e3f600ed9d68862c619752ac0770804807efb15a46fcb4d9f6e2baf6a11f622d3ebb6c865662f6c7bcfd",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "yungs-better-ocean-monuments": {
+   "version": "1.21.1-NeoForge-4.1.2",
+   "file": "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+   "url": "https://cdn.modrinth.com/data/3dT9sgt4/versions/yFjEcj2g/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+   "sha512": "77c864da36f1d2173e6460dc335996893a804954b8a5c274173fc95dfdbf437e80d9dce32f6060306a662fc35322566eecf5dfe24e2d3fab79bf7e0ff9fa4db6",
+   "requires": [
+    "Ua7DFN59"
+   ]
+  },
+  "dungeons-and-taverns": {
+   "version": "v4.4.4+mod",
+   "file": "dungeons-and-taverns-v4.4.4.jar",
+   "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/BYUUUeZA/dungeons-and-taverns-v4.4.4.jar",
+   "sha512": "83069dc336bcc212059f753923373d9522aa5953bf4b4fe2a8cfa666b4e28d2d017daa66c4b35e315c3be8d1ad60c2872879dd47cc1f47665ebbfd102da76976",
+   "requires": []
+  },
+  "mmr-moogs-mineshafts-reimagined": {
+   "version": "1.1.0",
+   "file": "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
+   "url": "https://cdn.modrinth.com/data/z25hqseO/versions/JJc7pNHb/MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
+   "sha512": "ccf495329a6afc5cf73f18e1b1a6c7eecf74378cad1513fdeb0e76d836fecb7013d61bc3f5e70e566dd1f5507b6c381a43bf50cd9bb096c6af035929a23a9f20",
+   "requires": [
+    "1oUDhxuy"
+   ]
+  },
+  "philips-ruins": {
+   "version": "1.21.1-2.0",
+   "file": "Philips-Ruins1.21.1-2.0-NeoForge.jar",
+   "url": "https://cdn.modrinth.com/data/KdJhOYVV/versions/EQHGxQAv/Philips-Ruins1.21.1-2.0-NeoForge.jar",
+   "sha512": "e18119706fe065ccf571abc5d3f0e2badc95e26cee0ba5641aa88a67c2238ce2fd589459969a7691ae246658c601d7d35cc87562cc7b40b345965cbdd23fe2c6",
+   "requires": []
+  },
+  "large-ore-deposits": {
+   "version": "9.1.7.0",
+   "file": "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "url": "https://cdn.modrinth.com/data/Y3a9lWnU/versions/GivDumYJ/AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "sha512": "1528675c4a749821edce331ce25ea9c0495349903434b81395f414b871aa3f022620ff2cf89e09727699d59429f13cb69703679845686d877e542a317c215536",
+   "requires": [
+    "EgS8gGp8"
+   ]
+  },
+  "moogs-structure-lib": {
+   "version": "3.4.2-neoforge-1.21.1",
+   "file": "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
+   "url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/wcg4mE4e/MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
+   "sha512": "378d5da579e65e8c37d81aee510302f99b3097f0c6a4245f3621478f741fac3b55a3715227d9408153a66c98624f8fcb5f93e98027212e0f0a82b768315d0651",
+   "requires": []
+  },
+  "forgeendertech": {
+   "version": "12.1.4.0",
+   "file": "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
+   "url": "https://cdn.modrinth.com/data/EgS8gGp8/versions/r9lM1yuJ/ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
+   "sha512": "76886ee847cc140239fd430ddec2739affb4f0b7054084ca6a17ba27ddf8be480ea72a5ebbd459c1cde583a7f152f7589f59c46a754c9fcab277aa3d119a4a8a",
+   "requires": []
+  },
+  "structory": {
+   "version": "1.3.14",
+   "file": "Structory_1.21.x_v1.3.14.jar",
+   "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/MXU49bpN/Structory_1.21.x_v1.3.14.jar",
+   "sha512": "0aa3b4e31f851a0136eb672dc87c629db0fdaf2dd4a943c5dde7518b45fd733c7077c128b5d7fba674657d29ff09268040ab7d2c82a57414a22a2ea163ad8149",
+   "requires": []
+  },
+  "structory-towers": {
+   "version": "1.0.15",
+   "file": "Structory_Towers_1.21.x_v1.0.15.jar",
+   "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/lefqbuOP/Structory_Towers_1.21.x_v1.0.15.jar",
+   "sha512": "4068a07e0b6b21da6f77b65ac731e01c920f0269830c5bdf4b27b5d8f5a384f170781123feaed83aff05fcd94738aa6e8c29ef1d01c2c9c5cc87c3b4ac52903a",
+   "requires": []
   }
  },
  "deployed": {
   "client": [
+   "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+   "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
+   "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
+   "Philips-Ruins1.21.1-2.0-NeoForge.jar",
+   "Structory_1.21.x_v1.3.14.jar",
+   "Structory_Towers_1.21.x_v1.0.15.jar",
+   "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+   "YungsBetterCaves-1.21.1-NeoForge-3.1.6.jar",
+   "YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+   "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+   "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+   "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+   "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+   "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+   "dungeons-and-taverns-v4.4.4.jar",
    "entityculling-neoforge-1.11.3-mc1.21.1.jar",
    "ferritecore-7.0.3-neoforge.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
+   "lithostitched-1.8.1-neoforge-21.1.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
    "sodium-neoforge-0.8.13+mc1.21.1.jar",
-   "spark-1.10.124-neoforge.jar"
+   "spark-1.10.124-neoforge.jar",
+   "tectonic-3.0.28-neoforge-21.1.jar"
   ],
   "server": [
+   "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
+   "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
+   "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
+   "Philips-Ruins1.21.1-2.0-NeoForge.jar",
+   "Structory_1.21.x_v1.3.14.jar",
+   "Structory_Towers_1.21.x_v1.0.15.jar",
+   "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+   "YungsBetterCaves-1.21.1-NeoForge-3.1.6.jar",
+   "YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+   "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+   "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+   "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+   "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+   "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+   "dungeons-and-taverns-v4.4.4.jar",
    "ferritecore-7.0.3-neoforge.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
+   "lithostitched-1.8.1-neoforge-21.1.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
-   "spark-1.10.124-neoforge.jar"
+   "spark-1.10.124-neoforge.jar",
+   "tectonic-3.0.28-neoforge-21.1.jar"
   ]
  }
 }

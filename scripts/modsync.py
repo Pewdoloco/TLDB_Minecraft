@@ -48,19 +48,39 @@ def fetch():
         pinned = lock["mods"].get(slug)
         if pinned and (MODS / pinned["file"]).exists():
             continue
-        versions = api(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
-        if not versions:
-            sys.exit(f"!! {slug}: нет версии под {PACK['minecraft']} {PACK['loader']}")
-        v = versions[0]
+        if "version_id" in m:
+            # Ручной пин: мультиверсионные jar (1.21–26.x) помечены как 1.21.1, но новейшие из них на деле не грузятся
+            v = api(f"https://api.modrinth.com/v2/version/{m['version_id']}")
+        else:
+            versions = api(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
+            if not versions:
+                sys.exit(f"!! {slug}: нет версии под {PACK['minecraft']} {PACK['loader']}")
+            v = versions[0]
         f = next((x for x in v["files"] if x["primary"]), v["files"][0])
         data = urllib.request.urlopen(urllib.request.Request(f["url"], headers=UA)).read()
         if hashlib.sha512(data).hexdigest() != f["hashes"]["sha512"]:
             sys.exit(f"!! {slug}: sha512 не совпал, файл не сохранён")
         (MODS / f["filename"]).write_bytes(data)
         lock["mods"][slug] = {"version": v["version_number"], "file": f["filename"],
-                              "url": f["url"], "sha512": f["hashes"]["sha512"]}
+                              "url": f["url"], "sha512": f["hashes"]["sha512"],
+                              "requires": [d["project_id"] for d in v["dependencies"]
+                                           if d["dependency_type"] == "required" and d.get("project_id")]}
         print(f"+ {slug:24} {f['filename']}")
     save_lock(lock)
+    check_deps(lock)
+
+
+def check_deps(lock):
+    """Предупреждает о required-зависимостях (по метаданным Modrinth), которых нет в modpack.json."""
+    need = {r for m in lock["mods"].values() for r in m.get("requires", [])}
+    if not need:
+        return
+    projects = api("https://api.modrinth.com/v2/projects?" + urllib.parse.urlencode({"ids": json.dumps(sorted(need))}))
+    have = {m["slug"] for m in PACK["mods"]}
+    for p in projects:
+        if p["slug"] not in have:
+            users = [s for s, m in lock["mods"].items() if p["id"] in m.get("requires", [])]
+            print(f"?? нет зависимости {p['slug']} (нужна: {', '.join(users)}) — проверить, не только ли для Fabric")
 
 
 def wanted(side):

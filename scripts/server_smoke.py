@@ -1,6 +1,9 @@
 """Смоук-тест сервера: старт → ждём "Done" → прогоняем команды → stop. Итог и все WARN/ERROR в отчёт.
 
-  python -I scripts/server_smoke.py [--cmd "spark health"] [--cmd "..."] [--timeout 600]
+  python -I scripts/server_smoke.py [--cmd "spark health"] [--cmd "..."] [--wait 5] [--timeout 600] [--no-watchdog]
+
+--no-watchdog на время теста ставит max-tick-time=-1 (долгий /locate не роняет сервер), потом восстанавливает.
+Полный лог прогона — scratch/smoke_last.log.
 """
 import argparse
 import json
@@ -21,13 +24,21 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--cmd", action="append", default=[])
 ap.add_argument("--wait", type=int, default=5, help="секунд между командами")
 ap.add_argument("--timeout", type=int, default=600)
+ap.add_argument("--no-watchdog", action="store_true")
+ap.add_argument("--log", default=str(ROOT / "scratch" / "smoke_last.log"))
 args = ap.parse_args()
+
+props = SERVER / "server.properties"
+props_backup = props.read_text(encoding="utf-8") if props.exists() else None
+if args.no_watchdog and props_backup:
+    props.write_text(re.sub(r"(?m)^max-tick-time=.*$", "max-tick-time=-1", props_backup), encoding="utf-8")
 
 argfile = f"@libraries/net/neoforged/neoforge/{PACK['loader_version']}/win_args.txt"
 proc = subprocess.Popen([JAVA, "@user_jvm_args.txt", argfile, "nogui"], cwd=SERVER,
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                         text=True, encoding="utf-8", errors="replace", bufsize=1)
 lines, done = [], threading.Event()
+t0 = time.time()
 
 
 def reader():
@@ -38,31 +49,45 @@ def reader():
 
 
 threading.Thread(target=reader, daemon=True).start()
-t0 = time.time()
 while not done.is_set() and proc.poll() is None and time.time() - t0 < args.timeout:
     time.sleep(1)
-
 startup = time.time() - t0
-if done.is_set():
-    for c in args.cmd:
-        proc.stdin.write(c + "\n")
-        proc.stdin.flush()
-        time.sleep(args.wait)
-    proc.stdin.write("stop\n")
-    proc.stdin.flush()
+
 try:
-    proc.wait(timeout=180)
-except subprocess.TimeoutExpired:
-    proc.kill()
+    if done.is_set():
+        for c in args.cmd + ["stop"]:
+            if proc.poll() is not None:
+                print(f"!! сервер умер до команды: {c}")
+                break
+            lines.append(f"[smoke] >>> {c}  (t={time.time() - t0:.0f}s)")
+            try:
+                proc.stdin.write(c + "\n")
+                proc.stdin.flush()
+            except OSError:
+                print(f"!! сервер умер на команде: {c}")
+                break
+            time.sleep(args.wait)
+    try:
+        proc.wait(timeout=180)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+finally:
+    if args.no_watchdog and props_backup:
+        props.write_text(props_backup, encoding="utf-8")
+
+log = Path(args.log)
+log.parent.mkdir(exist_ok=True)
+log.write_text("\n".join(lines), encoding="utf-8")
 
 print(f"started={'yes' if done.is_set() else 'NO'}  startup={startup:.0f}s  exit={proc.returncode}")
-noise = re.compile(r"refmap\.json' for ferritecore|Unsafe|Advanced terminal features")
+noise = re.compile(r"refmap\.json' (for|could)|\.refmap\.json|Unsafe|Advanced terminal features")
 issues = [l for l in lines if re.search(r"/(WARN|ERROR|FATAL)\]|Exception|Caused by", l) and not noise.search(l)]
 print(f"--- WARN/ERROR ({len(issues)}) ---")
 for l in issues[:80]:
     print(l[:300])
 if args.cmd:
-    print("--- вывод после старта ---")
-    tail = lines[next((i for i, l in enumerate(lines) if "Done (" in l), 0):]
-    for l in tail[:120]:
+    print("--- команды ---")
+    start = next((i for i, l in enumerate(lines) if "Done (" in l), 0)
+    keep = re.compile(r"\[smoke\]|\[⚡\]|nearest|Could not find|Unknown|Incorrect|forceload|chunk", re.I)
+    for l in [l for l in lines[start:] if keep.search(l)][:150]:
         print(l[:300])
