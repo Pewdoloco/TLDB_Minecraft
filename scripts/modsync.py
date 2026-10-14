@@ -1,0 +1,105 @@
+"""Единый источник модов сборки.
+
+  python -I scripts/modsync.py fetch    — скачать недостающие моды из modpack.json в mods/ (Modrinth, проверка sha512),
+                                         записать точные версии в mods.lock.json
+  python -I scripts/modsync.py deploy   — разложить mods/ в клиент и сервер по полю side
+  python -I scripts/modsync.py status   — показать расхождения клиента/сервера с lock-файлом
+
+deploy удаляет из клиента/сервера только jar-файлы, которые сам туда положил раньше
+(список в mods.lock.json → "deployed"), чужие файлы не трогает.
+"""
+import hashlib
+import json
+import shutil
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parent.parent
+PACK = json.loads((ROOT / "modpack.json").read_text(encoding="utf-8"))
+LOCK_PATH = ROOT / "mods.lock.json"
+MODS = ROOT / "mods"
+UA = {"User-Agent": "the-long-dark-below-modsync"}
+
+
+def load_lock():
+    if LOCK_PATH.exists():
+        return json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    return {"mods": {}, "deployed": {"client": [], "server": []}}
+
+
+def save_lock(lock):
+    LOCK_PATH.write_text(json.dumps(lock, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def api(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA)))
+
+
+def fetch():
+    lock = load_lock()
+    MODS.mkdir(exist_ok=True)
+    q = urllib.parse.urlencode({"loaders": json.dumps([PACK["loader"]]),
+                                "game_versions": json.dumps([PACK["minecraft"]])})
+    for m in PACK["mods"]:
+        slug = m["slug"]
+        pinned = lock["mods"].get(slug)
+        if pinned and (MODS / pinned["file"]).exists():
+            continue
+        versions = api(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
+        if not versions:
+            sys.exit(f"!! {slug}: нет версии под {PACK['minecraft']} {PACK['loader']}")
+        v = versions[0]
+        f = next((x for x in v["files"] if x["primary"]), v["files"][0])
+        data = urllib.request.urlopen(urllib.request.Request(f["url"], headers=UA)).read()
+        if hashlib.sha512(data).hexdigest() != f["hashes"]["sha512"]:
+            sys.exit(f"!! {slug}: sha512 не совпал, файл не сохранён")
+        (MODS / f["filename"]).write_bytes(data)
+        lock["mods"][slug] = {"version": v["version_number"], "file": f["filename"],
+                              "url": f["url"], "sha512": f["hashes"]["sha512"]}
+        print(f"+ {slug:24} {f['filename']}")
+    save_lock(lock)
+
+
+def wanted(side):
+    lock = load_lock()
+    return {lock["mods"][m["slug"]]["file"] for m in PACK["mods"]
+            if m["side"] in (side, "both") and m["slug"] in lock["mods"]}
+
+
+def deploy():
+    lock = load_lock()
+    for side in ("client", "server"):
+        target = Path(PACK["paths"][side]) / "mods"
+        target.mkdir(parents=True, exist_ok=True)
+        want = wanted(side)
+        for old in set(lock["deployed"][side]) - want:
+            p = target / old
+            if p.exists():
+                p.unlink()
+                print(f"- {side}: {old}")
+        for name in sorted(want):
+            src, dst = MODS / name, target / name
+            if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+                shutil.copy2(src, dst)
+                print(f"+ {side}: {name}")
+        lock["deployed"][side] = sorted(want)
+    save_lock(lock)
+
+
+def status():
+    for side in ("client", "server"):
+        target = Path(PACK["paths"][side]) / "mods"
+        have = {p.name for p in target.glob("*.jar")} if target.exists() else set()
+        want = wanted(side)
+        print(f"[{side}] {len(have & want)}/{len(want)} на месте")
+        for n in sorted(want - have):
+            print(f"   не хватает: {n}")
+        for n in sorted(have - want):
+            print(f"   лишний (не из modpack.json): {n}")
+
+
+if __name__ == "__main__":
+    {"fetch": fetch, "deploy": deploy, "status": status}[sys.argv[1] if len(sys.argv) > 1 else "status"]()
