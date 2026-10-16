@@ -5,5 +5,6 @@ execute as @e[type=#tldb:infectable,tag=!tldb.init] run function tldb:infected/i
 # Ядерные криперы: обновить «радиационные» эффекты (их же получит облако после взрыва).
 execute as @e[type=minecraft:creeper,tag=tldb.nuke] run function tldb:creepers/nuke_effects
 # Заражение: криперы рядом с дикими животными.
-execute as @e[type=minecraft:creeper,tag=!tldb.blast] at @s as @e[type=#tldb:infectable,distance=..2.5,tag=!tldb.domestic,tag=!tldb.infected] run function tldb:infected/try_infect
+execute as @e[type=minecraft:creeper,tag=!tldb.parasite] at @s as @e[type=#tldb:infectable,distance=..2.5,tag=!tldb.domestic,tag=!tldb.infected] run function tldb:infected/try_infect
+execute as @e[type=minecraft:creeper,tag=tldb.parasite] at @s run function tldb:infected/cleanup
 schedule function tldb:mobs/tick 20t replace
