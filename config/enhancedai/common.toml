@@ -77,7 +77,7 @@
 			#Breaching creepers will try to open a hole in the wall to let mobs in.
 			# Default: 0.075
 			# Range: 0.0 ~ 1.0
-			Chance = 0.075
+			Chance = 0.15
 			#How far away (horizontally) from the target breaching creepers can breach.
 			# Default: 24
 			# Range: > 0

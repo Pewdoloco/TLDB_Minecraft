@@ -6,3 +6,9 @@ scoreboard objectives add tldb.hearts dummy "❤"
 scoreboard objectives add tldb.tmp dummy
 scoreboard objectives setdisplay list tldb.hearts
 scoreboard players set #2 tldb.tmp 2
+# Общие счётчики модулей mobs/creepers/infected.
+scoreboard objectives add tldb.fuse dummy
+scoreboard objectives add tldb.dx dummy
+scoreboard objectives add tldb.dz dummy
+scoreboard players set #-1 tldb.tmp -1
+scoreboard players set #280 tldb.tmp 280
