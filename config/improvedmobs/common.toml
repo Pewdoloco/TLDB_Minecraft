@@ -119,7 +119,7 @@
 [ai]
 	#Whitelist for blocks, which can be actively broken.
 	#Usage: id|namespace|#tag. Put "!" infront to exclude blocks. E.g. "minecraft", "minecraft:dirt" or "#minecraft:planks"
-	"Block Break Whitelist" = ["#c:glass_blocks", "#c:glass_panes", "#minecraft:fence_gates", "#c:fence_gates", "#minecraft:wooden_doors", "#minecraft:wooden_trapdoors", "#minecraft:leaves"]
+	"Block Break Whitelist" = ["#c:glass_blocks", "#c:glass_panes", "#minecraft:fence_gates", "#c:fence_gates", "#minecraft:wooden_doors", "#minecraft:wooden_trapdoors", "#minecraft:leaves", "#minecraft:planks", "#minecraft:logs", "#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:wooden_fences"]
 	#Treat Block Whitelist as Blacklist
 	"Breaklist as Blacklist" = false
 	#Use the block breaking sound instead of a knocking sound

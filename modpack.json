@@ -184,11 +184,6 @@
       "batch": "tools"
     },
     {
-      "slug": "enhanced_hordes",
-      "side": "both",
-      "batch": "3b"
-    },
-    {
       "slug": "in-control",
       "side": "both",
       "batch": "3c"

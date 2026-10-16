@@ -25,13 +25,24 @@ ap.add_argument("--cmd", action="append", default=[])
 ap.add_argument("--wait", type=int, default=5, help="секунд между командами")
 ap.add_argument("--timeout", type=int, default=600)
 ap.add_argument("--no-watchdog", action="store_true")
+ap.add_argument("--level", help="временный level-name (отдельный тестовый мир, основной не трогаем)")
 ap.add_argument("--log", default=str(ROOT / "scratch" / "smoke_last.log"))
 args = ap.parse_args()
 
 props = SERVER / "server.properties"
 props_backup = props.read_text(encoding="utf-8") if props.exists() else None
-if args.no_watchdog and props_backup:
-    props.write_text(re.sub(r"(?m)^max-tick-time=.*$", "max-tick-time=-1", props_backup), encoding="utf-8")
+if props_backup and (args.no_watchdog or args.level):
+    patched = props_backup
+    if args.no_watchdog:
+        patched = re.sub(r"(?m)^max-tick-time=.*$", "max-tick-time=-1", patched)
+    if args.level:
+        patched = re.sub(r"(?m)^level-name=.*$", f"level-name={args.level}", patched)
+        # наши датапаки нужны и в тестовом мире
+        dp_src = SERVER / re.search(r"(?m)^level-name=(.*)$", props_backup).group(1).strip() / "datapacks"
+        if dp_src.exists():
+            import shutil
+            shutil.copytree(dp_src, SERVER / args.level / "datapacks", dirs_exist_ok=True)
+    props.write_text(patched, encoding="utf-8")
 
 argfile = f"@libraries/net/neoforged/neoforge/{PACK['loader_version']}/win_args.txt"
 proc = subprocess.Popen([JAVA, "@user_jvm_args.txt", argfile, "nogui"], cwd=SERVER,
@@ -72,7 +83,7 @@ try:
     except subprocess.TimeoutExpired:
         proc.kill()
 finally:
-    if args.no_watchdog and props_backup:
+    if props_backup and (args.no_watchdog or args.level):
         props.write_text(props_backup, encoding="utf-8")
 
 log = Path(args.log)

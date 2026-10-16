@@ -4,292 +4,144 @@
     "Mobs will be able to equip items declared here",
     "Value is the item. It also accepts item components. The default config has an example with a harming potion",
     "Weight is the weight of an item. Higher weight means that the item is more likely to get choosen",
-    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty"
+    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty",
+    "The Long Dark Below: только ванильно-правдоподобная экипировка до железа. Без TNT/огнива/зелий/жемчуга/элитр/алмаза/незерита."
   ],
   "MAINHAND": [
     {
-      "value": "minecraft:crossbow",
-      "weight": 271.0,
-      "quality": 3.325218915939331
-    },
-    {
-      "value": "minecraft:diamond_axe",
-      "weight": 125.0,
-      "quality": 4.299849510192871
-    },
-    {
-      "value": "minecraft:diamond_sword",
-      "weight": 180.0,
-      "quality": 3.809879779815674
-    },
-    {
-      "value": "minecraft:enchanted_book",
-      "weight": 200.0,
-      "quality": 3.6840314865112305
-    },
-    {
-      "value": "minecraft:fishing_rod",
-      "weight": 554.0,
-      "quality": 2.6222281455993652
-    },
-    {
-      "value": "minecraft:golden_axe",
-      "weight": 254.0,
-      "quality": 3.3984179496765137
-    },
-    {
-      "value": "minecraft:golden_sword",
-      "weight": 628.0,
-      "quality": 2.515415668487549
-    },
-    {
-      "value": "minecraft:iron_axe",
-      "weight": 148.0,
-      "quality": 4.066826820373535
-    },
-    {
-      "value": "minecraft:iron_sword",
-      "weight": 297.0,
-      "quality": 3.225508213043213
-    },
-    {
-      "value": "minecraft:lava_bucket",
-      "weight": 247.0,
-      "quality": 3.432752847671509
-    },
-    {
-      "value": "minecraft:netherite_axe",
-      "weight": 101.0,
-      "quality": 4.616842746734619
-    },
-    {
-      "value": "minecraft:netherite_sword",
-      "weight": 141.0,
-      "quality": 4.136044979095459
-    },
-    {
-      "value": "minecraft:stone_axe",
-      "weight": 159.0,
-      "quality": 3.9747204780578613
+      "value": "minecraft:wooden_sword",
+      "weight": 600.0,
+      "quality": 2.0
     },
     {
       "value": "minecraft:stone_sword",
-      "weight": 469.0,
-      "quality": 2.772552728652954
+      "weight": 500.0,
+      "quality": 2.5
     },
     {
-      "value": "minecraft:trident",
-      "weight": 136.0,
-      "quality": 4.186923503875732
+      "value": "minecraft:iron_sword",
+      "weight": 150.0,
+      "quality": 3.8
     },
     {
-      "value": "minecraft:wooden_axe",
-      "weight": 257.0,
-      "quality": 3.384857654571533
+      "value": "minecraft:golden_sword",
+      "weight": 300.0,
+      "quality": 2.5
     },
     {
-      "value": "minecraft:wooden_sword",
-      "weight": 647.0,
-      "quality": 2.4905169010162354
+      "value": "minecraft:stone_axe",
+      "weight": 350.0,
+      "quality": 2.8
+    },
+    {
+      "value": "minecraft:iron_axe",
+      "weight": 120.0,
+      "quality": 4.0
+    },
+    {
+      "value": "minecraft:stone_shovel",
+      "weight": 400.0,
+      "quality": 2.3
+    },
+    {
+      "value": "minecraft:iron_shovel",
+      "weight": 200.0,
+      "quality": 3.2
     }
   ],
   "OFFHAND": [
     {
-      "value": "minecraft:bow",
-      "weight": 333.0,
-      "quality": 3.1072325706481934
-    },
-    {
-      "value": "minecraft:ender_pearl",
-      "weight": 250.0,
-      "quality": 3.4171993732452393
-    },
-    {
-      "value": "minecraft:flint_and_steel",
-      "weight": 358.0,
-      "quality": 3.031371593475342
-    },
-    {
-      "value": {
-        "id": "minecraft:lingering_potion",
-        "components": {
-          "minecraft:potion_contents": {
-            "potion": "minecraft:harming"
-          }
-        }
-      },
-      "weight": 268.0,
-      "quality": 3.3375840187072754
-    },
-    {
       "value": "minecraft:shield",
-      "weight": 317.0,
-      "quality": 3.1580545902252197
-    },
-    {
-      "value": "minecraft:snowball",
-      "weight": 773.0,
-      "quality": 2.3470499515533447
-    },
-    {
-      "value": {
-        "id": "minecraft:splash_potion",
-        "components": {
-          "minecraft:potion_contents": {
-            "potion": "minecraft:harming"
-          }
-        }
-      },
-      "weight": 268.0,
-      "quality": 3.3375840187072754
-    },
-    {
-      "value": "minecraft:tnt",
-      "weight": 83.0,
-      "quality": 4.932424068450928
-    },
-    {
-      "value": "minecraft:wind_charge",
-      "weight": 210.0,
-      "quality": 3.6235711574554443
+      "weight": 300.0,
+      "quality": 3.2
     }
   ],
   "FEET": [
     {
-      "value": "minecraft:chainmail_boots",
-      "weight": 599.0,
-      "quality": 2.5553934574127197
-    },
-    {
-      "value": "minecraft:diamond_boots",
-      "weight": 97.0,
-      "quality": 4.685776710510254
+      "value": "minecraft:leather_boots",
+      "weight": 900.0,
+      "quality": 2.2
     },
     {
       "value": "minecraft:golden_boots",
-      "weight": 636.0,
-      "quality": 2.50480318069458
+      "weight": 500.0,
+      "quality": 2.6
+    },
+    {
+      "value": "minecraft:chainmail_boots",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:iron_boots",
-      "weight": 302.0,
-      "quality": 3.2102434635162354
-    },
-    {
-      "value": "minecraft:leather_boots",
-      "weight": 912.0,
-      "quality": 2.2209115028381348
-    },
-    {
-      "value": "minecraft:netherite_boots",
-      "weight": 79.0,
-      "quality": 5.008070468902588
+      "weight": 180.0,
+      "quality": 3.8
     }
   ],
   "LEGS": [
     {
-      "value": "minecraft:chainmail_leggings",
-      "weight": 294.0,
-      "quality": 3.2399868965148926
-    },
-    {
-      "value": "minecraft:diamond_leggings",
-      "weight": 97.0,
-      "quality": 4.685776710510254
+      "value": "minecraft:leather_leggings",
+      "weight": 900.0,
+      "quality": 2.2
     },
     {
       "value": "minecraft:golden_leggings",
-      "weight": 498.0,
-      "quality": 2.7165188789367676
+      "weight": 500.0,
+      "quality": 2.6
+    },
+    {
+      "value": "minecraft:chainmail_leggings",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:iron_leggings",
-      "weight": 182.0,
-      "quality": 3.7969489097595215
-    },
-    {
-      "value": "minecraft:leather_leggings",
-      "weight": 912.0,
-      "quality": 2.2209115028381348
-    },
-    {
-      "value": "minecraft:netherite_leggings",
-      "weight": 79.0,
-      "quality": 5.008070468902588
+      "weight": 180.0,
+      "quality": 3.8
     }
   ],
   "CHEST": [
     {
-      "value": "minecraft:chainmail_chestplate",
-      "weight": 221.0,
-      "quality": 3.562286376953125
-    },
-    {
-      "value": "minecraft:diamond_chestplate",
-      "weight": 95.0,
-      "quality": 4.711003303527832
-    },
-    {
-      "value": "minecraft:elytra",
-      "weight": 468.0,
-      "quality": 2.7744293212890625
+      "value": "minecraft:leather_chestplate",
+      "weight": 900.0,
+      "quality": 2.2
     },
     {
       "value": "minecraft:golden_chestplate",
-      "weight": 233.0,
-      "quality": 3.4975640773773193
+      "weight": 500.0,
+      "quality": 2.6
+    },
+    {
+      "value": "minecraft:chainmail_chestplate",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:iron_chestplate",
-      "weight": 176.0,
-      "quality": 3.8377115726470947
-    },
-    {
-      "value": "minecraft:leather_chestplate",
-      "weight": 458.0,
-      "quality": 2.794102907180786
-    },
-    {
-      "value": "minecraft:netherite_chestplate",
-      "weight": 78.0,
-      "quality": 5.022829055786133
+      "weight": 180.0,
+      "quality": 3.8
     }
   ],
   "HEAD": [
     {
-      "value": "minecraft:chainmail_helmet",
-      "weight": 294.0,
-      "quality": 3.2399868965148926
-    },
-    {
-      "value": "minecraft:diamond_helmet",
-      "weight": 97.0,
-      "quality": 4.685776710510254
+      "value": "minecraft:leather_helmet",
+      "weight": 900.0,
+      "quality": 2.2
     },
     {
       "value": "minecraft:golden_helmet",
-      "weight": 302.0,
-      "quality": 3.2088372707366943
+      "weight": 500.0,
+      "quality": 2.6
+    },
+    {
+      "value": "minecraft:chainmail_helmet",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:iron_helmet",
-      "weight": 302.0,
-      "quality": 3.2102434635162354
-    },
-    {
-      "value": "minecraft:leather_helmet",
-      "weight": 912.0,
-      "quality": 2.2209115028381348
-    },
-    {
-      "value": "minecraft:netherite_helmet",
-      "weight": 79.0,
-      "quality": 5.008070468902588
-    },
-    {
-      "value": "minecraft:turtle_helmet",
-      "weight": 265.0,
-      "quality": 3.352196455001831
+      "weight": 180.0,
+      "quality": 3.8
     }
   ]
 }

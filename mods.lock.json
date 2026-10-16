@@ -259,13 +259,6 @@
    "sha512": "2db769dd723f243a21e1881e7c9f825e9c193da6f2bed454b70cb6fa9e51c57f63fdcf017c0657bbd26f7bba30815413e27c74d3c7be0783390a96ee9baa4bf7",
    "requires": []
   },
-  "enhanced_hordes": {
-   "version": "2.0",
-   "file": "eh2.0-neoforge1.21.1.jar",
-   "url": "https://cdn.modrinth.com/data/WzjqFyWg/versions/ObJh2tRg/eh2.0-neoforge1.21.1.jar",
-   "sha512": "5b0b259d8eafedbb13b30f6d3002091fbbe2967a36fa63a692e7cef9f18f6d51961c91bf30ed70019e27f0cc136f6a9507bd8dbf7de21129d330ddb6040ce727",
-   "requires": []
-  },
   "in-control": {
    "version": "1.21-10.3.0",
    "file": "incontrol-1.21-10.3.0.jar",
@@ -416,7 +409,6 @@
    "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
-   "eh2.0-neoforge1.21.1.jar",
    "enhancedai-4.2.4.0.jar",
    "entityculling-neoforge-1.11.3-mc1.21.1.jar",
    "ferritecore-7.0.3-neoforge.jar",
@@ -468,7 +460,6 @@
    "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
-   "eh2.0-neoforge1.21.1.jar",
    "enhancedai-4.2.4.0.jar",
    "ferritecore-7.0.3-neoforge.jar",
    "fzzy_config-0.7.7+1.21+neoforge.jar",
