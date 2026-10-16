@@ -189,11 +189,6 @@
       "batch": "3c"
     },
     {
-      "slug": "civillis",
-      "side": "both",
-      "batch": "3c"
-    },
-    {
       "slug": "blood-moon",
       "side": "both",
       "batch": "3c"
@@ -245,16 +240,6 @@
     },
     {
       "slug": "fzzy-config",
-      "side": "both",
-      "batch": "3d"
-    },
-    {
-      "slug": "the-knocker",
-      "side": "both",
-      "batch": "3d"
-    },
-    {
-      "slug": "obsessed",
       "side": "both",
       "batch": "3d"
     },

@@ -266,13 +266,6 @@
    "sha512": "0ae78ea710f8e88668c88d317d8b5b7d078dc69490707d5f2d7dcc092dee472e050044b3fcb383ef655ca6a93acc019243460d240c8643ac9b1e8048fd2fee4c",
    "requires": []
   },
-  "civillis": {
-   "version": "2.0.1-release",
-   "file": "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
-   "url": "https://cdn.modrinth.com/data/Dx2SPPEi/versions/VSlynytd/civillis-neoforge-2.0.1-release%2Bmc1.21.1.jar",
-   "sha512": "e9fe54f0ed70f31ca2f2a4728a4caec61877c290ace284865643a019b03aea4deb1aa5d242d072943b5e4770c616cfcf86d15ab060808c0fbc8cb6cd1e0dfd26",
-   "requires": []
-  },
   "blood-moon": {
    "version": "1.3.15+mod",
    "file": "[1.21.x] Horde Nights v1.3.15.jar",
@@ -359,22 +352,6 @@
     "ordsPcFz"
    ]
   },
-  "the-knocker": {
-   "version": "1.5.2",
-   "file": "the_knocker-1.5.2-neoforge-1.21.1.jar",
-   "url": "https://cdn.modrinth.com/data/hTju2zcV/versions/JnhR7dWq/the_knocker-1.5.2-neoforge-1.21.1.jar",
-   "sha512": "074df56e2158a39e9c5e1ae91f5809e50495ec8864e74b0f15a834b82c0bcf294da4b689f8fa1f5378a92c85ad5d3bead52aa30359c17a12c26b77ad806252bd",
-   "requires": []
-  },
-  "obsessed": {
-   "version": "1.5.2g",
-   "file": "the_obsessed-1.5.2g-neoforge-1.21.1.jar",
-   "url": "https://cdn.modrinth.com/data/e2UrUTKG/versions/rsG7Bv6I/the_obsessed-1.5.2g-neoforge-1.21.1.jar",
-   "sha512": "f72176f1cca7b7e3531662d8e444f6c081531c0a2e3e4c01aeeabcce7ece7b271a43247edb86cd94cb244ddea86e55d902a58e8a87c0cf3678a3c9d119ffce73",
-   "requires": [
-    "8BmcQJ2H"
-   ]
-  },
   "kotlin-for-forge": {
    "version": "5.12.0",
    "file": "kotlinforforge-5.12.0-all.jar",
@@ -406,7 +383,6 @@
    "[1.21.x] Horde Nights v1.3.15.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
    "cave_dweller-1.4-rc2.jar",
-   "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
    "enhancedai-4.2.4.0.jar",
@@ -431,8 +407,6 @@
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
-   "the_knocker-1.5.2-neoforge-1.21.1.jar",
-   "the_obsessed-1.5.2g-neoforge-1.21.1.jar",
    "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar"
   ],
   "server": [
@@ -457,7 +431,6 @@
    "[1.21.x] Horde Nights v1.3.15.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
    "cave_dweller-1.4-rc2.jar",
-   "civillis-neoforge-2.0.1-release+mc1.21.1.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
    "enhancedai-4.2.4.0.jar",
@@ -478,9 +451,7 @@
    "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
-   "tenshilib-1.21.1-2.3.1-neoforge.jar",
-   "the_knocker-1.5.2-neoforge-1.21.1.jar",
-   "the_obsessed-1.5.2g-neoforge-1.21.1.jar"
+   "tenshilib-1.21.1-2.3.1-neoforge.jar"
   ]
  }
 }
