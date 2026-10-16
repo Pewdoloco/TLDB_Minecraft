@@ -16,7 +16,7 @@
 	#Allow multiple players to be targeted, or only one per world? Set to true if you would like to allow multiple obsessions at a time.
 	"Allow Multiple Targets" = false
 	#Set to false to disable hallucination entities/jumpscares. This includes the bed version, block breaking version, targeter popup, and various spider versions
-	"Enable Hallucination Entities" = true
+	"Enable Hallucination Entities" = false
 	#FALSE by default. If you set this to true, it is recommended to also set Allow Multiple Targets to true. Enables creative/spectator mode players to retain obsessed targeting.
 	"Allow Targeting Creative/Spectator Players" = false
 	#Enabled by default. The Obsessed can open wooden doors, replace regular torches with redstone equivalents, and plant wither roses in intruder mode, and break leaves, non-stained glass, and doors when abducting or in certain spider modes. Plus it places blocks sometimes in the mimicking mode. Set to false to prevent these

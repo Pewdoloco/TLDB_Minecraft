@@ -61,7 +61,7 @@
 	#[ATTRIBUTES, ARMOR, HELDITEMS, BLOCKBREAK, USEITEM, LADDER, STEAL, GUARDIAN, FLYING, TARGETVILLAGER, NEUTRALAGGRO]
 	#added here will disable that feature completely.
 	#E.g. ["GUARDIAN"] will disable the guardian feature
-	"Feature Blacklist" = []
+	"Feature Blacklist" = ["STEAL", "GUARDIAN", "FLYING"]
 	#Mods can override this now with a datapack! Check for the message 'Following entity overrides are loaded' in your logs to see any overrides
 	#Entities added here will be blacklisted from that feature. Usage:
 	#<entity registry name | namespace | #tag> followed by any of:
@@ -119,13 +119,13 @@
 [ai]
 	#Whitelist for blocks, which can be actively broken.
 	#Usage: id|namespace|#tag. Put "!" infront to exclude blocks. E.g. "minecraft", "minecraft:dirt" or "#minecraft:planks"
-	"Block Break Whitelist" = ["#c:glass_blocks", "#c:glass_panes", "#minecraft:fence_gates", "#c:fence_gates", "#minecraft:wooden_doors"]
+	"Block Break Whitelist" = ["#c:glass_blocks", "#c:glass_panes", "#minecraft:fence_gates", "#c:fence_gates", "#minecraft:wooden_doors", "#minecraft:wooden_trapdoors", "#minecraft:leaves"]
 	#Treat Block Whitelist as Blacklist
 	"Breaklist as Blacklist" = false
 	#Use the block breaking sound instead of a knocking sound
 	Sound = true
 	#(Expression): Chance for a mob to be able to break blocks
-	"Breaker Chance" = "0.3"
+	"Breaker Chance" = "0.4"
 	#Difficulty at which mobs are able to break blocks
 	# Default: 0.0
 	# Range: 0.0 ~ 1.7976931348623157E308
@@ -163,9 +163,9 @@
 	"Steal Block Blacklist" = []
 	#Items which will be given to mobs who can break blocks. Empty list = no items. Syntax: id;weight
 	#Note: Mobs can only break blocks if the tool they are holding can break the blocks
-	"Breaking items" = ["minecraft:diamond_pickaxe;1", "minecraft:iron_axe;2"]
+	"Breaking items" = ["minecraft:wooden_axe;1"]
 	#Should mobs be able to break block entities? Evaluated before the break list
-	"Break BlockEntities" = true
+	"Break BlockEntities" = false
 	#(Expression): Chance for neutral mobs to be aggressive
 	"Neutral Aggressive Chance" = "0.05"
 	#(Expression): Chance for mobs to be able to summon an aquatic mount
