@@ -121,16 +121,14 @@ def deploy():
 
 def deploy_configs():
     """config/** из проекта поверх config/ клиента и сервера (наши правки — мастер, перезаписывают)."""
-    src = ROOT / "config"
-    if not src.exists():
-        return
+    roots = [ROOT / "config"] + ([ROOT / "config_dev"] if PACK.get("dev") else [])
     for side in ("client", "server"):
-        for f in sorted(p for p in src.rglob("*") if p.is_file()):
+        for src, f in sorted((r, p) for r in roots if r.exists() for p in r.rglob("*") if p.is_file()):
             dst = Path(PACK["paths"][side]) / "config" / f.relative_to(src)
             if not dst.exists() or dst.read_bytes() != f.read_bytes():
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, dst)
-                print(f"+ {side} config: {f.relative_to(src).as_posix()}")
+                print(f"+ {side} config: {f.relative_to(src).as_posix()}{' (dev)' if src.name == 'config_dev' else ''}")
 
 
 def deploy_datapacks():

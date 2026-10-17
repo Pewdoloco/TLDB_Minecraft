@@ -7,7 +7,7 @@
 	#Controls precedence when both datapacks and config define entries.
 	datapackPriority = "datapack_over_config"
 	#Enable mobs fleeing after being hurt by unseen attacker.
-	enableFleeFromUnseenAttackerGoal = false
+	enableFleeFromUnseenAttackerGoal = true
 	#Switching threshold factor.
 	# Default: 0.5
 	# Range: 0.0 ~ 1.0

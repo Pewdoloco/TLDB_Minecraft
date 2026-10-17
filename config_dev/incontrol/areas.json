@@ -1,0 +1,13 @@
+[
+  {
+    "name": "tldb_testrange",
+    "dimension": "minecraft:overworld",
+    "type": "box",
+    "x": 1032,
+    "y": 265,
+    "z": 1032,
+    "dimx": 36,
+    "dimy": 20,
+    "dimz": 36
+  }
+]

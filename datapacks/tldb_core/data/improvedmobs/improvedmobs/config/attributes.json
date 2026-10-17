@@ -7,11 +7,11 @@
   "attributes": {
     "minecraft:generic.attack_damage": {
       "operation": "add_multiplied_base",
-      "value": "min(difficulty * 3 / 250, 3)"
+      "value": "min(difficulty * 1 / 250, 1)"
     },
     "minecraft:generic.max_health": {
       "operation": "add_multiplied_base",
-      "value": "min(difficulty * 5 / 250, 5)"
+      "value": "min(difficulty * 2 / 250, 2)"
     }
   }
 }

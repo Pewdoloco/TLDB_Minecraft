@@ -85,7 +85,7 @@
 		xrayChance = 0.5
 
 	[integration.relentless_undead_inspired]
-		enableRelentlessClimbing = false
+		enableRelentlessClimbing = true
 		relentlessEligibleMobs = ["minecraft:zombie", "minecraft:husk", "minecraft:drowned"]
 		zombiesIgnoreHeight = false
 		zombiesCanStack = true
