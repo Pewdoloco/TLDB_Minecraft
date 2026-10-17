@@ -254,6 +254,31 @@
       "slug": "lambdynamiclights",
       "side": "client",
       "batch": "4"
+    },
+    {
+      "slug": "ambientsounds",
+      "side": "client",
+      "batch": "4"
+    },
+    {
+      "slug": "creativecore",
+      "side": "client",
+      "batch": "4"
+    },
+    {
+      "slug": "sound-physics-remastered",
+      "side": "client",
+      "batch": "4"
+    },
+    {
+      "slug": "particle-rain",
+      "side": "client",
+      "batch": "4"
+    },
+    {
+      "slug": "simple-voice-chat",
+      "side": "both",
+      "batch": "4"
     }
   ]
 }

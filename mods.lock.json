@@ -367,11 +367,50 @@
    "requires": [
     "P7dR8mSH"
    ]
+  },
+  "ambientsounds": {
+   "version": "6.3.10",
+   "file": "AmbientSounds_NEOFORGE_v6.3.10_mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/fM515JnW/versions/P48d3fOf/AmbientSounds_NEOFORGE_v6.3.10_mc1.21.1.jar",
+   "sha512": "4cc8e10a28f346cd4d08831a95f0225473f1377777cbc490300315d99a8cdb35f42135c388d5d041c633e354fc1bba985c59f6ac4a52cb9c2f947f904090cdd9",
+   "requires": [
+    "OsZiaDHq"
+   ]
+  },
+  "creativecore": {
+   "version": "2.13.51",
+   "file": "CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/vRMtFt35/CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar",
+   "sha512": "864301fa1229511203fc291e9b683db5af3cb4aa4faed0ef1eb54112491b3c97f9b5006b42d41fb2c169f7fc93ad13459f5079c6ffc73dc4b145ee61b7687997",
+   "requires": []
+  },
+  "sound-physics-remastered": {
+   "version": "neoforge-1.21.1-1.5.1",
+   "file": "sound-physics-remastered-neoforge-1.21.1-1.5.1.jar",
+   "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/Dd2tmpsk/sound-physics-remastered-neoforge-1.21.1-1.5.1.jar",
+   "sha512": "ff7e9f0b968eeb2ba0e833328a122813cad0434cfe2d5c3d527c1c0d564504f13a737fc05f22d3fea562a2f86568d31b95212bf5347dd10da36cd49ad56143a6",
+   "requires": []
+  },
+  "particle-rain": {
+   "version": "v4.0.2+1.21.1-neoforge",
+   "file": "particlerain-4.0.2+1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/nrikgvxm/versions/RxfaR4ud/particlerain-4.0.2%2B1.21.1-neoforge.jar",
+   "sha512": "dc5fd6224dbd58079d9c82ef318ba2b945e5aa58f3476daea371ca86bb9ce976db5f4893a7093a990c0c1a8ddb7716089b24cced176f30cb253c2696b0cfd5b2",
+   "requires": []
+  },
+  "simple-voice-chat": {
+   "version": "neoforge-1.21.1-2.6.24",
+   "file": "voicechat-neoforge-1.21.1-2.6.24.jar",
+   "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/qqNx1Yjm/voicechat-neoforge-1.21.1-2.6.24.jar",
+   "sha512": "730d2b2acc39afbac16cd3e4312d411e6f226f71aa58e26ff9c772110f962b2e2c7810baa3cd19cd82d28aed85c58d0c0df1ed5fc97dad8a89655008f3461a31",
+   "requires": []
   }
  },
  "deployed": {
   "client": [
    "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "AmbientSounds_NEOFORGE_v6.3.10_mc1.21.1.jar",
+   "CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
@@ -410,13 +449,16 @@
    "lithostitched-1.8.1-neoforge-21.1.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
    "more_darkness-neoforge-1.21.1-2.0.1+1.21.1.jar",
+   "particlerain-4.0.2+1.21.1-neoforge.jar",
    "sodium-neoforge-0.8.13+mc1.21.1.jar",
+   "sound-physics-remastered-neoforge-1.21.1-1.5.1.jar",
    "soundattract-6.3.8d.jar",
    "spark-1.10.124-neoforge.jar",
    "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "voicechat-neoforge-1.21.1-2.6.24.jar",
    "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar"
   ],
   "server": [
@@ -461,7 +503,8 @@
    "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
-   "tenshilib-1.21.1-2.3.1-neoforge.jar"
+   "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "voicechat-neoforge-1.21.1-2.6.24.jar"
   ]
  }
 }
