@@ -87,6 +87,7 @@ panel = [
                                SPAWN]),
     ("Дикие коровы", "x5 (шанс 1/20)", [f"summon minecraft:cow {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 5 + [SPAWN]),
     ("Пещерный", "житель", [f"summon cave_dweller:cave_dweller {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}", SPAWN]),
+    ("Шахтёры x3", "камен. кирка", [f"summon minecraft:zombie {a(32, 1, 22)} {{Tags:[\"tk.new\"],HandItems:[{{}},{{id:\"minecraft:stone_pickaxe\",count:1}}],HandDropChances:[0.085f,0.0f],NeoForgeData:{{insanelib:{{nbt_tags:{{enhancedai:{{miner_mobs:{{miner:1b,tool_requirement:\"CORRECT_TOOL_FOR_REQUIRED\"}}}}}}}}}}}}"] * 3 + [SPAWN]),
     ("Убрать", "всех мобов", [f"kill @e[{ARENA},type=!minecraft:player]"]),
     ("Починить", "постройки", ["function tldb_testkit:build_houses"]),
 ]
@@ -102,7 +103,7 @@ build = [
     "function tldb_testkit:build_houses",
 ]
 for i, (t1, t2, cmds) in enumerate(panel):
-    x = 4 + i * 4 + (1 if i >= 12 else 0)
+    x = 3 + i * 4
     name = f"p/{i + 1:02d}"
     write(name, ["# " + t1 + " " + t2] + cmds + ["tag @e[tag=tk.new] remove tk.new"])
     msgs = json.dumps([json.dumps(t1, ensure_ascii=False), json.dumps(t2, ensure_ascii=False), '""', '""'], ensure_ascii=False)
