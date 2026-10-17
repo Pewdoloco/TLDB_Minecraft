@@ -49,13 +49,7 @@
       "quality": 3.2
     }
   ],
-  "OFFHAND": [
-    {
-      "value": "minecraft:shield",
-      "weight": 300.0,
-      "quality": 3.2
-    }
-  ],
+  "OFFHAND": [],
   "FEET": [
     {
       "value": "minecraft:leather_boots",
