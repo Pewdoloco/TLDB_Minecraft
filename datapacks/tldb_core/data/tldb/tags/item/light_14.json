@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:torch",
+    "minecraft:end_rod",
+    {
+      "id": "hardcore_torches:lit_torch",
+      "required": false
+    }
+  ]
+}

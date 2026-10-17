@@ -12,3 +12,4 @@ scoreboard objectives add tldb.dx dummy
 scoreboard objectives add tldb.dz dummy
 scoreboard players set #-1 tldb.tmp -1
 scoreboard players set #280 tldb.tmp 280
+scoreboard objectives add tldb.light dummy

@@ -1,0 +1,18 @@
+{
+  "values": [
+    "minecraft:lantern",
+    "minecraft:glowstone",
+    "minecraft:sea_lantern",
+    "minecraft:jack_o_lantern",
+    "minecraft:shroomlight",
+    "minecraft:lava_bucket",
+    "minecraft:beacon",
+    "minecraft:ochre_froglight",
+    "minecraft:verdant_froglight",
+    "minecraft:pearlescent_froglight",
+    {
+      "id": "hardcore_torches:lit_lantern",
+      "required": false
+    }
+  ]
+}
