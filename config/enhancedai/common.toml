@@ -687,7 +687,7 @@
 	#Prevent players from abusing water or 2 high gaps to bully endermen.
 	"Enable Teleport anti-cheese" = true
 	#Mobs with this feature enabled will move back to the position they spawned in if getting too far away from it.
-	"Enable Patrol" = true
+	"Enable Patrol" = false
 	#Only entity types in `enhancedai:mobs/random_stroll` tag are affected by this feature.
 	"Enable Random stroll" = true
 	#Makes mobs pick up targets to drown them. Only entity types in the enhancedai:mobs/drowning_targets tag are affected by this feature.
