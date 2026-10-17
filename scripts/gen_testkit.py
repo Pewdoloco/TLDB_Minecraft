@@ -70,23 +70,23 @@ def build_houses():
 
 
 # Пульт: (подпись, строки 2-3, команды)
-SPAWN = f"spreadplayers {OX + 32} {OZ + 22} 0 10 under {OY + 5} false @e[tag=tk.new]"
+TAGNEW = f"tag @e[x={OX + 32}.5,y={OY + 1},z={OZ + 22}.5,distance=..0.6,type=!minecraft:player] add tk.new"
+SPAWN = TAGNEW + "\n" + f"spreadplayers {OX + 32} {OZ + 22} 0 10 under {OY + 5} false @e[tag=tk.new]"
 panel = [
     ("Ночь", "", [f"time set midnight"]),
     ("День", "", [f"time set noon"]),
-    ("Зомби x10", "", [f"summon minecraft:zombie {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 10 + [SPAWN]),
-    ("Орда", "30 зомби", [f"summon minecraft:zombie {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 30 + [SPAWN]),
-    ("Скелеты x5", "", [f"summon minecraft:skeleton {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 5 + [SPAWN]),
-    ("Пауки x5", "", [f"summon minecraft:spider {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 5 + [SPAWN]),
-    ("Криперы x5", "", [f"summon minecraft:creeper {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 5 + [SPAWN]),
+    ("Зомби x10", "", [f"summon minecraft:zombie {OX + 32}.5 {OY + 1} {OZ + 22}.5"] * 10 + [SPAWN]),
+    ("Орда", "30 зомби", [f"summon minecraft:zombie {OX + 32}.5 {OY + 1} {OZ + 22}.5"] * 30 + [SPAWN]),
+    ("Скелеты x5", "", [f"summon minecraft:skeleton {OX + 32}.5 {OY + 1} {OZ + 22}.5"] * 5 + [SPAWN]),
+    ("Пауки x5", "", [f"summon minecraft:spider {OX + 32}.5 {OY + 1} {OZ + 22}.5"] * 5 + [SPAWN]),
+    ("Криперы x5", "", [f"summon minecraft:creeper {OX + 32}.5 {OY + 1} {OZ + 22}.5"] * 5 + [SPAWN]),
     ("Ядерный", "крипер", [f"summon minecraft:creeper {a(32, 1, 22)} {{Tags:[\"tk.new\",\"tldb.init\"]}}",
                             "execute as @e[tag=tk.new] run function tldb:creepers/make_nuke", SPAWN]),
-    ("Корова", "с паразитом", [f"summon minecraft:cow {a(32, 1, 22)} {{Tags:[\"tk.new\",\"tldb.p_checked\",\"tldb.p_host\"]}}",
-                               f"execute as @e[tag=tk.new] at @s run summon minecraft:creeper ~ ~ ~ {{ExplosionRadius:4,Tags:[\"tldb.parasite\",\"tldb.init\"],attributes:[{{id:\"minecraft:generic.scale\",base:0.0625d}}]}}",
-                               "execute as @e[tag=tk.new] at @s run ride @e[type=minecraft:creeper,tag=tldb.parasite,distance=..1,limit=1,sort=nearest] mount @s",
-                               SPAWN]),
-    ("Дикие коровы", "x5 (шанс 1/20)", [f"summon minecraft:cow {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}"] * 5 + [SPAWN]),
-    ("Пещерный", "житель", [f"summon cave_dweller:cave_dweller {a(32, 1, 22)} {{Tags:[\"tk.new\"]}}", SPAWN]),
+    ("Корова", "с паразитом", [f"summon minecraft:cow {a(32, 1, 22)} {{Tags:[\"tk.new\",\"tldb.p_checked\"]}}",
+                               "execute as @e[tag=tk.new] at @s run function tldb:parasites/attach",
+                               f"spreadplayers {OX + 32} {OZ + 22} 0 10 under {OY + 5} false @e[type=minecraft:cow,tag=tk.new]"]),
+    ("Дикие коровы", "x5 (шанс 1/20)", [f"summon minecraft:cow {OX + 32}.5 {OY + 1} {OZ + 22}.5"] * 5 + [SPAWN]),
+    ("Пещерный", "житель", [f"summon cave_dweller:cave_dweller {OX + 32}.5 {OY + 1} {OZ + 22}.5", SPAWN]),
     ("Шахтёры x3", "камен. кирка", [f"summon minecraft:zombie {a(32, 1, 22)} {{Tags:[\"tk.new\"],HandItems:[{{}},{{id:\"minecraft:stone_pickaxe\",count:1}}],HandDropChances:[0.085f,0.0f],NeoForgeData:{{insanelib:{{nbt_tags:{{enhancedai:{{miner_mobs:{{miner:1b,tool_requirement:\"CORRECT_TOOL_FOR_REQUIRED\"}}}}}}}}}}}}"] * 3 + [SPAWN]),
     ("Убрать", "всех мобов", [f"kill @e[{ARENA},type=!minecraft:player]"]),
     ("Починить", "постройки", ["function tldb_testkit:build_houses"]),
