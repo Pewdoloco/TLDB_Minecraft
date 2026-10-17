@@ -49,7 +49,14 @@ def house(x0, block, door, window):
 
 
 def build_houses():
-    lines = ["# Постройки (вызывается и кнопкой «Починить постройки»)"]
+    lines = ["# Постройки + пол и барьеры (вызывается и кнопкой «Починить постройки»)",
+             f"fill {a(0, 0, 0)} {a(SIZE - 1, 0, SIZE - 1)} minecraft:smooth_stone",
+             f"fill {a(0, -3, 0)} {a(SIZE - 1, -1, SIZE - 1)} minecraft:air",
+             f"fill {a(-1, 0, -1)} {a(SIZE, 5, -1)} minecraft:barrier",
+             f"fill {a(-1, 0, SIZE)} {a(SIZE, 5, SIZE)} minecraft:barrier",
+             f"fill {a(-1, 0, -1)} {a(-1, 5, SIZE)} minecraft:barrier",
+             f"fill {a(SIZE, 0, -1)} {a(SIZE, 5, SIZE)} minecraft:barrier",
+             f"kill @e[{ARENA},type=minecraft:item]"]
     lines += house(6, "minecraft:oak_planks", "minecraft:oak_door", "minecraft:glass_pane")
     lines += house(24, "minecraft:stone_bricks", "minecraft:iron_door", "minecraft:glass_pane")
     lines += house(42, "minecraft:deepslate_bricks", "minecraft:iron_door", "minecraft:iron_bars")
