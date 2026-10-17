@@ -147,6 +147,16 @@ def deploy_datapacks():
     src = ROOT / "datapacks"
     packs = [p for p in src.iterdir() if p.is_dir() and (p / "pack.mcmeta").exists()]
     packs += sorted((src / "vendor").glob("*.zip"))
+    dev = src / "dev"
+    if dev.exists():
+        dev_packs = [p for p in dev.iterdir() if p.is_dir() and (p / "pack.mcmeta").exists()]
+        if PACK.get("dev"):
+            packs += dev_packs
+        else:
+            for p in dev_packs:  # релизный режим: убрать dev-паки из мира
+                if (target / p.name).exists():
+                    shutil.rmtree(target / p.name)
+                    print(f"- datapack (dev): {p.name}")
     for p in packs:
         dst = target / p.name
         if dst.is_dir():
