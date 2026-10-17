@@ -75,7 +75,32 @@ def fetch():
                                            if d["dependency_type"] == "required" and d.get("project_id")]}
         print(f"+ {slug:24} {f['filename']}")
     save_lock(lock)
+    fetch_resourcepacks(lock)
     check_deps(lock)
+
+
+def fetch_resourcepacks(lock):
+    """modpack.json → resourcepacks: ресурс-паки с Modrinth (loader minecraft) в resourcepacks_dl/."""
+    rp_dir = ROOT / "resourcepacks_dl"
+    rp_dir.mkdir(exist_ok=True)
+    rps = lock.setdefault("resourcepacks", {})
+    q = urllib.parse.urlencode({"loaders": json.dumps(["minecraft"]), "game_versions": json.dumps([PACK["minecraft"]])})
+    for r in PACK.get("resourcepacks", []):
+        slug = r["slug"]
+        if slug in rps and (rp_dir / rps[slug]["file"]).exists():
+            continue
+        versions = api(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
+        if not versions:
+            sys.exit(f"!! resourcepack {slug}: нет версии под {PACK['minecraft']}")
+        v = versions[0]
+        f = next((x for x in v["files"] if x["primary"]), v["files"][0])
+        data = urllib.request.urlopen(urllib.request.Request(f["url"], headers=UA)).read()
+        if hashlib.sha512(data).hexdigest() != f["hashes"]["sha512"]:
+            sys.exit(f"!! resourcepack {slug}: sha512 не совпал")
+        (rp_dir / f["filename"]).write_bytes(data)
+        rps[slug] = {"version": v["version_number"], "file": f["filename"], "url": f["url"], "sha512": f["hashes"]["sha512"]}
+        print(f"+ rp {slug:22} {f['filename']}")
+    save_lock(lock)
 
 
 def check_deps(lock):
@@ -117,6 +142,17 @@ def deploy():
     save_lock(lock)
     deploy_configs()
     deploy_datapacks()
+    deploy_resourcepacks(lock)
+
+
+def deploy_resourcepacks(lock):
+    target = Path(PACK["paths"]["client"]) / "resourcepacks"
+    target.mkdir(parents=True, exist_ok=True)
+    for slug, r in lock.get("resourcepacks", {}).items():
+        src, dst = ROOT / "resourcepacks_dl" / r["file"], target / r["file"]
+        if src.exists() and (not dst.exists() or dst.stat().st_size != src.stat().st_size):
+            shutil.copy2(src, dst)
+            print(f"+ client resourcepack: {r['file']}")
 
 
 def deploy_configs():

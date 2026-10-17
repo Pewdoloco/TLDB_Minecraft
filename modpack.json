@@ -279,6 +279,82 @@
       "slug": "simple-voice-chat",
       "side": "both",
       "batch": "4"
+    },
+    {
+      "slug": "cave-dust-rethinking",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "entity-model-features",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "entitytexturefeatures",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "3dskinlayers",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "not-enough-animations",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "first-person-model",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "tools-on-my-back",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "itemphysic-lite",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "fallingleavesforge",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "visuality-forge",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "better-clouds",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "sodium-extra",
+      "side": "client",
+      "batch": "4b"
+    },
+    {
+      "slug": "iris",
+      "side": "client",
+      "batch": "4b"
+    }
+  ],
+  "resourcepacks": [
+    {
+      "slug": "fresh-animations"
+    },
+    {
+      "slug": "fresh-animations-extensions"
+    },
+    {
+      "slug": "3d-default"
     }
   ]
 }
