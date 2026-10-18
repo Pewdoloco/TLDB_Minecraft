@@ -116,5 +116,17 @@ write("build", build)
 write("build_houses", build_houses())
 write("goto", [f"tp @s {OX + 32} {OY + 1} {OZ + 1} 0 0",
                'tellraw @s {"text":"Полигон: пульт перед тобой, постройки в конце платформы. Вернуться: /spawnpoint не меняется — /kill или /tp.","color":"gray"}'])
+# Телепорты к найденным постройкам (координаты из /locate в мире сервера, 18 окт 2026)
+TELEPORTS = {
+    "gk_glacierfall_keep": (-7360, 3568), "gk_frostbloom_bastion": (-1456, -9872),
+    "gk_high_spur_tower": (-6896, -12640), "gk_shardspire_castle": (-13952, -4688),
+    "gk_frozen_onion_fort": (-3312, -11616), "wda_foundry": (-14352, -736),
+    "wda_monastery": (-3168, -800), "wda_plague_asylum": (-8800, 27264), "wda_illager_fort": (800, -3984),
+}
+for name, (x, z) in TELEPORTS.items():
+    write(f"tp/{name}", [f"spreadplayers {x} {z} 0 1 false @s",
+                         f'tellraw @s {{"text":"{name}: {x} {z}. Назад на полигон: /function tldb_testkit:goto","color":"gray"}}'])
+write("tp/list", ['tellraw @s {"text":"Телепорты: ' + ", ".join(TELEPORTS) + ' — /function tldb_testkit:tp/<имя>","color":"gray"}'])
+
 (PACK / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": 48, "description": "TLDB test range (dev only)"}}, ensure_ascii=False, indent=2), encoding="utf-8")
 print("ok:", len(panel), "buttons")

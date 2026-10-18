@@ -505,6 +505,20 @@
    "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
    "sha512": "33fddb430e16222902eac75b8b3d57c381b0f3cc729f3b56c4628df12ca108f23a0b11e2feb167923d6d14d1fc7e8ee1a977ec421b19d1951bdca74c4092b9c5",
    "requires": []
+  },
+  "grim-kingdoms-lost-structures-ruins-vanilla-edition": {
+   "version": "2.0.0+mod",
+   "file": "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
+   "url": "https://cdn.modrinth.com/data/yclIRcrN/versions/Hn8zuckE/grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
+   "sha512": "bef176cdcf5605b727230e52f482b9625224adf302e8acec5ca8cd98f9dd662265f5adcf9138a7d44083b38edc5dee98f154238aa9a17ff85772b5a7f4a462a1",
+   "requires": []
+  },
+  "when-dungeons-arise": {
+   "version": "2.1.68",
+   "file": "DungeonsArise-1.21.1-2.1.68-release.jar",
+   "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/XIRJSFQ0/DungeonsArise-1.21.1-2.1.68-release.jar",
+   "sha512": "cf87e06c8a49c9147fac2cf4d218d0e0eb56bb75819ab85f84ed7ae775bb3e259e2ebd5c423696d4d9026f6a69698babf5e7c82c74e480fbbf107359ef30a97e",
+   "requires": []
   }
  },
  "deployed": {
@@ -512,6 +526,7 @@
    "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
    "AmbientSounds_NEOFORGE_v6.3.10_mc1.21.1.jar",
    "CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar",
+   "DungeonsArise-1.21.1-2.1.68-release.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
    "ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
@@ -546,6 +561,7 @@
    "firstperson-neoforge-2.7.3-mc1.21.1.jar",
    "fzzy_config-0.7.7+1.21+neoforge.jar",
    "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
    "hardcore_torches-1.21.0-2.7.jar",
    "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
    "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
@@ -578,6 +594,7 @@
   "server": [
    "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
    "Chunky-NeoForge-1.4.23.jar",
+   "DungeonsArise-1.21.1-2.1.68-release.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
@@ -603,6 +620,7 @@
    "ferritecore-7.0.3-neoforge.jar",
    "fzzy_config-0.7.7+1.21+neoforge.jar",
    "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
    "hardcore_torches-1.21.0-2.7.jar",
    "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
    "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",

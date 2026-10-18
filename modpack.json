@@ -344,6 +344,16 @@
       "slug": "iris",
       "side": "client",
       "batch": "4b"
+    },
+    {
+      "slug": "grim-kingdoms-lost-structures-ruins-vanilla-edition",
+      "side": "both",
+      "batch": "2b"
+    },
+    {
+      "slug": "when-dungeons-arise",
+      "side": "both",
+      "batch": "2b"
     }
   ],
   "resourcepacks": [

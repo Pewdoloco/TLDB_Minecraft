@@ -1,0 +1,1 @@
+tellraw @s {"text":"Телепорты: gk_glacierfall_keep, gk_frostbloom_bastion, gk_high_spur_tower, gk_shardspire_castle, gk_frozen_onion_fort, wda_foundry, wda_monastery, wda_plague_asylum, wda_illager_fort — /function tldb_testkit:tp/<имя>","color":"gray"}
