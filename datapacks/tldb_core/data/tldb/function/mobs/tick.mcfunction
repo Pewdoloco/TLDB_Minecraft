@@ -4,4 +4,5 @@ execute as @e[type=minecraft:creeper,tag=!tldb.init] run function tldb:creepers/
 # Ядерные криперы: обновить «радиационные» эффекты (их же получит облако после взрыва).
 execute as @e[type=minecraft:creeper,tag=tldb.nuke] run function tldb:creepers/nuke_effects
 execute as @e[type=#tldb:livestock,tag=!tldb.domestic] run function tldb:livestock/check
+execute as @e[type=#tldb:illagers,tag=!tldb.init_ill] run function tldb:illagers/init
 schedule function tldb:mobs/tick 20t replace

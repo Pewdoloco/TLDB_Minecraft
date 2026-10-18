@@ -519,6 +519,22 @@
    "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/XIRJSFQ0/DungeonsArise-1.21.1-2.1.68-release.jar",
    "sha512": "cf87e06c8a49c9147fac2cf4d218d0e0eb56bb75819ab85f84ed7ae775bb3e259e2ebd5c423696d4d9026f6a69698babf5e7c82c74e480fbbf107359ef30a97e",
    "requires": []
+  },
+  "upgrade-aquatic": {
+   "version": "7.0.2",
+   "file": "upgrade_aquatic-1.21.1-7.0.2.jar",
+   "url": "https://cdn.modrinth.com/data/gTuTFFyz/versions/9zf6y4e4/upgrade_aquatic-1.21.1-7.0.2.jar",
+   "sha512": "e003cf0e48bc94dcead32004b8a2f061996649d80118c1a79e02a14316f62b5e6ba7b81415eeb4fd13e61c5777b2da36c9912fb0e8ab2a29c35979ed4c289c51",
+   "requires": [
+    "VsM5EDoI"
+   ]
+  },
+  "blueprint": {
+   "version": "8.2.0",
+   "file": "blueprint-1.21.1-8.2.0.jar",
+   "url": "https://cdn.modrinth.com/data/VsM5EDoI/versions/FHOjk8Ez/blueprint-1.21.1-8.2.0.jar",
+   "sha512": "0b523c2d53a56676286ddd13adbe65b1a24f5af6040dbec6af9a38cc535b7ba2531a1879afb7a496c407683eacbfbed22701053861a5fd12271b08ac93239db4",
+   "requires": []
   }
  },
  "deployed": {
@@ -548,6 +564,7 @@
    "[1.21.x] Horde Nights v1.3.15.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
    "better-clouds-1.13.11+1.21.1-neoforge.jar",
+   "blueprint-1.21.1-8.2.0.jar",
    "cave_dust_rethinking-3.4.0+1.21.1-neoforge.jar",
    "cave_dweller-1.4-rc2.jar",
    "cloth-config-15.0.140-neoforge.jar",
@@ -587,6 +604,7 @@
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
    "tools-on-my-back-1.1.2+1.21.1+neoforge.jar",
+   "upgrade_aquatic-1.21.1-7.0.2.jar",
    "visuality-forge-3.0.0.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar",
    "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar"
@@ -613,6 +631,7 @@
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
    "[1.21.x] Horde Nights v1.3.15.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
+   "blueprint-1.21.1-8.2.0.jar",
    "cave_dweller-1.4-rc2.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "dungeons-and-taverns-v4.4.4.jar",
@@ -636,6 +655,7 @@
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "upgrade_aquatic-1.21.1-7.0.2.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar"
   ]
  },

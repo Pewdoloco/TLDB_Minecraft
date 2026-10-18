@@ -17,4 +17,5 @@
 2. Наш слой: `tldb_ores` (редкость руд), `tldb_depth` (бафы мобов по глубине), правила In Control (спавн по глубине/свету/времени), тематизация лута структур.
 3. Партия 5: Farmer's Delight, Lootr, AppleSkin, JEI, KubeJS; решить Gravestone и Jade.
 4. Открытые вопросы: Moog's vs YUNG's шахты; ночной сталкер без скримеров; взрывоустойчивость «укреплённых» блоков (решено: нет).
-5. Релиз: прегенерация, настройка VanillaLauncher (ServerExcludeMods — клиентские моды из `modpack.json` с side=client), репозиторий модпака.
+5. **Русификация** (после заморозки состава): у 15 модов нет ru_ru (~600 строк: Blood Moon 232, Tectonic 109, Cave Dweller 46, Balm 36, Falling Leaves 32, TenshiLib 31, Moog's 29+14, More Darkness 23, Large Ore Deposits 21, ForgeEndertech 10, Enhanced AI 7, YUNG's Better Caves 5, Improved Mobs 2, InsaneLib 2) + проверить новые моды. Делается ресурс-паком `tldb_ru` (assets/<мод>/lang/ru_ru.json).
+6. Релиз: прегенерация, настройка VanillaLauncher (ServerExcludeMods — клиентские моды из `modpack.json` с side=client), репозиторий модпака.

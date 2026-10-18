@@ -354,6 +354,16 @@
       "slug": "when-dungeons-arise",
       "side": "both",
       "batch": "2b"
+    },
+    {
+      "slug": "upgrade-aquatic",
+      "side": "both",
+      "batch": "4c"
+    },
+    {
+      "slug": "blueprint",
+      "side": "both",
+      "batch": "4c"
     }
   ],
   "resourcepacks": [
