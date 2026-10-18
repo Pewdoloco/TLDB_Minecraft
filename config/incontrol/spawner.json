@@ -1,0 +1,97 @@
+[
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:spider",
+      "minecraft:creeper"
+    ],
+    "weights": [
+      4,
+      3,
+      2,
+      2
+    ],
+    "persecond": 0.15,
+    "attempts": 20,
+    "amount": {
+      "minimum": 1,
+      "maximum": 2
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 20,
+      "maxdist": 40,
+      "minheight": 0,
+      "maxheight": 40,
+      "validspawn": true,
+      "maxhostile": 160
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:cave_spider",
+      "minecraft:spider",
+      "minecraft:witch"
+    ],
+    "weights": [
+      4,
+      4,
+      3,
+      2,
+      2,
+      1
+    ],
+    "persecond": 0.3,
+    "attempts": 20,
+    "amount": {
+      "minimum": 1,
+      "maximum": 3
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 20,
+      "maxdist": 40,
+      "minheight": -40,
+      "maxheight": 0,
+      "validspawn": true,
+      "maxhostile": 160
+    }
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:cave_spider",
+      "minecraft:husk",
+      "minecraft:witch"
+    ],
+    "weights": [
+      4,
+      4,
+      3,
+      3,
+      2,
+      1
+    ],
+    "persecond": 0.5,
+    "attempts": 20,
+    "amount": {
+      "minimum": 2,
+      "maximum": 4
+    },
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 20,
+      "maxdist": 40,
+      "minheight": -64,
+      "maxheight": -40,
+      "validspawn": true,
+      "maxhostile": 160
+    }
+  }
+]
