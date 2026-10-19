@@ -1,0 +1,9 @@
+{
+  "key.category.firstperson.keybind": "FirstPerson Mod",
+  "text.firstperson.tab.settings": "Настройки",
+  "text.firstperson.tab.autovanillahands": "Авто-ванильные руки",
+  "text.firstperson.tab.autovanillahands.tooltip": "Автоматически переключается на ванильные руки, когда в руке предмет",
+  "text.firstperson.tab.disableitems": "Отключающие предметы",
+  "text.firstperson.tab.disableitems.tooltip": "Отключает мод FirstPerson, пока в руке указанные предметы",
+  "text.firstperson.tab.layers": "Показ слоёв"
+}

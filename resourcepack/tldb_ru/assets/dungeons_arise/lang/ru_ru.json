@@ -1,0 +1,16 @@
+{
+  "advancement.dungeons_arise.find_kisegi_sanctuary.title": "Сочувствие к дьяволу",
+  "advancement.dungeons_arise.find_kisegi_sanctuary.desc": "Найдите святилище Кисеги",
+  "advancement.dungeons_arise.find_mining_complex.title": "Накорми машину",
+  "advancement.dungeons_arise.find_mining_complex.desc": "Найдите горнодобывающий комплекс",
+  "enchantment.dungeons_arise.purification": "Очищение",
+  "enchantment.dungeons_arise.purification.desc": "С некоторым шансом отменяет ядовитые эффекты и иссушение, высвобождая волну энергии, которая ранит врагов поблизости.",
+  "enchantment.dungeons_arise.voltaic_shot": "Вольтов выстрел",
+  "enchantment.dungeons_arise.voltaic_shot.desc": "Заряжает стрелы электричеством: они летят по прямой и взрываются при попадании.",
+  "enchantment.dungeons_arise.discharge": "Разряд",
+  "enchantment.dungeons_arise.discharge.desc": "Атаки разгоняют вас, но высокая скорость разряжается мощным взрывом, ранящим и жертву, и атакующего.",
+  "enchantment.dungeons_arise.lolths_curse": "Проклятие Ллос",
+  "enchantment.dungeons_arise.lolths_curse.desc": "С некоторым шансом восстанавливает здоровье при атаке, но из тела врага могут вылезти пауки. Урон по членистоногим отражается на владельца.",
+  "enchantment.dungeons_arise.ensnaring": "Ловчая сеть",
+  "enchantment.dungeons_arise.ensnaring.desc": "С некоторым шансом сильно замедляет врага при ударе и призывает клыки, атакующих всех монстров вокруг."
+}

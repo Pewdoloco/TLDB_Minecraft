@@ -1,0 +1,6 @@
+{
+  "text.autoconfig.steves_realistic_sleep.option.showSleepVignette": "Затемнение экрана во сне",
+  "text.autoconfig.steves_realistic_sleep.option.showSleepVignette.@Tooltip": "Показывать затемнение экрана, пока вы спите.",
+  "text.autoconfig.steves_realistic_sleep.option.clearWeatherAfterSleeping": "Ясная погода после сна",
+  "text.autoconfig.steves_realistic_sleep.option.clearWeatherAfterSleeping.@Tooltip": "Делать погоду ясной после сна."
+}

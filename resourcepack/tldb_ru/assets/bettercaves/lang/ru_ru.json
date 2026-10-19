@@ -1,0 +1,7 @@
+{
+  "text.autoconfig.bettercaves-fabric-1_21_1.title": "YUNG's Better Caves",
+  "text.autoconfig.bettercaves-fabric-1_21_1.option.general.liquidRegions": "Области жидкостей",
+  "text.autoconfig.bettercaves-fabric-1_21_1.option.general.liquidRegions.liquidRegionSize": "Размер областей жидкостей",
+  "text.autoconfig.bettercaves-fabric-1_21_1.option.general.liquidRegions.waterRegionSpawnChance": "Шанс водных областей",
+  "text.autoconfig.bettercaves-fabric-1_21_1.option.general.liquidRegions.liquidAltitude": "Высота жидкостей"
+}

@@ -1,0 +1,20 @@
+{
+  "enchantment.dnt.power": "Мощь",
+  "enchantment.dnt.power.desc": "Как «Сила», но для арбалетов.",
+  "enchantment.dnt.piercing": "Насквозь",
+  "enchantment.dnt.piercing.desc": "Как «Пронзающая стрела», но для луков.",
+  "enchantment.dnt.multishot": "Три стрелы",
+  "enchantment.dnt.multishot.desc": "Как «Тройной выстрел», но для луков.",
+  "item.dnt.ominous_swamp_village_key": "Зловещий ключ от святилища",
+  "item.dnt.blindness_lingering_potion": "Оседающее зелье слепоты",
+  "item.dnt.levitation_arrow": "Стрела левитации",
+  "item.dnt.levitation_lingering_potion": "Оседающее зелье левитации",
+  "item.dnt.levitation_splash_potion": "Взрывное зелье левитации",
+  "item.dnt.levitation_potion": "Зелье левитации",
+  "item.dnt.nausea_arrow": "Стрела головокружения",
+  "item.dnt.nausea_lingering_potion": "Оседающее зелье головокружения",
+  "item.dnt.wither_arrow": "Стрела тления",
+  "item.dnt.wither_lingering_potion": "Оседающее зелье тления",
+  "item.dnt.wither_splash_potion": "Взрывное зелье тления",
+  "item.dnt.wither_potion": "Зелье тления"
+}

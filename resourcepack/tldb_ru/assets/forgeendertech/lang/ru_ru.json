@@ -1,0 +1,12 @@
+{
+  "forgeendertech.configuration.maxVentPipeLength": "Макс. длина вентиляционной трубы",
+  "forgeendertech.configuration.maxBlocksInMultiblock": "Макс. блоков в мультиблоке",
+  "forgeendertech.configuration.SmokeContainers": "Дымовые контейнеры",
+  "forgeendertech.configuration.debug": "Отладка",
+  "forgeendertech.configuration.requiresDye": "Нужен краситель",
+  "forgeendertech.configuration.Painting": "Покраска",
+  "forgeendertech.configuration.pumpedChimneyAirflow": "Тяга дымохода с нагнетанием",
+  "forgeendertech.configuration.suctionHoppers": "Всасывающие воронки",
+  "forgeendertech.configuration.requiresWaterBucket": "Нужно ведро воды",
+  "forgeendertech.configuration.ventReachDistance": "Дальность вентиляции"
+}

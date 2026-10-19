@@ -1,0 +1,22 @@
+{
+  "particlerain.heavy_rain": "Ливень",
+  "particlerain.heavy_snow": "Снегопад",
+  "particlerain.skittering_dust": "Летящая пыль",
+  "particlerain.windswept_haze": "Дымка ветреных биомов",
+  "particlerain.vertical_fog": "Вертикальный туман влажных биомов",
+  "particlerain.vertical_fog_after_rain": "Вертикальный туман после дождя",
+  "particlerain.particleStyle": "Стиль частиц",
+  "particlerain.ParticleStyle.CUSTOM": "Настраиваемый",
+  "particlerain.ParticleStyle.BLOCK_MODEL": "Модель блока",
+  "particlerain.blockId": "Модель блока",
+  "particlerain.ParticleStyle.REGISTERED": "Из ванили или других модов",
+  "particlerain.registeredParticleId": "Создаваемая частица",
+  "particlerain.animateSprites": "Анимировать спрайты",
+  "particlerain.distanceScaling": "Масштаб по расстоянию",
+  "particlerain.RotationType.HORIZONTAL": "Горизонтально",
+  "particlerain.RotationType.VERTICAL": "Вертикально",
+  "particlerain.fadeType": "Тип затухания",
+  "particlerain.FadeType.IN_AND_OUT": "Появление и затухание",
+  "particlerain.FadeType.OUT": "Затухание",
+  "particlerain.FadeType.DISTANCE": "Затухание по расстоянию"
+}

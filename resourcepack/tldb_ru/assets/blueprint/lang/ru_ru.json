@@ -1,0 +1,8 @@
+{
+  "blueprint.config.screen_shake_scale": "Сила тряски экрана",
+  "blueprint.config.max_screen_shakers": "Макс. источников тряски экрана",
+  "blueprint.config.disable_experimental_settings_screen": "Отключить экран экспериментальных настроек",
+  "biome.blueprint.original_source_marker": "Метка исходного источника",
+  "entity.blueprint.chest_boat": "Лодка с сундуком",
+  "entity.blueprint.falling_block": "Падающий блок"
+}

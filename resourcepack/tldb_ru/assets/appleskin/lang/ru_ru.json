@@ -1,0 +1,12 @@
+{
+  "appleskin.configuration.showFoodValuesInTooltip.tooltip": "Если включено, при зажатом SHIFT в подсказке еды видны сытость и насыщение",
+  "appleskin.configuration.showFoodValuesInTooltipAlways.tooltip": "Если включено, сытость и насыщение еды видны в подсказке всегда, без SHIFT",
+  "appleskin.configuration.showFoodValuesHudOverlay.tooltip": "Если включено, на шкале показано, сколько сытости (и насыщения) восстановит еда в руке",
+  "appleskin.configuration.showFoodValuesHudOverlayWhenOffhand.tooltip": "Если включено, подсказки сытости/насыщения/здоровья работают и для еды во второй руке",
+  "appleskin.configuration.showFoodHealthHudOverlay.tooltip": "Если включено, на шкале здоровья показано, сколько здоровья примерно восстановит еда",
+  "appleskin.configuration.showFoodExhaustionHudUnderlay.tooltip": "Если включено, истощение показано полоской под шкалой сытости",
+  "appleskin.configuration.showSaturationHudOverlay.tooltip": "Если включено, текущее насыщение показано поверх шкалы сытости",
+  "appleskin.configuration.showFoodStatsInDebugOverlay.tooltip": "Если включено, сытость, насыщение и истощение видны на экране отладки (F3)",
+  "appleskin.configuration.showVanillaAnimationsOverlay.tooltip": "Если включено, подсказки здоровья/сытости дрожат вместе с ванильными значками",
+  "appleskin.configuration.maxHudOverlayFlashAlpha.tooltip": "Непрозрачность мигающих значков в самой яркой точке (1.0 — непрозрачно, 0.0 — прозрачно)"
+}

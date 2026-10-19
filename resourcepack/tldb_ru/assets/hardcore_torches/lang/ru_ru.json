@@ -1,0 +1,13 @@
+{
+  "block.hardcore_torches.lit_soul_torch": "Горящий факел душ",
+  "block.hardcore_torches.unlit_soul_torch": "Потухший факел душ",
+  "block.hardcore_torches.lit_soul_lantern": "Горящий фонарь душ",
+  "block.hardcore_torches.unlit_soul_lantern": "Потухший фонарь душ",
+  "block.hardcore_torches.hardcore_campfire": "Потухший костёр",
+  "block.hardcore_torches.stove": "Примитивная печь",
+  "item.hardcore_torches.hardcore_campfire": "Потухший костёр",
+  "item.hardcore_torches.fire_starter": "Огниво из кремня",
+  "item.hardcore_torches.unlit_campfire": "Потухший костёр",
+  "item.hardcore_torches.stove": "Примитивная печь",
+  "item.hardcore_torches.bandolier": "Перевязь для факелов"
+}

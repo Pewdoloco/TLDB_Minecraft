@@ -184,6 +184,25 @@ def deploy_resourcepacks(lock):
         if src.exists() and (not dst.exists() or dst.stat().st_size != src.stat().st_size):
             shutil.copy2(src, dst)
             print(f"+ client resourcepack: {r['file']}")
+    for d in sorted((ROOT / "resourcepack").iterdir()):
+        if (d / "pack.mcmeta").exists():
+            deploy_local_resourcepack(d, target / f"{d.name}.zip")
+
+
+def deploy_local_resourcepack(src, dst):
+    """resourcepack/<пак>/ → <client>/resourcepacks/<пак>.zip; перепаковываем, только если содержимое изменилось."""
+    import io, zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(src.rglob("*")):
+            if f.is_file():
+                info = zipfile.ZipInfo(f.relative_to(src).as_posix(), date_time=(2024, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, f.read_bytes())
+    data = buf.getvalue()
+    if not dst.exists() or dst.read_bytes() != data:
+        dst.write_bytes(data)
+        print(f"+ client resourcepack: {dst.name}")
 
 
 def deploy_configs():

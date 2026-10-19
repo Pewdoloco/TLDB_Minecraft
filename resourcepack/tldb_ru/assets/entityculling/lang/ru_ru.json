@@ -1,0 +1,9 @@
+{
+  "key.category.minecraft.text.entityculling.title": "EntityCulling",
+  "text.entityculling.blockEntityFrustumCulling": "Отсечение блок-сущностей по полю зрения",
+  "text.entityculling.blockEntityFrustumCulling.tooltip": "Если включено, данные блок-сущностей вне поля зрения камеры не обрабатываются. Может повысить производительность, если загрузчик или другой мод этого ещё не делает.",
+  "text.entityculling.forceDisplayCulling": "Принудительное отсечение display-сущностей",
+  "text.entityculling.forceDisplayCulling.tooltip": "Если включено, display-сущности без хитбокса получают хитбокс по умолчанию для отсечения. Помогает на картах и серверах, где display-сущности настроены неправильно, но может вызвать визуальные ошибки.",
+  "text.entityculling.solidLeaves": "Сплошная листва",
+  "text.entityculling.solidLeaves.tooltip": "Если включено, листва при отсечении считается сплошной. Повышает производительность в лесах, но может вызвать визуальные ошибки. Полезно, если «Прозрачная листва» выключена или используется ресурс-пак с пышной листвой."
+}

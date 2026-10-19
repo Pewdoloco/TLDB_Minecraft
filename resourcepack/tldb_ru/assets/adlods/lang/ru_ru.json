@@ -1,0 +1,23 @@
+{
+  "adlods.configuration.Features": "Функции",
+  "adlods.configuration.disableVanillaLargeVeins": "Отключить ванильные большие жилы",
+  "adlods.configuration.Veins": "Жилы",
+  "adlods.configuration.enabled": "Включено",
+  "adlods.configuration.disabledDeposits": "Отключённые залежи",
+  "adlods.configuration.alwaysOnCeiling": "Всегда на потолке",
+  "adlods.configuration.disabledVeins": "Отключённые жилы",
+  "adlods.configuration.globalSizeMultiplier": "Общий множитель размера",
+  "adlods.configuration.Indicators": "Указатели",
+  "adlods.configuration.globalSpawnRateMultiplier": "Общий множитель частоты",
+  "adlods.configuration.disabledFeatures": "Отключённые элементы",
+  "adlods.configuration.Deposits": "Залежи",
+  "adlods.configuration.Stripper": "Очистка",
+  "adlods.configuration.dressUnloadedChunks": "Оформлять незагруженные чанки",
+  "adlods.configuration.includeNonOreVeins": "Включая нерудные жилы",
+  "adlods.configuration.Vanilla": "Ваниль",
+  "adlods.configuration.fixOceanFloorHeightmap": "Исправлять высоту дна океана",
+  "adlods.configuration.spawnFlowers": "Цветы-указатели",
+  "adlods.configuration.spawnPebbles": "Камешки-указатели",
+  "adlods.configuration.spawnSurfaceSamples": "Образцы руды на поверхности",
+  "adlods.configuration.showOreComposition": "Показывать состав руды"
+}
