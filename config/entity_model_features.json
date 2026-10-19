@@ -12,8 +12,7 @@
   "entityPhysicsModPatchOverrides": {},
   "entityVanillaHologramOverrides": {},
   "modelsNamesDisabled": [
-    "spider",
-    "cave_spider"
+    "spider"
   ],
   "allowEBEModConfigModify": true,
   "animationLODDistance": 20,

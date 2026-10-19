@@ -167,3 +167,4 @@
 - **Партия 4 (17 окт):** AmbientSounds, Sound Physics Remastered, Particle Rain, Simple Voice Chat установлены; сервер стартует, голосовой сервер на UDP 24454, Attract to Sound зарегистрировал интеграцию с голосом. Клиент не проверен.
 - **Пауки «проваливаются» (19 окт):** конфликт моделей Stormie's Spiders (поворот по стене) и Fresh Animations (EMF). Выключены модели FA для spider/cave_spider (`config/entity_model_features.json`). Если не поможет — пробовать `enable_fallback_rotation: false` у Stormie's.
 - `modsync deploy` больше не перезаписывает конфиги, изменённые на месте (игроком или модом) — предупреждает; `modsync.py pull <side> <путь>` забирает в мастер.
+- **19 окт:** пещерный паук с моделью Fresh Animations «телепортировался» — вернули FA для cave_spider (выключен только spider). Туман: 11 чанков при прорисовке 16, начало 15%, радиальный (край прогрузки был внутри тумана — белые силуэты).

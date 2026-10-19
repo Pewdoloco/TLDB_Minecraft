@@ -4,34 +4,13 @@
     "Mobs will be able to equip items declared here",
     "Value is the item. It also accepts item components. The default config has an example with a harming potion",
     "Weight is the weight of an item. Higher weight means that the item is more likely to get choosen",
-    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty",
-    "The Long Dark Below: только ванильно-правдоподобная экипировка до железа. Без TNT/огнива/зелий/жемчуга/элитр/алмаза/незерита."
+    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty"
   ],
   "MAINHAND": [
-    {
-      "value": "minecraft:wooden_sword",
-      "weight": 600.0,
-      "quality": 2.0
-    },
-    {
-      "value": "minecraft:stone_sword",
-      "weight": 500.0,
-      "quality": 2.5
-    },
-    {
-      "value": "minecraft:iron_sword",
-      "weight": 150.0,
-      "quality": 3.8
-    },
     {
       "value": "minecraft:golden_sword",
       "weight": 300.0,
       "quality": 2.5
-    },
-    {
-      "value": "minecraft:stone_axe",
-      "weight": 350.0,
-      "quality": 2.8
     },
     {
       "value": "minecraft:iron_axe",
@@ -39,14 +18,34 @@
       "quality": 4.0
     },
     {
+      "value": "minecraft:iron_shovel",
+      "weight": 200.0,
+      "quality": 3.2
+    },
+    {
+      "value": "minecraft:iron_sword",
+      "weight": 150.0,
+      "quality": 3.8
+    },
+    {
+      "value": "minecraft:stone_axe",
+      "weight": 350.0,
+      "quality": 2.8
+    },
+    {
       "value": "minecraft:stone_shovel",
       "weight": 400.0,
       "quality": 2.3
     },
     {
-      "value": "minecraft:iron_shovel",
-      "weight": 200.0,
-      "quality": 3.2
+      "value": "minecraft:stone_sword",
+      "weight": 500.0,
+      "quality": 2.5
+    },
+    {
+      "value": "minecraft:wooden_sword",
+      "weight": 600.0,
+      "quality": 2.0
     }
   ],
   "OFFHAND": [
@@ -58,9 +57,9 @@
   ],
   "FEET": [
     {
-      "value": "minecraft:leather_boots",
-      "weight": 900.0,
-      "quality": 2.2
+      "value": "minecraft:chainmail_boots",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:golden_boots",
@@ -68,21 +67,21 @@
       "quality": 2.6
     },
     {
-      "value": "minecraft:chainmail_boots",
-      "weight": 300.0,
-      "quality": 3.2
-    },
-    {
       "value": "minecraft:iron_boots",
       "weight": 180.0,
       "quality": 3.8
+    },
+    {
+      "value": "minecraft:leather_boots",
+      "weight": 900.0,
+      "quality": 2.2
     }
   ],
   "LEGS": [
     {
-      "value": "minecraft:leather_leggings",
-      "weight": 900.0,
-      "quality": 2.2
+      "value": "minecraft:chainmail_leggings",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:golden_leggings",
@@ -90,21 +89,21 @@
       "quality": 2.6
     },
     {
-      "value": "minecraft:chainmail_leggings",
-      "weight": 300.0,
-      "quality": 3.2
-    },
-    {
       "value": "minecraft:iron_leggings",
       "weight": 180.0,
       "quality": 3.8
+    },
+    {
+      "value": "minecraft:leather_leggings",
+      "weight": 900.0,
+      "quality": 2.2
     }
   ],
   "CHEST": [
     {
-      "value": "minecraft:leather_chestplate",
-      "weight": 900.0,
-      "quality": 2.2
+      "value": "minecraft:chainmail_chestplate",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:golden_chestplate",
@@ -112,21 +111,21 @@
       "quality": 2.6
     },
     {
-      "value": "minecraft:chainmail_chestplate",
-      "weight": 300.0,
-      "quality": 3.2
-    },
-    {
       "value": "minecraft:iron_chestplate",
       "weight": 180.0,
       "quality": 3.8
+    },
+    {
+      "value": "minecraft:leather_chestplate",
+      "weight": 900.0,
+      "quality": 2.2
     }
   ],
   "HEAD": [
     {
-      "value": "minecraft:leather_helmet",
-      "weight": 900.0,
-      "quality": 2.2
+      "value": "minecraft:chainmail_helmet",
+      "weight": 300.0,
+      "quality": 3.2
     },
     {
       "value": "minecraft:golden_helmet",
@@ -134,14 +133,14 @@
       "quality": 2.6
     },
     {
-      "value": "minecraft:chainmail_helmet",
-      "weight": 300.0,
-      "quality": 3.2
-    },
-    {
       "value": "minecraft:iron_helmet",
       "weight": 180.0,
       "quality": 3.8
+    },
+    {
+      "value": "minecraft:leather_helmet",
+      "weight": 900.0,
+      "quality": 2.2
     }
   ]
 }
