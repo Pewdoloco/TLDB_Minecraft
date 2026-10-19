@@ -121,7 +121,9 @@
 | Model Gap Fix | CurseForge | C | Щели в моделях предметов |
 | Fetzi's Displays (+ Architectury API) | CurseForge | C+S | Витрины для предметов |
 | Camerapture | Modrinth | C+S | Фотоаппарат |
-| Golden Days + Golden Days Mod Compat (ресурс-паки) | Modrinth / CF | C | Старые текстуры; ARR — не перезаливать в репозиторий лаунчера |
+| Brewin' and Chewin' | Modrinth | C+S | Выпивка и закуски (аддон Farmer's Delight) |
+| AppleSkin | Modrinth | C+S | Насыщение и восстановление еды на HUD |
+| ❌ Golden Days (+ Mod Compat) | — | — | Убран: перекрывал анимации Fresh Animations, мобы становились «пустышками» |
 | ❌ Lootr, DarkLoot, Way Better Title Bar, Jade, KubeJS | — | — | Отклонены (избыток лута / сомнительный мод / неизвестность / не нужен) |
 
 ### Старое содержимое партии 5
@@ -163,3 +165,5 @@
 - **Плейтест 5 (17 окт):** шахтёры пробивают каменный дом, сланцевый держат. Паразит не взрывался — Enhanced AI `disable_falling_swelling` (крипер верхом «падает»); исправлено, паразит невидим. Скелеты без луков — артефакт полигона (`/summon` с NBT пропускает ванильную экипировку), исправлено. NEUTRALAGGRO выключен. Серверный свет −3 уровня против «ступенек».
 - **Плейтест 6 (17 окт):** паразит «вплотную не реагирует, издалека реагирует» — не перенос, а окружение: Enhanced AI (поджиг по силе взрыва, сквозь стены и т.п.) и скрытность Attract to Sound (FOV 200°, темнота). Паразиту выключены особые поджиги EAI, радиус 3; все криперы обходят стелс ATS.
 - **Партия 4 (17 окт):** AmbientSounds, Sound Physics Remastered, Particle Rain, Simple Voice Chat установлены; сервер стартует, голосовой сервер на UDP 24454, Attract to Sound зарегистрировал интеграцию с голосом. Клиент не проверен.
+- **Пауки «проваливаются» (19 окт):** конфликт моделей Stormie's Spiders (поворот по стене) и Fresh Animations (EMF). Выключены модели FA для spider/cave_spider (`config/entity_model_features.json`). Если не поможет — пробовать `enable_fallback_rotation: false` у Stormie's.
+- `modsync deploy` больше не перезаписывает конфиги, изменённые на месте (игроком или модом) — предупреждает; `modsync.py pull <side> <путь>` забирает в мастер.

@@ -187,16 +187,42 @@ def deploy_resourcepacks(lock):
 
 
 def deploy_configs():
-    """config/** из проекта поверх config/ клиента и сервера (наши правки — мастер, перезаписывают)."""
+    """config/** (+ config_dev/** в dev) поверх config/ клиента и сервера.
+    Защита: если файл на месте изменился после нашей прошлой раскладки (игрок в настройках или сам мод
+    переписал) — НЕ перезаписываем, а предупреждаем. Забрать изменения в мастер: modsync.py pull <side> <путь>."""
+    lock = load_lock()
+    deployed = lock.setdefault("deployed_configs", {})
     roots = [ROOT / "config"] + ([ROOT / "config_dev"] if PACK.get("dev") else [])
     for side in ("client", "server"):
         for src, f in sorted((r, p) for r in roots if r.exists() for p in r.rglob("*") if p.is_file()):
-            dst = Path(PACK["paths"][side]) / "config" / f.relative_to(src)
-            if not dst.exists() or dst.read_bytes() != f.read_bytes():
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, dst)
-                print(f"+ {side} config: {f.relative_to(src).as_posix()}{' (dev)' if src.name == 'config_dev' else ''}")
+            rel = f.relative_to(src).as_posix()
+            dst = Path(PACK["paths"][side]) / "config" / rel
+            key = f"{side}:{rel}"
+            want = hashlib.sha256(f.read_bytes()).hexdigest()
+            if dst.exists():
+                have = hashlib.sha256(dst.read_bytes()).hexdigest()
+                if have == want:
+                    deployed[key] = want
+                    continue
+                if key in deployed and have != deployed[key]:
+                    print(f"!! {side} config: {rel} изменён на месте после раскладки — не трогаю (modsync.py pull {side} {rel})")
+                    continue
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dst)
+            deployed[key] = want
+            print(f"+ {side} config: {rel}{' (dev)' if src.name == 'config_dev' else ''}")
+    save_lock(lock)
 
+
+def pull(side, rel):
+    """Забрать изменённый на месте конфиг в мастер-копию проекта."""
+    src = Path(PACK["paths"][side]) / "config" / rel
+    dst = ROOT / "config" / rel
+    shutil.copy2(src, dst)
+    lock = load_lock()
+    lock.setdefault("deployed_configs", {})[f"{side}:{rel}"] = hashlib.sha256(dst.read_bytes()).hexdigest()
+    save_lock(lock)
+    print(f"pulled {side}:{rel} -> config/{rel}")
 
 def deploy_datapacks():
     """datapacks/<пак> и datapacks/vendor/*.zip → <server>/<level-name>/datapacks (полная замена наших паков)."""
@@ -246,4 +272,8 @@ def status():
 
 
 if __name__ == "__main__":
-    {"fetch": fetch, "deploy": deploy, "status": status}[sys.argv[1] if len(sys.argv) > 1 else "status"]()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if cmd == "pull":
+        pull(sys.argv[2], sys.argv[3])
+    else:
+        {"fetch": fetch, "deploy": deploy, "status": status}[cmd]()

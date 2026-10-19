@@ -437,6 +437,16 @@
       "slug": "emi",
       "side": "client",
       "batch": "5"
+    },
+    {
+      "slug": "brewin-and-chewin",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "appleskin",
+      "side": "both",
+      "batch": "5"
     }
   ],
   "resourcepacks": [
@@ -448,13 +458,6 @@
     },
     {
       "slug": "3d-default"
-    },
-    {
-      "slug": "golden-days"
-    },
-    {
-      "slug": "golden-days-mod-compat",
-      "cf": true
     }
   ]
 }
