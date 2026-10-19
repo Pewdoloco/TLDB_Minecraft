@@ -40,6 +40,20 @@ def api(url):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA)))
 
 
+def cf_latest(kind, slug):
+    """CurseForge через CFWidget: новейший файл под нашу версию (для модов — ещё и под загрузчик)."""
+    d = api(f"https://api.cfwidget.com/minecraft/{kind}/{slug}")
+    loader = {"neoforge": "NeoForge"}.get(PACK["loader"], PACK["loader"])
+    files = [f for f in d.get("files", []) if PACK["minecraft"] in f.get("versions", [])
+             and (kind != "mc-mods" or loader in f.get("versions", []))]
+    if not files:
+        sys.exit(f"!! CF {slug}: нет файла под {PACK['minecraft']}")
+    f = max(files, key=lambda x: x["uploaded_at"])
+    fid = int(f["id"])
+    url = f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{urllib.parse.quote(f['name'])}"
+    return {"version": str(fid), "file": f["name"], "url": url}
+
+
 def fetch():
     lock = load_lock()
     MODS.mkdir(exist_ok=True)
@@ -49,6 +63,16 @@ def fetch():
         slug = m["slug"]
         pinned = lock["mods"].get(slug)
         if pinned and (MODS / pinned["file"]).exists():
+            continue
+        if m.get("cf"):
+            info = cf_latest("mc-mods", slug)
+            data = urllib.request.urlopen(urllib.request.Request(info["url"], headers=UA)).read()
+            jar = zipfile.ZipFile(io.BytesIO(data))
+            if "META-INF/neoforge.mods.toml" not in jar.namelist() and "META-INF/mods.toml" not in jar.namelist():
+                sys.exit(f"!! CF {slug}: в jar нет метаданных NeoForge")
+            (MODS / info["file"]).write_bytes(data)
+            lock["mods"][slug] = {**info, "sha512": hashlib.sha512(data).hexdigest(), "source": "curseforge", "requires": []}
+            print(f"+ {slug:24} {info['file']} (CurseForge)")
             continue
         if "version_id" in m:
             # Ручной пин: мультиверсионные jar (1.21–26.x) помечены как 1.21.1, но новейшие из них на деле не грузятся
@@ -88,6 +112,13 @@ def fetch_resourcepacks(lock):
     for r in PACK.get("resourcepacks", []):
         slug = r["slug"]
         if slug in rps and (rp_dir / rps[slug]["file"]).exists():
+            continue
+        if r.get("cf"):
+            info = cf_latest("texture-packs", slug)
+            data = urllib.request.urlopen(urllib.request.Request(info["url"], headers=UA)).read()
+            (rp_dir / info["file"]).write_bytes(data)
+            rps[slug] = {**info, "sha512": hashlib.sha512(data).hexdigest(), "source": "curseforge"}
+            print(f"+ rp {slug:22} {info['file']} (CurseForge)")
             continue
         versions = api(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
         if not versions:

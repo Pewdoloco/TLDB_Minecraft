@@ -535,19 +535,130 @@
    "url": "https://cdn.modrinth.com/data/VsM5EDoI/versions/FHOjk8Ez/blueprint-1.21.1-8.2.0.jar",
    "sha512": "0b523c2d53a56676286ddd13adbe65b1a24f5af6040dbec6af9a38cc535b7ba2531a1879afb7a496c407683eacbfbed22701053861a5fd12271b08ac93239db4",
    "requires": []
+  },
+  "farmers-delight": {
+   "version": "1.21.1-1.3.4",
+   "file": "FarmersDelight-1.21.1-1.3.4.jar",
+   "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+   "sha512": "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f43db15dc6c7f5a4c1bbe3d4092a232e8cef010b09cec0581848fda90",
+   "requires": []
+  },
+  "gravestone-mod": {
+   "version": "neoforge-1.21.1-1.0.40",
+   "file": "gravestone-neoforge-1.21.1-1.0.40.jar",
+   "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/rMGJpjaM/gravestone-neoforge-1.21.1-1.0.40.jar",
+   "sha512": "5504a222d4085da1898ff6d4dff8eb1821fd14a8caaaac785554277147f984262e63925a411db3f1a34e9c7874652fb6737176bea4c0c3f01243f5eae4ea6eaa",
+   "requires": []
+  },
+  "invmove": {
+   "version": "0.9.3+1.21.1-neoforge",
+   "file": "InvMove-0.9.3+1.21.1-NeoForge.jar",
+   "url": "https://cdn.modrinth.com/data/REfW2AEX/versions/C7ePwvWW/InvMove-0.9.3%2B1.21.1-NeoForge.jar",
+   "sha512": "54daa1d39fc0319354f54c2e75b1261468e2f0d0bf36ec39a03921dbe07010cc07c73a9e3fdf6e803ce7cb66fe1df3c5a9ba209ec615bb8678163e378d4a7aa5",
+   "requires": [
+    "9s6osm5g"
+   ]
+  },
+  "mouse-tweaks": {
+   "version": "1.21-2.26.1-neoforge",
+   "file": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+   "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/9I21YYxf/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+   "sha512": "f95c0cc881211ee0442434976775e07aae40b4a2ba4e3a85455bc57ca9d3c991e239cd98374a8abd442dc9c378dcd9001e2caa1bf69991d424b5652dd7f3483b",
+   "requires": []
+  },
+  "what-are-they-up-to": {
+   "version": "1.21.0-1.2.7",
+   "file": "watut-neoforge-1.21.0-1.2.7.jar",
+   "url": "https://cdn.modrinth.com/data/AtB5mHky/versions/uWr2aTW9/watut-neoforge-1.21.0-1.2.7.jar",
+   "sha512": "b96bd6146344a86e4ad45fd4c274a15f0e146bcc13747940f8b9f0ea21c8ea8bca4d005444f2bf8082f29ec7ad1ce03507764ddfbdda64ac9284d8ac400b44c5",
+   "requires": [
+    "rLLJ1OZM"
+   ]
+  },
+  "coroutil": {
+   "version": "1.21.0-1.3.8",
+   "file": "coroutil-neoforge-1.21.0-1.3.8.jar",
+   "url": "https://cdn.modrinth.com/data/rLLJ1OZM/versions/H2YXCYUY/coroutil-neoforge-1.21.0-1.3.8.jar",
+   "sha512": "daae9e37acddedccad05e3f8e565f8b4c237f25b2462e043428f88b32fc27e4bc3a00955ed7426a7d7f93f068b4e96b37e2e42d121d40fdf94a31b6c2b7440e0",
+   "requires": []
+  },
+  "daycount": {
+   "version": "1.6.0-NeoForge-mc1.21",
+   "file": "DayCount-1.6.0-NeoForge-mc1.21.jar",
+   "url": "https://cdn.modrinth.com/data/kexckXV1/versions/uJwuir4k/DayCount-1.6.0-NeoForge-mc1.21.jar",
+   "sha512": "0dff95dd37ce056ef0e2473ee487cd2607429718322d7d116f7c4c7e6fa96f00e2b63e4b9048c0b7f9b8f510a64db63afb2e2619fa33edf03a07915705017b07",
+   "requires": []
+  },
+  "camerapture": {
+   "version": "1.10.12+mc1.21.1-neoforge",
+   "file": "Camerapture-1.10.12+mc1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/9dzLWnmZ/versions/bCB7PwmA/Camerapture-1.10.12%2Bmc1.21.1-neoforge.jar",
+   "sha512": "c6457df1a81f0b48efec54d0e03057afd22d169f10cda97549192300a0d818f9b7551e2aa4008999d207615d06104b529c72728d1ebafb210b6d2adfafb0f3d8",
+   "requires": []
+  },
+  "better-ping-display": {
+   "version": "1.21.1-1.1",
+   "file": "BetterPingDisplay-1.21.1-1.1.jar",
+   "url": "https://cdn.modrinth.com/data/ZvaHbwoZ/versions/AzKubcBR/BetterPingDisplay-1.21.1-1.1.jar",
+   "sha512": "301362230f1e66a6725eb20fae106435f2d9561df631a54091956b052f9a2111a230b238dbeb0ae58a5bfa261be43474ab40315e50eebeeacef5a592e2c3bfbb",
+   "requires": []
+  },
+  "model-gap-fix": {
+   "version": "5591286",
+   "file": "modelfix-1.21-1.10.jar",
+   "url": "https://mediafilez.forgecdn.net/files/5591/286/modelfix-1.21-1.10.jar",
+   "sha512": "647cab9a1bed84e10cfe77732a66bdfe116a6371dcceadcf896083654f7ab39542df4152674b5a3a653e3b36f517f5c1bff4c25db37dd789df9eeb1e1d799c07",
+   "source": "curseforge",
+   "requires": []
+  },
+  "world-play-time": {
+   "version": "5430837",
+   "file": "worldplaytime-1.2.2-1.21-NEOFORGE.jar",
+   "url": "https://mediafilez.forgecdn.net/files/5430/837/worldplaytime-1.2.2-1.21-NEOFORGE.jar",
+   "sha512": "95999bf9a1ebb5f58d6c14a241bed920cbbf6109aae3e16eaf2677875077ebcf40802f8ff4137fc558a338bed3329218865dd4e240e286ed9e6ce41f0b1a6e57",
+   "source": "curseforge",
+   "requires": []
+  },
+  "fetzis-displays": {
+   "version": "8654386",
+   "file": "fetzisdisplays-neoforge-1.1.1-1.21.jar",
+   "url": "https://mediafilez.forgecdn.net/files/8654/386/fetzisdisplays-neoforge-1.1.1-1.21.jar",
+   "sha512": "7322b1716d2415303433a0f20214f98295f7808d0f3b633861fbef43c53b1f32f968edec51bb3142e4f0590be8c8d57e887c7b14c2d471e2814a1eb619fd478f",
+   "source": "curseforge",
+   "requires": []
+  },
+  "architectury-api": {
+   "version": "13.0.11+neoforge",
+   "file": "architectury-13.0.11-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1IiqEQGl/architectury-13.0.11-neoforge.jar",
+   "sha512": "d9f7c3bb8162577dfb461ffdf04bd6a3563c7586934a0e2a744c14421beffb8286f0d88d4c758317003f20f99fe8072a39b9d675af061e036970d36db36027f0",
+   "requires": []
+  },
+  "emi": {
+   "version": "1.1.24+1.21.1+neoforge",
+   "file": "emi-1.1.24+1.21.1+neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar",
+   "sha512": "f4c45ed686fe617311d6debadcb6ace5963e66f8cfe0cfed398231f081f87407070efc7a73c8b695d158f1d87a97180737b9107a46771e77df2bc9a7dc715ebd",
+   "requires": []
   }
  },
  "deployed": {
   "client": [
    "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
    "AmbientSounds_NEOFORGE_v6.3.10_mc1.21.1.jar",
+   "BetterPingDisplay-1.21.1-1.1.jar",
+   "Camerapture-1.10.12+mc1.21.1-neoforge.jar",
    "CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar",
+   "DayCount-1.6.0-NeoForge-mc1.21.jar",
    "DungeonsArise-1.21.1-2.1.68-release.jar",
+   "FarmersDelight-1.21.1-1.3.4.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+   "InvMove-0.9.3+1.21.1-NeoForge.jar",
    "ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
+   "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
    "Philips-Ruins1.21.1-2.0-NeoForge.jar",
    "Structory_1.21.x_v1.3.14.jar",
    "Structory_Towers_1.21.x_v1.0.15.jar",
@@ -562,22 +673,27 @@
    "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
    "[1.21.x] Horde Nights v1.3.15.jar",
+   "architectury-13.0.11-neoforge.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
    "better-clouds-1.13.11+1.21.1-neoforge.jar",
    "blueprint-1.21.1-8.2.0.jar",
    "cave_dust_rethinking-3.4.0+1.21.1-neoforge.jar",
    "cave_dweller-1.4-rc2.jar",
    "cloth-config-15.0.140-neoforge.jar",
+   "coroutil-neoforge-1.21.0-1.3.8.jar",
    "dungeons-and-taverns-v4.4.4.jar",
+   "emi-1.1.24+1.21.1+neoforge.jar",
    "enhancedai-4.2.4.0.jar",
    "entity_model_features-3.3.12-1.21-neoforge.jar",
    "entity_texture_features-7.2.6-1.21-neoforge.jar",
    "entityculling-neoforge-1.11.3-mc1.21.1.jar",
    "fallingleaves-1.21.1-2.6.0.jar",
    "ferritecore-7.0.3-neoforge.jar",
+   "fetzisdisplays-neoforge-1.1.1-1.21.jar",
    "firstperson-neoforge-2.7.3-mc1.21.1.jar",
    "fzzy_config-0.7.7+1.21+neoforge.jar",
    "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "gravestone-neoforge-1.21.1-1.0.40.jar",
    "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
    "hardcore_torches-1.21.0-2.7.jar",
    "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
@@ -589,6 +705,7 @@
    "lambdynamiclights-4.8.11+1.21.1.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
    "lithostitched-1.8.1-neoforge-21.1.jar",
+   "modelfix-1.21-1.10.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
    "more_darkness-neoforge-1.21.1-2.0.1+1.21.1.jar",
    "notenoughanimations-neoforge-1.12.6-mc1.21.1.jar",
@@ -607,12 +724,16 @@
    "upgrade_aquatic-1.21.1-7.0.2.jar",
    "visuality-forge-3.0.0.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar",
+   "watut-neoforge-1.21.0-1.2.7.jar",
+   "worldplaytime-1.2.2-1.21-NEOFORGE.jar",
    "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar"
   ],
   "server": [
    "AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar",
+   "Camerapture-1.10.12+mc1.21.1-neoforge.jar",
    "Chunky-NeoForge-1.4.23.jar",
    "DungeonsArise-1.21.1-2.1.68-release.jar",
+   "FarmersDelight-1.21.1-1.3.4.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
@@ -630,15 +751,19 @@
    "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
    "[1.21.x] Horde Nights v1.3.15.jar",
+   "architectury-13.0.11-neoforge.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
    "blueprint-1.21.1-8.2.0.jar",
    "cave_dweller-1.4-rc2.jar",
    "cloth-config-15.0.140-neoforge.jar",
+   "coroutil-neoforge-1.21.0-1.3.8.jar",
    "dungeons-and-taverns-v4.4.4.jar",
    "enhancedai-4.2.4.0.jar",
    "ferritecore-7.0.3-neoforge.jar",
+   "fetzisdisplays-neoforge-1.1.1-1.21.jar",
    "fzzy_config-0.7.7+1.21+neoforge.jar",
    "geckolib-neoforge-1.21.1-4.9.3.jar",
+   "gravestone-neoforge-1.21.1-1.0.40.jar",
    "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
    "hardcore_torches-1.21.0-2.7.jar",
    "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
@@ -656,7 +781,8 @@
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
-   "voicechat-neoforge-1.21.1-2.6.24.jar"
+   "voicechat-neoforge-1.21.1-2.6.24.jar",
+   "watut-neoforge-1.21.0-1.2.7.jar"
   ]
  },
  "resourcepacks": {
@@ -677,6 +803,19 @@
    "file": "3D Default 1.20+ v1.16.0.zip",
    "url": "https://cdn.modrinth.com/data/5aPp18Lx/versions/ii4vkhQ0/3D%20Default%201.20%2B%20v1.16.0.zip",
    "sha512": "729c0973cbe7086970775db943821b996242b5fc90a316ca58ec1ae05514ecbd7e8fa8c6aa0cf4445011a78425d5a595ac765e34c066db594f2aa02ccea80bbc"
+  },
+  "golden-days": {
+   "version": "16.5",
+   "file": "golden-days-base-16.5-[1.20-to-26.4].zip",
+   "url": "https://cdn.modrinth.com/data/BFzJ6aQL/versions/rhfgMfhx/golden-days-base-16.5-%5B1.20-to-26.4%5D.zip",
+   "sha512": "d199da92241ae0b9a1fcdee3499a528a81b3242a1b40477f4149ab3543893df18acd70776c80bc8c7ee8e7a99fa312eb461c92b0191bb1b3dc3d45e2ee895d21"
+  },
+  "golden-days-mod-compat": {
+   "version": "7303039",
+   "file": "Golden Days Mod Compat.zip",
+   "url": "https://mediafilez.forgecdn.net/files/7303/39/Golden%20Days%20Mod%20Compat.zip",
+   "sha512": "513f0ffa24f7d6dc8300d2189d39b04abb6be33fb4411622b6abf768d155ded634b862acdbb4aa9b25ed5221dd009ba89b525e5346de53195bcfea8c087ad12b",
+   "source": "curseforge"
   }
  }
 }

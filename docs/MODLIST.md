@@ -108,7 +108,23 @@
 | Upgrade Aquatic + Blueprint | 7.0.2 / 8.2.0 | C+S | Подводные опасности в ванильном стиле (Thrasher и др.) |
 | Aquamirae | — | — | Отложен: свой мини-сеттинг с боссом и сетами брони. Вернуться позже |
 
-## Партия 5 — Выживание и удобство
+## Партия 5 — Выживание и удобство (установлено 19 окт)
+
+| Мод / пак | Источник | Сторона | Зачем |
+|---|---|---|---|
+| Farmer's Delight | Modrinth | C+S | Готовка |
+| Gravestone | Modrinth | C+S | Надгробие с вещами |
+| EMI | Modrinth | C | Рецепты по R/U, боковые панели выключены (`config/emi.css`). JEI отклонён: его список нельзя скрыть по умолчанию |
+| InvMove, Mouse Tweaks | Modrinth | C | Удобство инвентаря |
+| What Are They Up To (+ CoroUtil) | Modrinth | C+S | Анимации других игроков (печатает, в меню) |
+| Day Count, Better Ping Display, World Play Time | Modrinth / CF | C | HUD-мелочи |
+| Model Gap Fix | CurseForge | C | Щели в моделях предметов |
+| Fetzi's Displays (+ Architectury API) | CurseForge | C+S | Витрины для предметов |
+| Camerapture | Modrinth | C+S | Фотоаппарат |
+| Golden Days + Golden Days Mod Compat (ресурс-паки) | Modrinth / CF | C | Старые текстуры; ARR — не перезаливать в репозиторий лаунчера |
+| ❌ Lootr, DarkLoot, Way Better Title Bar, Jade, KubeJS | — | — | Отклонены (избыток лута / сомнительный мод / неизвестность / не нужен) |
+
+### Старое содержимое партии 5
 
 | Мод | Версия | Сторона | Статус | Зачем |
 |---|---|---|---|---|

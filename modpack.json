@@ -364,6 +364,79 @@
       "slug": "blueprint",
       "side": "both",
       "batch": "4c"
+    },
+    {
+      "slug": "farmers-delight",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "gravestone-mod",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "invmove",
+      "side": "client",
+      "batch": "5"
+    },
+    {
+      "slug": "mouse-tweaks",
+      "side": "client",
+      "batch": "5"
+    },
+    {
+      "slug": "what-are-they-up-to",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "coroutil",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "daycount",
+      "side": "client",
+      "batch": "5"
+    },
+    {
+      "slug": "camerapture",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "better-ping-display",
+      "side": "client",
+      "batch": "5"
+    },
+    {
+      "slug": "model-gap-fix",
+      "side": "client",
+      "batch": "5",
+      "cf": true
+    },
+    {
+      "slug": "world-play-time",
+      "side": "client",
+      "batch": "5",
+      "cf": true
+    },
+    {
+      "slug": "fetzis-displays",
+      "side": "both",
+      "batch": "5",
+      "cf": true
+    },
+    {
+      "slug": "architectury-api",
+      "side": "both",
+      "batch": "5"
+    },
+    {
+      "slug": "emi",
+      "side": "client",
+      "batch": "5"
     }
   ],
   "resourcepacks": [
@@ -375,6 +448,13 @@
     },
     {
       "slug": "3d-default"
+    },
+    {
+      "slug": "golden-days"
+    },
+    {
+      "slug": "golden-days-mod-compat",
+      "cf": true
     }
   ]
 }
