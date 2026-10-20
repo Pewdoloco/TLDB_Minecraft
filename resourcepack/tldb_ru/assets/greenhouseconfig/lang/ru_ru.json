@@ -1,0 +1,4 @@
+{
+  "command.greenhouseconfig.reload.success": "Настройки «%s» перезагружены.",
+  "command.greenhouseconfig.reload.error": "Не удалось перезагрузить настройки «%s»."
+}

@@ -851,6 +851,10 @@
   "server:emi.css": "b69d847f8c2fa41bab6846a04c846bb474bd17538f3b1a1fced06a44381a5c68",
   "server:entity_model_features.json": "4147c849b9a8ca0e010ec9ba80fe6a60437e27cecd045aafdba1fdccff63e727",
   "server:improvedmobs/equipment.json": "0141551a533a2b50b91a880a3565f82d894e0cd904d60f05d920073abd25c450",
-  "server:sodium-extra-options.json": "0aaa7008633663b47ad6af9ef1fa6256f799f926d8c7f3d0894f9b35a17f799b"
+  "server:sodium-extra-options.json": "0aaa7008633663b47ad6af9ef1fa6256f799f926d8c7f3d0894f9b35a17f799b",
+  "server:hardcore_torches-common.toml": "f639d839bdb8aa999c1e84d59d9d1120d499a80857920ea76c5f86fb00d6436a",
+  "client:hardcore_torches-common.toml": "f639d839bdb8aa999c1e84d59d9d1120d499a80857920ea76c5f86fb00d6436a",
+  "client:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a",
+  "server:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a"
  }
 }
