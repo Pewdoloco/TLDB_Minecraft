@@ -237,6 +237,7 @@ def pull(side, rel):
     """Забрать изменённый на месте конфиг в мастер-копию проекта."""
     src = Path(PACK["paths"][side]) / "config" / rel
     dst = ROOT / "config" / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dst)
     lock = load_lock()
     lock.setdefault("deployed_configs", {})[f"{side}:{rel}"] = hashlib.sha256(dst.read_bytes()).hexdigest()
