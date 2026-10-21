@@ -1,1 +1,31 @@
-{ "values": ["minecraft:zombie", "minecraft:husk", "minecraft:zombie_villager"] }
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:zombie_villager",
+    {
+      "id": "luminous_monsters:swamp_zombie",
+      "required": false
+    },
+    {
+      "id": "luminous_monsters:glacial_zombie",
+      "required": false
+    },
+    {
+      "id": "luminous_monsters:cherry_zombie",
+      "required": false
+    },
+    {
+      "id": "luminous_monsters:dark_oak_zombie",
+      "required": false
+    },
+    {
+      "id": "luminous_monsters:miner_zombie",
+      "required": false
+    },
+    {
+      "id": "luminous_monsters:savanna_zombie",
+      "required": false
+    }
+  ]
+}

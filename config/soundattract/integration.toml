@@ -21,12 +21,12 @@
 		quantifiedSoundScoreSliceCacheMaxEntries = 4096
 
 	[integration.enhanced_ai_inspired]
-		enableBlockBreaking = false
+		enableBlockBreaking = true
 		# Default: 1.5
 		# Range: -1.0 ~ 100.0
 		blockBreakingTimeMultiplier = 1.5
-		blockBreakingToolOnly = false
-		blockBreakingProperToolOnly = false
+		blockBreakingToolOnly = true
+		blockBreakingProperToolOnly = true
 		enableTeleportToSound = false
 		# Default: 0.35
 		# Range: 0.0 ~ 1.0
@@ -86,7 +86,7 @@
 
 	[integration.relentless_undead_inspired]
 		enableRelentlessClimbing = true
-		relentlessEligibleMobs = ["minecraft:zombie", "minecraft:husk", "minecraft:drowned"]
+		relentlessEligibleMobs = ["minecraft:zombie", "minecraft:husk", "minecraft:drowned", "luminous_monsters:swamp_zombie", "luminous_monsters:glacial_zombie", "luminous_monsters:cherry_zombie", "luminous_monsters:dark_oak_zombie", "luminous_monsters:miner_zombie", "luminous_monsters:savanna_zombie"]
 		zombiesIgnoreHeight = false
 		zombiesCanStack = true
 		# Default: 0.5

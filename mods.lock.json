@@ -746,6 +746,15 @@
    "url": "https://cdn.modrinth.com/data/iGEl6Crx/versions/EAjbdreT/biolith-neoforge-3.0.14.jar",
    "sha512": "49d225425627eca3b52514752ad297d39c571853a72f4e539c6e233a1289126fbb50593b01af2a782369e1aca55654e225ae25d494c3885baf6ed9fe212887ad",
    "requires": []
+  },
+  "luminous-monsters": {
+   "version": "1.2.8",
+   "file": "Luminous Monsters V1.2.8 - NeoForge 1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/TzC3nDsQ/versions/TfJjGBM2/Luminous%20Monsters%20V1.2.8%20-%20NeoForge%201.21.1.jar",
+   "sha512": "5eaffa5439b89c66b78513eccd860ce569958c27e615346bc786c19f4a998658e0d22268b5c49874c4e9d1845087a550c8625b43f0107c6a7735ae35b56b69db",
+   "requires": [
+    "8BmcQJ2H"
+   ]
   }
  },
  "deployed": {
@@ -763,6 +772,7 @@
    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
    "InvMove-0.9.3+1.21.1-NeoForge.jar",
    "ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
+   "Luminous Monsters V1.2.8 - NeoForge 1.21.1.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
    "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
@@ -837,6 +847,7 @@
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "tldb_fixes-1.1.0.jar",
    "tools-on-my-back-1.1.2+1.21.1+neoforge.jar",
    "underwater_village-1.0.2-neoforge-1.21.1.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
@@ -855,6 +866,7 @@
    "FarmersDelight-1.21.1-1.3.4.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "Incendium_1.21.x_v5.4.4.jar",
+   "Luminous Monsters V1.2.8 - NeoForge 1.21.1.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
    "Philips-Ruins1.21.1-2.0-NeoForge.jar",
@@ -909,6 +921,7 @@
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "tldb_fixes-1.1.0.jar",
    "underwater_village-1.0.2-neoforge-1.21.1.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar",
@@ -947,8 +960,8 @@
   "client:improvedmobs/common.toml": "10dd4f8a13b824351a2af8e2b6f8cd66db7bcc36f262211ee97abe48f053de7e",
   "client:incontrol/spawner.json": "32949cded631d76194b448f7a8837bb03a3ff4e4ddea19b0c978caa5d96b096d",
   "client:more_darkness.json": "1580fce73e013fc32bab1f2d9e897b7f3aabfff6b06c0ddad1e9f7f313f82af7",
-  "client:soundattract/general.toml": "2a8c6c62f7cfaa852ec005f03dced769e24916d9c0e71eb1e0c215bce5ab9e87",
-  "client:soundattract/integration.toml": "0166490df5abd7b35cc682f2bb9e8347ec31a21c9585a8933397f420e357da9a",
+  "client:soundattract/general.toml": "799dabf98d646ae7e6aa9aeca334e61ac6a6ef7d65148537d91bb375984175cb",
+  "client:soundattract/integration.toml": "c8fb18dcd06ed43ab3587955d89bf847bac7650783f5ae222284251b92ef4759",
   "client:soundattract/stealth.toml": "6bf848ae124354366c018bfcd34302e282ed1149be31f26964c1a5bc0f76b650",
   "client:incontrol/areas.json": "570f55e509ca8fa2bb9a23ab19f3751abd11063b0fd801e52e0ace59b825c774",
   "client:incontrol/spawn.json": "8560fc9a75c92280c52c7233a5707534500254c14b7b97e4c00b7665c2e823fe",
@@ -957,22 +970,24 @@
   "server:improvedmobs/common.toml": "10dd4f8a13b824351a2af8e2b6f8cd66db7bcc36f262211ee97abe48f053de7e",
   "server:incontrol/spawner.json": "32949cded631d76194b448f7a8837bb03a3ff4e4ddea19b0c978caa5d96b096d",
   "server:more_darkness.json": "1580fce73e013fc32bab1f2d9e897b7f3aabfff6b06c0ddad1e9f7f313f82af7",
-  "server:soundattract/general.toml": "2a8c6c62f7cfaa852ec005f03dced769e24916d9c0e71eb1e0c215bce5ab9e87",
-  "server:soundattract/integration.toml": "0166490df5abd7b35cc682f2bb9e8347ec31a21c9585a8933397f420e357da9a",
+  "server:soundattract/general.toml": "799dabf98d646ae7e6aa9aeca334e61ac6a6ef7d65148537d91bb375984175cb",
+  "server:soundattract/integration.toml": "c8fb18dcd06ed43ab3587955d89bf847bac7650783f5ae222284251b92ef4759",
   "server:soundattract/stealth.toml": "6bf848ae124354366c018bfcd34302e282ed1149be31f26964c1a5bc0f76b650",
   "server:incontrol/areas.json": "570f55e509ca8fa2bb9a23ab19f3751abd11063b0fd801e52e0ace59b825c774",
   "server:incontrol/spawn.json": "8560fc9a75c92280c52c7233a5707534500254c14b7b97e4c00b7665c2e823fe",
   "client:emi.css": "b69d847f8c2fa41bab6846a04c846bb474bd17538f3b1a1fced06a44381a5c68",
-  "client:entity_model_features.json": "4147c849b9a8ca0e010ec9ba80fe6a60437e27cecd045aafdba1fdccff63e727",
+  "client:entity_model_features.json": "29a2b03f99239bff40c55d20810c593d9350b882cf0054bfdc154b0ce2ab09ab",
   "client:improvedmobs/equipment.json": "0141551a533a2b50b91a880a3565f82d894e0cd904d60f05d920073abd25c450",
   "client:sodium-extra-options.json": "0aaa7008633663b47ad6af9ef1fa6256f799f926d8c7f3d0894f9b35a17f799b",
   "server:emi.css": "b69d847f8c2fa41bab6846a04c846bb474bd17538f3b1a1fced06a44381a5c68",
-  "server:entity_model_features.json": "4147c849b9a8ca0e010ec9ba80fe6a60437e27cecd045aafdba1fdccff63e727",
+  "server:entity_model_features.json": "29a2b03f99239bff40c55d20810c593d9350b882cf0054bfdc154b0ce2ab09ab",
   "server:improvedmobs/equipment.json": "0141551a533a2b50b91a880a3565f82d894e0cd904d60f05d920073abd25c450",
   "server:sodium-extra-options.json": "0aaa7008633663b47ad6af9ef1fa6256f799f926d8c7f3d0894f9b35a17f799b",
   "server:hardcore_torches-common.toml": "f639d839bdb8aa999c1e84d59d9d1120d499a80857920ea76c5f86fb00d6436a",
   "client:hardcore_torches-common.toml": "f639d839bdb8aa999c1e84d59d9d1120d499a80857920ea76c5f86fb00d6436a",
   "client:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a",
-  "server:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a"
+  "server:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a",
+  "server:cave_dweller/server_config.toml": "60d5f3e89236266e24ef251fbc8a94f2d0f091a089284f617a6cc195b175d540",
+  "client:cave_dweller/server_config.toml": "60d5f3e89236266e24ef251fbc8a94f2d0f091a089284f617a6cc195b175d540"
  }
 }

@@ -505,6 +505,11 @@
       "slug": "biolith",
       "side": "both",
       "batch": "6"
+    },
+    {
+      "slug": "luminous-monsters",
+      "side": "both",
+      "batch": "6"
     }
   ],
   "resourcepacks": [
