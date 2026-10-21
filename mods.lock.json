@@ -654,6 +654,98 @@
    "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar",
    "sha512": "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186aca840710df2dbe0a18b37758695fef2ae1a902c10b3706e3de772937",
    "requires": []
+  },
+  "door_knocker": {
+   "version": "1.3",
+   "file": "door_knocker-neoforge-1.21.1-1.3.jar",
+   "url": "https://cdn.modrinth.com/data/m9LZE0oe/versions/yhxKszBw/door_knocker-neoforge-1.21.1-1.3.jar",
+   "sha512": "2880f623c6a86090cd7d28537b2927a0b14723c5fad99454548363d04b770824fb6e35e1d0a7f3c295425ce74a4fa6d5dacdaf1621397715e6105e0c9d4d5013",
+   "requires": []
+  },
+  "darker-depths": {
+   "version": "2.1.6-1.21.1",
+   "file": "darkerdepths-2.1.6.jar",
+   "url": "https://cdn.modrinth.com/data/wCbFXJKH/versions/yzhGIe6b/darkerdepths-2.1.6.jar",
+   "sha512": "cb9aca36142d3baa1ec948fef4596a31a9324b4bf83e000c3d2b72ba5da98533e04fdb5fe2f2fecbe6063583a0a3b4b99b1b9a673b52e537c5b703e46f2c6db4",
+   "requires": [
+    "8BmcQJ2H"
+   ]
+  },
+  "realm-rpg-fallen-adventurers": {
+   "version": "1.1.0",
+   "file": "realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/tu54PMAb/versions/x1Blh0Gt/realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar",
+   "sha512": "92c1ae32f93102251503f223a7780636c84e142a0de52cbd5aa62eadf39d452b0270b57166d429e8f00f9693c45e3b81d42598d0b0a3859f88ae15324784c286",
+   "requires": []
+  },
+  "underwater-village": {
+   "version": "1.0.2",
+   "file": "underwater_village-1.0.2-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/b4628Bd1/versions/ZCmcmtOR/underwater_village-1.0.2-neoforge-1.21.1.jar",
+   "sha512": "87362fb9df4851e5445d6536bbe4a149f9effb38def78ffaed6f33fe656d1333add9566983a13b2038796b6c7ac7a26961e2306c66bf5c7ca43704babc1738df",
+   "requires": []
+  },
+  "animal-garden-crocodile": {
+   "version": "1.0.0-neoforge-1.21.1-21.1.219",
+   "file": "animalgarden-crocodile-1.0.0-neoforge-1.21.1-21.1.219.jar",
+   "url": "https://cdn.modrinth.com/data/Gg7RMAJ0/versions/zZqCjgUb/animalgarden-crocodile-1.0.0-neoforge-1.21.1-21.1.219.jar",
+   "sha512": "d6f0bb86677a5b8ee6f22453febc101cef4f1aec64e1cdb875126e7900e42b6b5ef2dcc8c15fd05500c5d8ddd0d94aafc4d5500385351739e71528466a9f8142",
+   "requires": [
+    "KkHnyaL6"
+   ]
+  },
+  "incendium": {
+   "version": "5.4.4",
+   "file": "Incendium_1.21.x_v5.4.4.jar",
+   "url": "https://cdn.modrinth.com/data/ZVzW5oNS/versions/7mVvV9Th/Incendium_1.21.x_v5.4.4.jar",
+   "sha512": "ca897be9059ea691860715dac6c0ccd934720d7d42c8af45b95257e8f91a6c9470f506bfb9ef3c770e6a6c57e58885add2126150a35927848817433fd227ce0e",
+   "requires": []
+  },
+  "fading-depths": {
+   "version": "9207263",
+   "file": "fading-depths-1.21.1-1.0.0.jar",
+   "url": "https://mediafilez.forgecdn.net/files/9207/263/fading-depths-1.21.1-1.0.0.jar",
+   "sha512": "6ef7098f56339d86e26d9f62cc7ca12cf2c9626305e9c6a80d13f09277f6f28b7641225ebffd3dad7859dee31a214f9e6a387c14f1f0fed92f9a5ec6401cf821",
+   "source": "curseforge",
+   "requires": []
+  },
+  "lively-interactions": {
+   "version": "7673030",
+   "file": "livelyinteractions-0.1.1-mc1.21.1-neoforge.jar",
+   "url": "https://mediafilez.forgecdn.net/files/7673/30/livelyinteractions-0.1.1-mc1.21.1-neoforge.jar",
+   "sha512": "e143e4a0c9204bcfe1746d7aa43fdf12e37c21347684163f1986a0b19c88eb47a3cb0fbdb2ad4a3b235ba15fb668405d014ff200de43fa5fe1c75c8d4e8f6f42",
+   "source": "curseforge",
+   "requires": []
+  },
+  "horses-with-chests": {
+   "version": "8456210",
+   "file": "horse-chests-neoforge-1.21.1-1.0.2.jar",
+   "url": "https://mediafilez.forgecdn.net/files/8456/210/horse-chests-neoforge-1.21.1-1.0.2.jar",
+   "sha512": "c518270e08350cb44911db89cbbd21e9cd60f814fcb79cd30a597b282a6dfd661e11f912913a2bf08a904fbf6d1c121df1d27805bd2d6ac20e3aaee370e00b6c",
+   "source": "curseforge",
+   "requires": []
+  },
+  "lost-ocean-whale": {
+   "version": "7550802",
+   "file": "lost_ocean_whale-1.0.0-neoforge-1.21.1.jar",
+   "url": "https://mediafilez.forgecdn.net/files/7550/802/lost_ocean_whale-1.0.0-neoforge-1.21.1.jar",
+   "sha512": "ff3a01e7241fbf5859f3877b35adb423733df71bd3c7bb04004b4bdf08f6ef35d9a75c2782185075dde865e886edd384bdfceb64bf1593f003c7b089ed902bb0",
+   "source": "curseforge",
+   "requires": []
+  },
+  "aquarius-libs": {
+   "version": "1.2.0-neoforge-1.21.1-21.1.217",
+   "file": "aquariuslibs-1.2.0-neoforge-1.21.1-21.1.217.jar",
+   "url": "https://cdn.modrinth.com/data/KkHnyaL6/versions/sPrpmle3/aquariuslibs-1.2.0-neoforge-1.21.1-21.1.217.jar",
+   "sha512": "4521e42504e1ecc73aab95895655425eb0914ddb964b242edea77f9bf38c406d63232187212b7cb3295821243599b6ba3d4b21805439aedd0df9f0ed4db9bb42",
+   "requires": []
+  },
+  "biolith": {
+   "version": "3.0.14",
+   "file": "biolith-neoforge-3.0.14.jar",
+   "url": "https://cdn.modrinth.com/data/iGEl6Crx/versions/EAjbdreT/biolith-neoforge-3.0.14.jar",
+   "sha512": "49d225425627eca3b52514752ad297d39c571853a72f4e539c6e233a1289126fbb50593b01af2a782369e1aca55654e225ae25d494c3885baf6ed9fe212887ad",
+   "requires": []
   }
  },
  "deployed": {
@@ -688,21 +780,27 @@
    "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
    "[1.21.x] Horde Nights v1.3.15.jar",
+   "animalgarden-crocodile-1.0.0-neoforge-1.21.1-21.1.219.jar",
    "appleskin-neoforge-mc1.21-3.0.9.jar",
+   "aquariuslibs-1.2.0-neoforge-1.21.1-21.1.217.jar",
    "architectury-13.0.11-neoforge.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
    "better-clouds-1.13.11+1.21.1-neoforge.jar",
+   "biolith-neoforge-3.0.14.jar",
    "blueprint-1.21.1-8.2.0.jar",
    "cave_dust_rethinking-3.4.0+1.21.1-neoforge.jar",
    "cave_dweller-1.4-rc2.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "coroutil-neoforge-1.21.0-1.3.8.jar",
+   "darkerdepths-2.1.6.jar",
+   "door_knocker-neoforge-1.21.1-1.3.jar",
    "dungeons-and-taverns-v4.4.4.jar",
    "emi-1.1.24+1.21.1+neoforge.jar",
    "enhancedai-4.2.4.0.jar",
    "entity_model_features-3.3.12-1.21-neoforge.jar",
    "entity_texture_features-7.2.6-1.21-neoforge.jar",
    "entityculling-neoforge-1.11.3-mc1.21.1.jar",
+   "fading-depths-1.21.1-1.0.0.jar",
    "fallingleaves-1.21.1-2.6.0.jar",
    "ferritecore-7.0.3-neoforge.jar",
    "fetzisdisplays-neoforge-1.1.1-1.21.jar",
@@ -713,6 +811,7 @@
    "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
    "hardcore_torches-1.21.0-2.7.jar",
    "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+   "horse-chests-neoforge-1.21.1-1.0.2.jar",
    "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
    "incontrol-1.21-10.3.0.jar",
    "insanelib-2.4.33.1.jar",
@@ -721,11 +820,13 @@
    "lambdynamiclights-4.8.11+1.21.1.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
    "lithostitched-1.8.1-neoforge-21.1.jar",
+   "lost_ocean_whale-1.0.0-neoforge-1.21.1.jar",
    "modelfix-1.21-1.10.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
    "more_darkness-neoforge-1.21.1-2.0.1+1.21.1.jar",
    "notenoughanimations-neoforge-1.12.6-mc1.21.1.jar",
    "particlerain-4.0.2+1.21.1-neoforge.jar",
+   "realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar",
    "skinlayers3d-neoforge-1.11.3-mc1.21.1.jar",
    "sodium-extra-neoforge-0.9.4+mc1.21.1.jar",
    "sodium-neoforge-0.8.13+mc1.21.1.jar",
@@ -737,6 +838,7 @@
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
    "tools-on-my-back-1.1.2+1.21.1+neoforge.jar",
+   "underwater_village-1.0.2-neoforge-1.21.1.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
    "visuality-forge-3.0.0.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar",
@@ -752,6 +854,7 @@
    "DungeonsArise-1.21.1-2.1.68-release.jar",
    "FarmersDelight-1.21.1-1.3.4.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
+   "Incendium_1.21.x_v5.4.4.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
    "Philips-Ruins1.21.1-2.0-NeoForge.jar",
@@ -768,13 +871,18 @@
    "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
    "[1.21.x] Horde Nights v1.3.15.jar",
+   "animalgarden-crocodile-1.0.0-neoforge-1.21.1-21.1.219.jar",
    "appleskin-neoforge-mc1.21-3.0.9.jar",
+   "aquariuslibs-1.2.0-neoforge-1.21.1-21.1.217.jar",
    "architectury-13.0.11-neoforge.jar",
    "balm-neoforge-1.21.1-21.0.66.jar",
+   "biolith-neoforge-3.0.14.jar",
    "blueprint-1.21.1-8.2.0.jar",
    "cave_dweller-1.4-rc2.jar",
    "cloth-config-15.0.140-neoforge.jar",
    "coroutil-neoforge-1.21.0-1.3.8.jar",
+   "darkerdepths-2.1.6.jar",
+   "door_knocker-neoforge-1.21.1-1.3.jar",
    "dungeons-and-taverns-v4.4.4.jar",
    "enhancedai-4.2.4.0.jar",
    "ferritecore-7.0.3-neoforge.jar",
@@ -785,19 +893,23 @@
    "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.0.jar",
    "hardcore_torches-1.21.0-2.7.jar",
    "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+   "horse-chests-neoforge-1.21.1-1.0.2.jar",
    "improvedmobs-1.21.1-1.16.0.b-neoforge.jar",
    "incontrol-1.21-10.3.0.jar",
    "insanelib-2.4.33.1.jar",
    "kotlinforforge-5.12.0-all.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
    "lithostitched-1.8.1-neoforge-21.1.jar",
+   "lost_ocean_whale-1.0.0-neoforge-1.21.1.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
+   "realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar",
    "soundattract-6.3.8d.jar",
    "spark-1.10.124-neoforge.jar",
    "stevesrealisticsleep-1.12.1-neoforge-1.21.1.jar",
    "stormiespiders-neoforge-1.21.1-3.3.2.jar",
    "tectonic-3.0.28-neoforge-21.1.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
+   "underwater_village-1.0.2-neoforge-1.21.1.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar",
    "watut-neoforge-1.21.0-1.2.7.jar"
@@ -821,6 +933,12 @@
    "file": "3D Default 1.20+ v1.16.0.zip",
    "url": "https://cdn.modrinth.com/data/5aPp18Lx/versions/ii4vkhQ0/3D%20Default%201.20%2B%20v1.16.0.zip",
    "sha512": "729c0973cbe7086970775db943821b996242b5fc90a316ca58ec1ae05514ecbd7e8fa8c6aa0cf4445011a78425d5a595ac765e34c066db594f2aa02ccea80bbc"
+  },
+  "better-lanterns": {
+   "version": "1.2+1.21",
+   "file": "Better+Lanterns+v1.2(mc-1.21).zip",
+   "url": "https://cdn.modrinth.com/data/PGGrfcvL/versions/jRAsb6KQ/Better%2BLanterns%2Bv1.2%28mc-1.21%29.zip",
+   "sha512": "e2bbb4555928f418ec5953228fe0200ae62baffa7fc3a189cf3595843061ea76f61465d591ebdb07b05d9d2f281f6b64944f55e99343d8700f2c5f475f40f745"
   }
  },
  "deployed_configs": {
@@ -829,7 +947,7 @@
   "client:improvedmobs/common.toml": "10dd4f8a13b824351a2af8e2b6f8cd66db7bcc36f262211ee97abe48f053de7e",
   "client:incontrol/spawner.json": "32949cded631d76194b448f7a8837bb03a3ff4e4ddea19b0c978caa5d96b096d",
   "client:more_darkness.json": "1580fce73e013fc32bab1f2d9e897b7f3aabfff6b06c0ddad1e9f7f313f82af7",
-  "client:soundattract/general.toml": "5669269abd883155cbd0485c0add8317e9273eca821b1d100b5d17d3daeaeb8f",
+  "client:soundattract/general.toml": "2a8c6c62f7cfaa852ec005f03dced769e24916d9c0e71eb1e0c215bce5ab9e87",
   "client:soundattract/integration.toml": "0166490df5abd7b35cc682f2bb9e8347ec31a21c9585a8933397f420e357da9a",
   "client:soundattract/stealth.toml": "6bf848ae124354366c018bfcd34302e282ed1149be31f26964c1a5bc0f76b650",
   "client:incontrol/areas.json": "570f55e509ca8fa2bb9a23ab19f3751abd11063b0fd801e52e0ace59b825c774",
@@ -839,7 +957,7 @@
   "server:improvedmobs/common.toml": "10dd4f8a13b824351a2af8e2b6f8cd66db7bcc36f262211ee97abe48f053de7e",
   "server:incontrol/spawner.json": "32949cded631d76194b448f7a8837bb03a3ff4e4ddea19b0c978caa5d96b096d",
   "server:more_darkness.json": "1580fce73e013fc32bab1f2d9e897b7f3aabfff6b06c0ddad1e9f7f313f82af7",
-  "server:soundattract/general.toml": "5669269abd883155cbd0485c0add8317e9273eca821b1d100b5d17d3daeaeb8f",
+  "server:soundattract/general.toml": "2a8c6c62f7cfaa852ec005f03dced769e24916d9c0e71eb1e0c215bce5ab9e87",
   "server:soundattract/integration.toml": "0166490df5abd7b35cc682f2bb9e8347ec31a21c9585a8933397f420e357da9a",
   "server:soundattract/stealth.toml": "6bf848ae124354366c018bfcd34302e282ed1149be31f26964c1a5bc0f76b650",
   "server:incontrol/areas.json": "570f55e509ca8fa2bb9a23ab19f3751abd11063b0fd801e52e0ace59b825c774",

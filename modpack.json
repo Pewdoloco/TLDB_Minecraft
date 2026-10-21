@@ -447,6 +447,64 @@
       "slug": "appleskin",
       "side": "both",
       "batch": "5"
+    },
+    {
+      "slug": "door_knocker",
+      "side": "both",
+      "batch": "6"
+    },
+    {
+      "slug": "darker-depths",
+      "side": "both",
+      "batch": "6"
+    },
+    {
+      "slug": "realm-rpg-fallen-adventurers",
+      "side": "both",
+      "batch": "6"
+    },
+    {
+      "slug": "underwater-village",
+      "side": "both",
+      "batch": "6"
+    },
+    {
+      "slug": "animal-garden-crocodile",
+      "side": "both",
+      "batch": "6"
+    },
+    {
+      "slug": "incendium",
+      "side": "server",
+      "batch": "6"
+    },
+    {
+      "slug": "fading-depths",
+      "side": "client",
+      "batch": "6",
+      "cf": true
+    },
+    {
+      "slug": "horses-with-chests",
+      "side": "both",
+      "batch": "6",
+      "cf": true
+    },
+    {
+      "slug": "lost-ocean-whale",
+      "side": "both",
+      "batch": "6",
+      "cf": true
+    },
+    {
+      "slug": "aquarius-libs",
+      "side": "both",
+      "batch": "6"
+    },
+    {
+      "slug": "biolith",
+      "side": "both",
+      "batch": "6"
     }
   ],
   "resourcepacks": [
@@ -458,6 +516,9 @@
     },
     {
       "slug": "3d-default"
+    },
+    {
+      "slug": "better-lanterns"
     }
   ]
 }
