@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hardcore_torches:oil_can"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "tldb:hints/oil_can"
+  }
+}

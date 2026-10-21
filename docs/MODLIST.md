@@ -157,6 +157,7 @@
 | ~~From The Caves, Railcraft Reborn, D&D Spellbooks, Eating Animation~~ | — | — | ❌ | Скримеры/стиль; техно; магия; нужен GroovyModLoader |
 
 ## Наши слои (пишем сами)
+- **Мод `tldb_fixes`** (`fixes/`, сборка `python -I scripts/build_fixes.py` → `mods_local/`, раскладывает `modsync deploy` на обе стороны). Миксины: Hardcore Torches на выделенном сервере читал клиентскую настройку `fuelMessage` и падал — фонари не заправлялись и не зажигались, ПКМ по факелу/костру сыпал ошибки (теперь значение по умолчанию); Door Knocker не открывает двери из тега `tldb:fortified` и не открываемые рукой (железные) — только стучит.
 
 | Что | Где | Описание |
 |---|---|---|

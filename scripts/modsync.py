@@ -150,7 +150,12 @@ def check_deps(lock):
 def wanted(side):
     lock = load_lock()
     return {lock["mods"][m["slug"]]["file"] for m in PACK["mods"]
-            if m["side"] in (side, "both") and m["slug"] in lock["mods"]}
+            if m["side"] in (side, "both") and m["slug"] in lock["mods"]} | local_mods()
+
+
+def local_mods():
+    """Наши собственные моды (mods_local/*.jar, см. build_fixes.py) — на обе стороны."""
+    return {p.name for p in (ROOT / "mods_local").glob("*.jar")}
 
 
 def deploy():
@@ -165,8 +170,11 @@ def deploy():
                 p.unlink()
                 print(f"- {side}: {old}")
         for name in sorted(want):
-            src, dst = MODS / name, target / name
-            if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+            src, dst = (ROOT / "mods_local" / name if name in local_mods() else MODS / name), target / name
+            changed = not dst.exists() or dst.stat().st_size != src.stat().st_size
+            if not changed and name in local_mods():  # наши jar пересобираются — сравниваем содержимое
+                changed = dst.read_bytes() != src.read_bytes()
+            if changed:
                 shutil.copy2(src, dst)
                 print(f"+ {side}: {name}")
         lock["deployed"][side] = sorted(want)

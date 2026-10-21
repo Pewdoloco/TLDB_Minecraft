@@ -1,0 +1,27 @@
+modLoader = "lowcodefml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "tldb_fixes"
+version = "1.0.0"
+displayName = "The Long Dark Below: Fixes"
+authors = "Pewdoloco"
+description = '''Заплатки сборки The Long Dark Below: Hardcore Torches на выделенном сервере, Door Knocker не открывает укреплённые двери.'''
+
+[[mixins]]
+config = "tldb_fixes.mixins.json"
+
+[[dependencies.tldb_fixes]]
+modId = "hardcore_torches"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tldb_fixes]]
+modId = "door_knocker"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"

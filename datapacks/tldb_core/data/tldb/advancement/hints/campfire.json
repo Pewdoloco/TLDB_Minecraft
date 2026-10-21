@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hardcore_torches:hardcore_campfire",
+              "hardcore_torches:unlit_campfire"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "tldb:hints/campfire"
+  }
+}

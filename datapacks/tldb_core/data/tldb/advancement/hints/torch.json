@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hardcore_torches:lit_torch",
+              "hardcore_torches:unlit_torch",
+              "hardcore_torches:lit_soul_torch",
+              "hardcore_torches:unlit_soul_torch"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "tldb:hints/torch"
+  }
+}
