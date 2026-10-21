@@ -8,7 +8,8 @@
     "HtTorchBlockMixin",
     "HtCampfireMixin",
     "DoorKnockerManagerMixin",
-    "MeleeAttackGoalMixin"
+    "MeleeAttackGoalMixin",
+    "SoundAttractEaiCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1
