@@ -9,7 +9,8 @@
     "HtCampfireMixin",
     "DoorKnockerManagerMixin",
     "MeleeAttackGoalMixin",
-    "SoundAttractEaiCompatMixin"
+    "SoundAttractEaiCompatMixin",
+    "CaveDwellerMinerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
