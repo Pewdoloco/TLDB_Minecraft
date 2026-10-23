@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:remove_spawns",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "entity_types": [
+    "minecraft:zombie",
+    "minecraft:skeleton"
+  ]
+}

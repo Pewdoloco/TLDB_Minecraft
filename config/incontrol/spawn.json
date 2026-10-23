@@ -1,0 +1,7 @@
+[
+  {
+    "mob": ["minecraft:zombie", "minecraft:skeleton"],
+    "biome": ["minecraft:dripstone_caves", "minecraft:lush_caves"],
+    "result": "deny"
+  }
+]

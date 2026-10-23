@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:remove_spawns",
+  "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves"
+  ],
+  "entity_types": [
+    "minecraft:zombie",
+    "minecraft:skeleton"
+  ]
+}

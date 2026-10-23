@@ -151,6 +151,7 @@
 | Animal Garden: Crocodile | 1.0.0 | C+S | ✅ старт | Крокодилы на болотах. Нужен Aquarius Libs |
 | Aquarius Libs | 1.2.0 | C+S | ✅ | Библиотека для Crocodile |
 | Luminous: Monsters | 1.2.8 | C+S | ✅ старт | 6 зомби + 9 скелетов по биомам + Crimson Walker (Незер). Вписаны в теги EAI (overworld_zombies/skeletons), наши door_breakers/hostiles, слух ATS и «живые лестницы» |
+| Munch | 1.0.2 | C | ⏳ клиент | Анимация еды/питья по текстуре предмета — работает и с едой модов. Нет на Modrinth/CF-API: лежит в `mods_local/client/` (MIT) |
 | Horses With Chests | 1.0.2 | C+S | ✅ старт | Сундук на лошадь |
 | Fading Depths | 1.0.0 | C | ⏳ клиент | Темнота под водой с глубиной (новый мод — проверить с Sodium/More Darkness) |
 | Better Lanterns (ресурс-пак) | 1.2 | C | ⏳ клиент | Объёмные фонари и цепи (действует и на фонари Hardcore Torches) |
@@ -158,6 +159,8 @@
 | ~~From The Caves, Railcraft Reborn, D&D Spellbooks, Eating Animation~~ | — | — | ❌ | Скримеры/стиль; техно; магия; нужен GroovyModLoader |
 
 ## Наши слои (пишем сами)
+- **Мод `telepoint`** (`telepoint/`, тот же `build_fixes.py`): `/telepoint <имя> [игроки]`, `list` (кликабельный), `set`, `delete <имя>|all`, `back`; точки в `data/telepoints.dat` мира, только операторы.
+- **tldb_fixes 1.4:** шахтёры EAI помнят цель 30 с после потери (копают дальше, когда игрок застраивается); Cave Dweller получает тег оберега от фонарей.
 - **Мод `tldb_fixes`** (`fixes/`, сборка `python -I scripts/build_fixes.py` → `mods_local/`, раскладывает `modsync deploy` на обе стороны). Миксины: Hardcore Torches на выделенном сервере читал клиентскую настройку `fuelMessage` и падал — фонари не заправлялись и не зажигались, ПКМ по факелу/костру сыпал ошибки (теперь значение по умолчанию); Door Knocker не открывает двери из тега `tldb:fortified` и не открываемые рукой (железные) — только стучит. Cave Dweller всегда шахтёр Enhanced AI с момента создания (иначе цель «копать к цели» не выдаётся). Attract to Sound получает правильный чёрный список шахтёров (у него опечатка в пути к классу EAI). Мобы не бьют в ближнем бою сквозь закрытые люки, стекло и стены — сквозными считаются только окно двери (верхняя половина) и железные прутья.
 
 | Что | Где | Описание |

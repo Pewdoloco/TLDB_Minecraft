@@ -10,7 +10,9 @@
     "DoorKnockerManagerMixin",
     "MeleeAttackGoalMixin",
     "SoundAttractEaiCompatMixin",
-    "CaveDwellerMinerMixin"
+    "CaveDwellerMinerMixin",
+    "EaiMinerMemoryMixin",
+    "CaveDwellerWardMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,1 +1,0 @@
-{"condition": "minecraft:location_check", "offsetY": 1, "predicate": {"light": {"light": {"min": 7}}}}

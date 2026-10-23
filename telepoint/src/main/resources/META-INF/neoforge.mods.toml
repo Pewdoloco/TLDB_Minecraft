@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "telepoint"
+version = "1.0.0"
+displayName = "Telepoint"
+authors = "Pewdoloco"
+description = '''Именованные точки телепортации для операторов: /telepoint set|list|delete|back|<имя>.'''
+
+[[dependencies.telepoint]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"

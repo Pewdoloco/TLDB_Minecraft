@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    {
+      "id": "hardcore_torches:lit_lantern",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:lit_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:lit_wall_lantern",
+      "required": false
+    },
+    {
+      "id": "hardcore_torches:lit_wall_soul_lantern",
+      "required": false
+    }
+  ]
+}

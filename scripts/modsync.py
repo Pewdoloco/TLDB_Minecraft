@@ -150,12 +150,16 @@ def check_deps(lock):
 def wanted(side):
     lock = load_lock()
     return {lock["mods"][m["slug"]]["file"] for m in PACK["mods"]
-            if m["side"] in (side, "both") and m["slug"] in lock["mods"]} | local_mods()
+            if m["side"] in (side, "both") and m["slug"] in lock["mods"]} | set(local_mods(side))
 
 
-def local_mods():
-    """Наши собственные моды (mods_local/*.jar, см. build_fixes.py) — на обе стороны."""
-    return {p.name for p in (ROOT / "mods_local").glob("*.jar")}
+def local_mods(side=None):
+    """Моды не с Modrinth/CurseForge: mods_local/*.jar — на обе стороны (наши, см. build_fixes.py),
+    mods_local/client/*.jar — только клиент (сторонние, скачанные вручную). {имя: путь}."""
+    found = {p.name: p for p in (ROOT / "mods_local").glob("*.jar")}
+    if side in (None, "client"):
+        found |= {p.name: p for p in (ROOT / "mods_local/client").glob("*.jar")}
+    return found
 
 
 def deploy():
@@ -170,7 +174,7 @@ def deploy():
                 p.unlink()
                 print(f"- {side}: {old}")
         for name in sorted(want):
-            src, dst = (ROOT / "mods_local" / name if name in local_mods() else MODS / name), target / name
+            src, dst = local_mods().get(name, MODS / name), target / name
             changed = not dst.exists() or dst.stat().st_size != src.stat().st_size
             if not changed and name in local_mods():  # наши jar пересобираются — сравниваем содержимое
                 changed = dst.read_bytes() != src.read_bytes()
