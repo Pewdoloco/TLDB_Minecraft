@@ -1,5 +1,7 @@
-# Cave Dweller (раз в секунду, из mobs/tick). Тег tldb.warded ставит мод tldb_fixes:
-# горящий фонарь в 8 блоках или фонарь в руке игрока в 12 блоках. Факел защитой не считается.
+# Cave Dweller (раз в секунду, из mobs/tick). Теги ставит мод tldb_fixes (CaveDwellerBrainMixin):
+#  tldb.ward2 — фонарь душ в 8 блоках, tldb.ward1 — обычный фонарь в 8 блоках, tldb.provoked — его ударили (15 с).
+# Факел оберегом не считается.
 execute as @e[type=cave_dweller:cave_dweller,tag=!tldb.dw2] run function tldb:dweller/init
-execute as @e[type=cave_dweller:cave_dweller,tag=tldb.warded] run function tldb:dweller/warded
-execute as @e[type=cave_dweller:cave_dweller,tag=!tldb.warded] at @s run function tldb:dweller/free
+execute as @e[type=cave_dweller:cave_dweller,tag=tldb.ward2] run function tldb:dweller/ward_soul
+execute as @e[type=cave_dweller:cave_dweller,tag=tldb.ward1,tag=!tldb.ward2,tag=!tldb.provoked] run function tldb:dweller/ward_light
+execute as @e[type=cave_dweller:cave_dweller,tag=!tldb.ward2] unless entity @s[tag=tldb.ward1,tag=!tldb.provoked] at @s run function tldb:dweller/free

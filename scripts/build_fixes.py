@@ -55,7 +55,8 @@ def main():
         with zipfile.ZipFile(neo) as z:
             name = next(n for n in z.namelist() if "mixinextras" in n and n.endswith(".jar"))
             (tmp / "mixinextras.jar").write_bytes(z.read(name))
-        cp = [str(p) for p in libs.rglob("*.jar")] + [str(tmp / "mixinextras.jar")]
+        # + jar модов сборки: миксины обращаются к классам Cave Dweller, Attract to Sound и т. п.
+        cp = [str(p) for p in libs.rglob("*.jar")] + [str(tmp / "mixinextras.jar")] + [str(p) for p in (ROOT / "mods").glob("*.jar")]
         cp_file = tmp / "cp.txt"
         cp_file.write_text("-cp\n\"" + ";".join(cp).replace("\\", "/") + "\"\n", encoding="utf-8")
         for project in (sys.argv[1:] or PROJECTS):

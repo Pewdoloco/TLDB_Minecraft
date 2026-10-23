@@ -12,7 +12,10 @@
     "SoundAttractEaiCompatMixin",
     "CaveDwellerMinerMixin",
     "EaiMinerMemoryMixin",
-    "CaveDwellerWardMixin"
+    "CaveDwellerBrainMixin",
+    "BlockItemPlaceMixin",
+    "SoundAttractBreakerMixin",
+    "SoundAttractNoiseFilterMixin"
   ],
   "injectors": {
     "defaultRequire": 1
