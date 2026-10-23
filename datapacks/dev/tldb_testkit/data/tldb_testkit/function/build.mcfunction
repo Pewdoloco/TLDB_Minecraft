@@ -47,4 +47,4 @@ setblock 1051 252 1004 minecraft:stone_button[face=floor,facing=north]
 setblock 1051 251 1003 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["\"Убрать\"", "\"всех мобов\"", "\"\"", "\"\""]}}
 setblock 1055 251 1004 minecraft:command_block[facing=up]{Command:"function tldb_testkit:p/14",auto:0b,TrackOutput:0b}
 setblock 1055 252 1004 minecraft:stone_button[face=floor,facing=north]
-setblock 1055 251 1003 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["\"Починить\"", "\"постройки\"", "\"\"", "\"\""]}}
+setblock 1055 251 1003 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["\"Сброс\"", "\"полигона\"", "\"\"", "\"\""]}}

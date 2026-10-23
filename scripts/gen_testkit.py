@@ -11,7 +11,8 @@ PACK = ROOT / "datapacks/dev/tldb_testkit"
 F = PACK / "data/tldb_testkit/function"
 OX, OY, OZ = 1000, 250, 1000          # угол платформы
 SIZE = 64
-ARENA = f"x={OX},y={OY - 2},z={OZ},dx={SIZE},dy=40,dz={SIZE}"
+HEIGHT = 40                            # сколько блоков над платформой очищает «Сброс»
+ARENA = f"x={OX},y={OY - 4},z={OZ},dx={SIZE},dy={HEIGHT + 4},dz={SIZE}"
 
 
 def a(x, y, z):
@@ -89,7 +90,7 @@ panel = [
     ("Пещерный", "житель", [f"summon cave_dweller:cave_dweller {OX + 32}.5 {OY + 1} {OZ + 22}.5", SPAWN]),
     ("Шахтёры x3", "камен. кирка", [f"summon minecraft:zombie {a(32, 1, 22)} {{Tags:[\"tk.new\"],HandItems:[{{}},{{id:\"minecraft:stone_pickaxe\",count:1}}],HandDropChances:[0.085f,0.0f],NeoForgeData:{{insanelib:{{nbt_tags:{{enhancedai:{{miner_mobs:{{miner:1b,tool_requirement:\"CORRECT_TOOL_FOR_REQUIRED\"}}}}}}}}}}}}"] * 3 + [SPAWN]),
     ("Убрать", "всех мобов", [f"kill @e[{ARENA},type=!minecraft:player]"]),
-    ("Починить", "постройки", ["function tldb_testkit:build_houses"]),
+    ("Сброс", "полигона", ["function tldb_testkit:reset"]),
 ]
 
 build = [
@@ -113,6 +114,18 @@ for i, (t1, t2, cmds) in enumerate(panel):
         f"setblock {a(x, 1, 3)} minecraft:oak_wall_sign[facing=north]{{front_text:{{messages:{msgs.replace(chr(39), chr(92) + chr(39))}}}}}",
     ]
 write("build", build)
+# Сброс: всё, что поставлено/вскопано на полигоне, убираем (fill — не больше 32768 блоков, поэтому слоями по 8),
+# мобов и предметы — тоже, затем строим полигон заново, включая пульт (функция доигрывает до конца,
+# даже когда её командный блок уже стёрт).
+reset = ["# Сброс полигона в исходное состояние (кнопка пульта)",
+         f"kill @e[{ARENA},type=!minecraft:player]"]
+for y in range(1, HEIGHT + 1, 8):
+    reset.append(f"fill {a(0, y, 0)} {a(SIZE - 1, min(y + 7, HEIGHT), SIZE - 1)} minecraft:air")
+reset += [f"fill {a(0, -3, 0)} {a(SIZE - 1, -1, SIZE - 1)} minecraft:air",
+          "function tldb_testkit:build",
+          f"kill @e[{ARENA},type=minecraft:item]",
+          'tellraw @a[distance=..96] {"text":"Полигон сброшен в исходное состояние.","color":"gray"}']
+write("reset", reset)
 write("build_houses", build_houses())
 write("goto", [f"tp @s {OX + 32} {OY + 1} {OZ + 1} 0 0",
                'tellraw @s {"text":"Полигон: пульт перед тобой, постройки в конце платформы. Вернуться: /spawnpoint не меняется — /kill или /tp.","color":"gray"}'])

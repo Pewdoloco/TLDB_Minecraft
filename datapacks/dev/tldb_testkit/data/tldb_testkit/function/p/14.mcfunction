@@ -1,3 +1,3 @@
-# Починить постройки
-function tldb_testkit:build_houses
+# Сброс полигона
+function tldb_testkit:reset
 tag @e[tag=tk.new] remove tk.new

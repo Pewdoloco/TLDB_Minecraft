@@ -5,7 +5,7 @@ fill 999 250 999 1064 255 999 minecraft:barrier
 fill 999 250 1064 1064 255 1064 minecraft:barrier
 fill 999 250 999 999 255 1064 minecraft:barrier
 fill 1064 250 999 1064 255 1064 minecraft:barrier
-kill @e[x=1000,y=248,z=1000,dx=64,dy=40,dz=64,type=minecraft:item]
+kill @e[x=1000,y=246,z=1000,dx=64,dy=44,dz=64,type=minecraft:item]
 fill 1006 251 1040 1014 255 1048 minecraft:air
 fill 1006 251 1040 1014 254 1048 minecraft:oak_planks hollow
 fill 1006 255 1040 1014 255 1048 minecraft:oak_planks
