@@ -30,7 +30,8 @@
     "EaiMinerDigLogMixin",
     "SoundAttractParasiteStealthMixin",
     "DoorKnockerWatchMixin",
-    "DoorKnockerSearchWatchMixin"
+    "DoorKnockerSearchWatchMixin",
+    "RemovedEntitiesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

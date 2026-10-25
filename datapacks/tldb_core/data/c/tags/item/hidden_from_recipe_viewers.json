@@ -1,0 +1,89 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "luminous_beasts:phoenix_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:baby_phoenix_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:wind_phoenix_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:baby_wind_phoenix_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bone_stalker_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bogged_bone_stalker_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:shadow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bogged_shadow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:tamed_shadow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:phoenix_trophy",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:wind_phoenix_trophy",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bone_stalker_trophy",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bogged_bone_stalker_trophy",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:phoenix_feather",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bone_rattle",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:music_disc_fizz",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:music_disc_sunrise",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:wind_item",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:phoenix_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:wind_phoenix_egg",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:ultimate_bestiary",
+      "required": false
+    }
+  ]
+}

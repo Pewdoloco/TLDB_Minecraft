@@ -1,22 +1,20 @@
-# The Long Dark Below: из существ Luminous Beasts оставлены только пиглины-палачи (обычный и редкий) и морские змеи (кладки яиц в океанах).
-# Остальные выключены здесь и пустыми biome_modifier в tldb_core; Beast Pit без рецепта.
 ["Beasts Configuration"]
 	#true means spawns are on, false  means they are not
-	"Tree Ent Spawning" = false
-	"Hermit King Spawning" = false
-	"Mummy Spawning" = false
-	"Yeti Spawning" = false
-	"Vile Gator Spawning" = false
+	"Tree Ent Spawning" = true
+	"Hermit King Spawning" = true
+	"Mummy Spawning" = true
+	"Yeti Spawning" = true
+	"Vile Gator Spawning" = true
 	"Bone Stalker Spawning" = false
 	"Piglin Executioner Spawning" = true
-	"Mushlin King Spawning" = false
-	"Furnace Spawning" = false
-	"Horseless Headsman Spawning" = false
+	"Mushlin King Spawning" = true
+	"Furnace Spawning" = true
+	"Horseless Headsman Spawning" = true
 	#1 is normal, 2 is doubled, 3 is tripled
 	"Phoenix Egg Rarity" = 1.0
 	#1 is normal, 2 is doubled, 3 is tripled
 	"Sea Viper Egg Rarity" = 1.0
-	"Witch Doctor Spawning" = false
+	"Witch Doctor Spawning" = true
 	#1 is normal, 2 is doubled, 3 is tripled
 	"Luminous Moth Cocoon Rarity" = 1.0
 
@@ -56,21 +54,21 @@
 
 ["Rare Beasts Configuration"]
 	#true means spawns are on, false means they are not
-	"Rare Tree Ent Spawning" = false
-	"Rare Hermit King Spawning" = false
-	"Rare Mummy Spawning" = false
-	"Rare Yeti Spawning" = false
-	"Rare Vile Gator Spawning" = false
+	"Rare Tree Ent Spawning" = true
+	"Rare Hermit King Spawning" = true
+	"Rare Mummy Spawning" = true
+	"Rare Yeti Spawning" = true
+	"Rare Vile Gator Spawning" = true
 	"Rare Bone Stalker Spawning" = false
 	"Rare Piglin Executioner Spawning" = true
-	"Rare Mushlin King Spawning" = false
-	"Rare Furnace Spawning" = false
-	"Scarecrow Spawning" = false
+	"Rare Mushlin King Spawning" = true
+	"Rare Furnace Spawning" = true
+	"Scarecrow Spawning" = true
 	#1 is normal, 2 is doubled, 3 is tripled
 	"Rare Phoenix Egg Rarity" = 1.0
 	#1 is normal, 2 is doubled, 3 is tripled
 	"Rare Sea Viper Egg Rarity" = 1.0
-	"Rare Witchdoctor Rarity" = false
+	"Rare Witchdoctor Rarity" = true
 	#1 is normal, 2 is doubled, 3 is tripled
 	"Rare Luminous Moth Cocoon Rarity" = 1.0
 

@@ -867,7 +867,7 @@
    "tectonic-3.0.28-neoforge-21.1.jar",
    "telepoint-1.0.0.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
-   "tldb_fixes-1.15.1.jar",
+   "tldb_fixes-1.15.2.jar",
    "tools-on-my-back-1.1.2+1.21.1+neoforge.jar",
    "underwater_village-1.0.2-neoforge-1.21.1.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
@@ -943,7 +943,7 @@
    "tectonic-3.0.28-neoforge-21.1.jar",
    "telepoint-1.0.0.jar",
    "tenshilib-1.21.1-2.3.1-neoforge.jar",
-   "tldb_fixes-1.15.1.jar",
+   "tldb_fixes-1.15.2.jar",
    "underwater_village-1.0.2-neoforge-1.21.1.jar",
    "upgrade_aquatic-1.21.1-7.0.2.jar",
    "voicechat-neoforge-1.21.1-2.6.24.jar",
@@ -1011,8 +1011,8 @@
   "server:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a",
   "server:cave_dweller/server_config.toml": "5fce4462d01e21fa12b01ebc7bfa53caea605605bb3794866b5f4f05bf895045",
   "client:cave_dweller/server_config.toml": "60d5f3e89236266e24ef251fbc8a94f2d0f091a089284f617a6cc195b175d540",
-  "client:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947",
-  "server:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947",
+  "client:Luminous_Beasts_Configuration.toml": "8e596923c507222741495515b8b266a9e7dabe150a0b8606d6645497f1b01ca6",
+  "server:Luminous_Beasts_Configuration.toml": "8e596923c507222741495515b8b266a9e7dabe150a0b8606d6645497f1b01ca6",
   "server:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac",
   "client:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac"
  }

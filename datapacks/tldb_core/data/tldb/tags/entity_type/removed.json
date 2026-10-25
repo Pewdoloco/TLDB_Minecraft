@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "luminous_beasts:phoenix",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:baby_phoenix",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:wind_phoenix",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:baby_wind_phoenix",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bone_stalker",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bogged_bone_stalker",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:shadow",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:bogged_shadow",
+      "required": false
+    },
+    {
+      "id": "luminous_beasts:tamed_shadow",
+      "required": false
+    }
+  ]
+}

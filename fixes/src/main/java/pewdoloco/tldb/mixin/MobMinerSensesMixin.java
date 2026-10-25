@@ -94,6 +94,12 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
         Mob self = (Mob) (Object) this;
         if (!tldb$goalChecked) {
             tldb$goalChecked = true;
+            // Убранные из сборки существа (тег tldb:removed), сохранённые в чанках раньше, — исчезают.
+            if (self.getType().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tldb", "removed")))) {
+                self.discard();
+                return;
+            }
             tldb$restoreMinerGoal(self);
             if (tldb$miner && !self.level().isClientSide && !(self instanceof CaveDwellerEntity)) tldb$minerHealth(self);
         }
