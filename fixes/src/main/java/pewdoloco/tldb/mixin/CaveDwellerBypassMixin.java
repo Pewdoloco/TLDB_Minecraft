@@ -9,7 +9,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -26,9 +25,9 @@ import pt.gif.cave_dweller.entity.CaveDwellerEntity;
 import pt.gif.cave_dweller.entity.goals.Roll;
 
 /**
- * Обход укреплённых блоков. Enhanced AI роет только по прямой к цели: упёрся в железную дверь/решётку — выкопал то,
- * что мог, и стоит («ступор», его можно безнаказанно бить). Если Cave Dweller в погоне, пути нет, он 2 с стоит на месте
- * и Enhanced AI копать нечего — выбираем обычный блок перед ним и по бокам препятствия (±1, ±2) на его высоту и
+ * Обход препятствий. Enhanced AI роет только по прямой к цели: упёрся в железную дверь/решётку — выкопал то, что мог,
+ * и стоит («ступор», его можно безнаказанно бить); а по уступам его навигация иногда бегает на месте. Если Cave Dweller
+ * в погоне и 3 с не приближается к цели (при наличии пути — 6 с), выбираем обычный блок перед ним и по бокам препятствия (±1, ±2) на его высоту и
  * ломаем со скоростью железной кирки (как шахтёры EAI). Укреплённые (enhancedai:miner_blacklist), блоки с содержимым
  * фонари и то, что кирка не берёт, — не трогаем. Без кирки (оберег фонаря) не копает.
  */
@@ -39,8 +38,8 @@ public abstract class CaveDwellerBypassMixin extends Monster {
     @Unique private static final TagKey<Block> TLDB_WARD_SOUL = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("tldb", "ward_soul_lights"));
     @Unique private static final double TLDB_REACH_SQR = 4.5 * 4.5;
     @Unique private BlockPos tldb$digPos;
-    @Unique private int tldb$digTicks, tldb$digTotal, tldb$stillTicks;
-    @Unique private Vec3 tldb$lastPos = Vec3.ZERO;
+    @Unique private int tldb$digTicks, tldb$digTotal, tldb$noProgress;
+    @Unique private double tldb$bestDist = Double.MAX_VALUE;
 
     protected CaveDwellerBypassMixin(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -53,8 +52,11 @@ public abstract class CaveDwellerBypassMixin extends Monster {
         LivingEntity target = getTarget();
         ItemStack tool = getItemInHand(InteractionHand.OFF_HAND);
         boolean chasing = ((CaveDwellerEntity) (Object) this).currentRoll == Roll.CHASE || getTags().contains("tldb.provoked");
-        if (target == null || !chasing || !tool.is(ItemTags.PICKAXES) || distanceToSqr(target) > 32 * 32) {
+        if (target == null || !chasing || !tool.is(ItemTags.PICKAXES) || distanceToSqr(target) > 24 * 24) {
             tldb$cancel();
+            tldb$noProgress = 0;
+            tldb$bestDist = Double.MAX_VALUE;
+            tldb$state("idle");
             return;
         }
 
@@ -63,22 +65,47 @@ public abstract class CaveDwellerBypassMixin extends Monster {
             return;
         }
 
-        // Стоит ли он на месте?
-        if (position().distanceToSqr(tldb$lastPos) < 0.25) tldb$stillTicks++;
-        else tldb$stillTicks = 0;
-        tldb$lastPos = position();
-        if (tldb$stillTicks < 40 || tickCount % 10 != 0 || tldb$eaiMining()) return;
-
-        Path path = getNavigation().createPath(target, 0);
-        if (path != null && path.canReach()) return;
+        // «Застрял» = 3 с не приближается к цели (стоит у двери или бегает по уступам на месте).
+        if (tickCount % 20 != 0) return;
+        double dist = distanceTo(target);
+        if (dist < tldb$bestDist - 0.5) {
+            tldb$bestDist = dist;
+            tldb$noProgress = 0;
+            tldb$state("moving");
+            return;
+        }
+        if (++tldb$noProgress < 3) {
+            tldb$state("waiting");
+            return;
+        }
+        // Путь есть и застрял недавно — даём его навигации ещё время; дольше 6 с — копаем в любом случае.
+        if (tldb$noProgress < 6) {
+            Path path = getNavigation().createPath(target, 0);
+            if (path != null && path.canReach()) {
+                tldb$state("waiting");
+                return;
+            }
+        }
 
         BlockPos pick = tldb$pickBlock(level, target, tool);
-        if (pick != null) {
-            BlockState state = level.getBlockState(pick);
-            float speed = Math.max(1f, tool.getDestroySpeed(state));
-            tldb$digTotal = Math.max(5, (int) Math.ceil(state.getDestroySpeed(level, pick) * 30f / speed * 1.25f));
-            tldb$digTicks = 0;
-            tldb$digPos = pick;
+        if (pick == null) {
+            tldb$state("nothing");
+            return;
+        }
+        BlockState state = level.getBlockState(pick);
+        float speed = Math.max(1f, tool.getDestroySpeed(state));
+        tldb$digTotal = Math.max(5, (int) Math.ceil(state.getDestroySpeed(level, pick) * 30f / speed * 1.25f));
+        tldb$digTicks = 0;
+        tldb$digPos = pick;
+        tldb$state("digging");
+    }
+
+    /** Для /function tldb:debug/dweller: состояние обхода. */
+    @Unique
+    private void tldb$state(String state) {
+        for (String s : new String[]{"idle", "moving", "waiting", "digging", "nothing"}) {
+            if (s.equals(state)) addTag("tldb.bp_" + s);
+            else removeTag("tldb.bp_" + s);
         }
     }
 
@@ -97,7 +124,8 @@ public abstract class CaveDwellerBypassMixin extends Monster {
         if (tldb$digTicks >= tldb$digTotal) {
             level.destroyBlock(tldb$digPos, true, this);
             tldb$digPos = null;
-            tldb$stillTicks = 40; // сразу проверим, открылся ли путь, или ломаем следующий
+            tldb$noProgress = 3; // сразу ищем следующий блок или идём, если путь открылся
+            tldb$bestDist = Double.MAX_VALUE;
         }
     }
 
@@ -105,15 +133,6 @@ public abstract class CaveDwellerBypassMixin extends Monster {
     private void tldb$cancel() {
         if (tldb$digPos != null) level().destroyBlockProgress(getId(), tldb$digPos, -1);
         tldb$digPos = null;
-    }
-
-    /** Работает ли сейчас копание Enhanced AI — тогда не мешаем. */
-    @Unique
-    private boolean tldb$eaiMining() {
-        for (WrappedGoal w : goalSelector.getAvailableGoals()) {
-            if (w.isRunning() && w.getGoal().getClass().getName().endsWith(".MineTowardsTargetGoal")) return true;
-        }
-        return false;
     }
 
     /** Блок перед ним по направлению к цели и по бокам (0, +1, −1, +2, −2), на высоту 0..2; ближайший подходящий. */

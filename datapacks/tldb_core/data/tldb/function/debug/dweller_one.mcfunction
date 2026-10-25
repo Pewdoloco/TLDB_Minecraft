@@ -14,3 +14,7 @@ execute if items entity @s weapon.offhand minecraft:iron_pickaxe run tellraw @a[
 execute unless items entity @s weapon.offhand minecraft:iron_pickaxe run tellraw @a[tag=tldb.dbg_viewer] {"text":"   кирки нет — копать не может","color":"gray"}
 execute if entity @s[tag=tldb.miner_goal] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   умение копать к цели (Enhanced AI): есть","color":"gray"}
 execute unless entity @s[tag=tldb.miner_goal] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   умение копать к цели (Enhanced AI): НЕТ","color":"red"}
+execute if entity @s[tag=tldb.bp_moving] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: идёт к цели","color":"gray"}
+execute if entity @s[tag=tldb.bp_waiting] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: не приближается — ждёт (3 с, при наличии пути 6 с)","color":"yellow"}
+execute if entity @s[tag=tldb.bp_digging] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: ломает блок рядом с препятствием","color":"gold"}
+execute if entity @s[tag=tldb.bp_nothing] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: застрял, но рядом нечего ломать (вокруг укреплённое)","color":"red"}

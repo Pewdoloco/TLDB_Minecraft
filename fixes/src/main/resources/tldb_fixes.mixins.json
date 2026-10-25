@@ -18,7 +18,8 @@
     "SoundAttractNoiseFilterMixin",
     "CaveDwellerWatchMixin",
     "CaveDwellerSpawnReportMixin",
-    "CaveDwellerBypassMixin"
+    "CaveDwellerBypassMixin",
+    "FortifiedTooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1
