@@ -1012,6 +1012,8 @@
   "server:cave_dweller/server_config.toml": "5fce4462d01e21fa12b01ebc7bfa53caea605605bb3794866b5f4f05bf895045",
   "client:cave_dweller/server_config.toml": "60d5f3e89236266e24ef251fbc8a94f2d0f091a089284f617a6cc195b175d540",
   "client:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947",
-  "server:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947"
+  "server:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947",
+  "server:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac",
+  "client:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac"
  }
 }
