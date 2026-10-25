@@ -19,7 +19,8 @@
     "CaveDwellerWatchMixin",
     "CaveDwellerSpawnReportMixin",
     "CaveDwellerBypassMixin",
-    "FortifiedTooltipMixin"
+    "FortifiedTooltipMixin",
+    "DoorClosePushMixin"
   ],
   "injectors": {
     "defaultRequire": 1
