@@ -115,6 +115,34 @@ public abstract class EaiMinerMemoryMixin {
         return !tldb$walkable;
     }
 
+    /**
+     * Обычный шахтёр: Enhanced AI считает моба «застрявшим», как только тот 3 с не сдвинулся, — и запускает копание
+     * даже когда путь уже открыт. Копание держит движение, ломать нечего — моб стоит вечно. Поэтому:
+     * не копать, пока до цели можно дойти пешком, и 1 с не перезапускать копание после пустого запуска.
+     */
+    @ModifyReturnValue(method = "canUse", at = @At("RETURN"), remap = false)
+    private boolean tldb$minerDigsOnlyWhenBlocked(boolean ok) {
+        if (!ok || miner instanceof CaveDwellerEntity) return ok;
+        long now = miner.level().getGameTime();
+        if (now < tldb$cooldownUntil) return false;
+        LivingEntity t = miner.getTarget();
+        if (t == null) return ok;
+        if (now - tldb$pathCheckedAt >= 10) {
+            tldb$pathCheckedAt = now;
+            Path p = miner.getNavigation().createPath(t, 0);
+            tldb$walkable = p != null && p.canReach();
+        }
+        return !tldb$walkable;
+    }
+
+    @Inject(method = "start", at = @At("TAIL"), remap = false)
+    private void tldb$cooldownIfNothing(CallbackInfo ci) {
+        if (!(miner instanceof CaveDwellerEntity) && targetBlocks.isEmpty())
+            tldb$cooldownUntil = miner.level().getGameTime() + 20;
+    }
+
+    @Unique private long tldb$cooldownUntil;
+
     @ModifyReturnValue(method = "canBreakBlock", at = @At("RETURN"), remap = false)
     private boolean tldb$onlyBarricadesFromMemory(boolean can) {
         if (!can || !tldb$fromMemory) return can;
@@ -134,40 +162,66 @@ public abstract class EaiMinerMemoryMixin {
         int dy = Mth.floor(target.getY() + 0.2) - feet.getY(); // на плите/ступеньке — ещё «тот же уровень»
         double hx = target.getX() - miner.getX();
         double hz = target.getZ() - miner.getZ();
-        List<List<BlockPos>> plans = new ArrayList<>();
+        // Направления по очереди; на одном уровне с целью смотрим вперёд до 3 клеток (ближайшая стена в досягаемости).
+        List<Direction> dirs = new ArrayList<>();
+        List<BlockPos> vertical = null;
         if (hx * hx + hz * hz < 1.0) {
-            if (dy > 0) plans.add(List.of(feet.above(2)));
-            else if (dy < 0) plans.add(List.of(feet.below()));
+            if (dy > 0) vertical = List.of(feet.above(2));
+            else if (dy < 0) vertical = List.of(feet.below());
         } else {
             Direction ax = hx >= 0 ? Direction.EAST : Direction.WEST;
             Direction az = hz >= 0 ? Direction.SOUTH : Direction.NORTH;
             boolean xFirst = Math.abs(hx) >= Math.abs(hz);
-            Direction first = xFirst ? ax : az;
-            Direction second = xFirst ? az : ax;
-            double secondPart = xFirst ? Math.abs(hz) : Math.abs(hx);
-            plans.add(tldb$step(feet, first, dy));
-            if (secondPart >= 0.5) plans.add(tldb$step(feet, second, dy));
+            dirs.add(xFirst ? ax : az);
+            if ((xFirst ? Math.abs(hz) : Math.abs(hx)) >= 0.5) dirs.add(xFirst ? az : ax);
         }
         Level level = miner.level();
-        boolean open = false;
-        for (List<BlockPos> plan : plans) {
-            List<BlockPos> solid = new ArrayList<>();
-            boolean blocked = false;
-            for (BlockPos pos : plan) {
-                BlockState state = level.getBlockState(pos);
-                if (state.getCollisionShape(level, pos).isEmpty()) continue;
-                if (!tldb$breakable(level, pos, state)) { blocked = true; break; }
-                solid.add(pos);
-            }
-            if (blocked) continue;
-            if (solid.isEmpty()) { open = true; continue; }
-            targetBlocks.addAll(solid);
-            tldb$forward = true;
-            ci.cancel();
+        if (vertical != null) {
+            int r = tldb$tryPlan(level, vertical);
+            if (r > 0) { tldb$forward = true; ci.cancel(); }
             return;
         }
-        // Ход вперёд уже свободен — шагать, а не рыть потолок и пол лучами EAI.
-        if (open) ci.cancel();
+        Direction openDir = null;
+        for (Direction dir : dirs) {
+            int maxK = dy == 0 ? 3 : 1;
+            BlockPos from = feet;
+            for (int k = 1; k <= maxK; k++) {
+                int r = tldb$tryPlan(level, tldb$step(from, dir, dy));
+                if (r > 0) { tldb$forward = true; tldb$openSince = -1; ci.cancel(); return; }
+                if (r < 0) break;           // неломаемое или вне досягаемости — дальше по этой оси не смотрим
+                if (k == 1) openDir = dir;
+                from = from.relative(dir);
+            }
+            if (openDir != null) break;     // по этой оси можно шагать — вбок не роем
+        }
+        if (openDir == null) return; // всё закрыто неломаемым — исходный выбор EAI
+        // Перед собой свободно, ломать в досягаемости нечего — шагнуть вперёд. Цель копания держит движение,
+        // поэтому шаг делаем сами. Не сдвинулся за 2 с — отдаём выбор блоков Enhanced AI (без вечной петли).
+        long now = level.getGameTime();
+        if (!feet.equals(tldb$openPos) || tldb$openSince < 0) { tldb$openPos = feet; tldb$openSince = now; }
+        if (tldb$openSince >= 0 && now - tldb$openSince > 40) return;
+        BlockPos next = feet.relative(openDir);
+        if (dy <= -1) next = next.below();
+        miner.getNavigation().moveTo(next.getX() + 0.5, next.getY(), next.getZ() + 0.5, 1.0);
+        ci.cancel();
+    }
+
+    @Unique private BlockPos tldb$openPos;
+    @Unique private long tldb$openSince = -1;
+
+    /** 1 — добавлены блоки для копания; 0 — всё свободно; -1 — путь закрыт неломаемым или вне досягаемости. */
+    @Unique
+    private int tldb$tryPlan(Level level, List<BlockPos> plan) {
+        List<BlockPos> solid = new ArrayList<>();
+        for (BlockPos pos : plan) {
+            BlockState state = level.getBlockState(pos);
+            if (state.getCollisionShape(level, pos).isEmpty()) continue;
+            if (!tldb$breakable(level, pos, state)) return -1;
+            solid.add(pos);
+        }
+        if (solid.isEmpty()) return 0;
+        targetBlocks.addAll(solid);
+        return 1;
     }
 
     /** Наблюдение (miners_watch): какой блок сломан и как выбран. */

@@ -127,6 +127,16 @@ public final class MinerSenses {
         }
     }
 
+    /** Выставить цель в обход отмены Attract to Sound (для отладки и проверок). */
+    public static void forceTarget(Mob mob, LivingEntity target) {
+        forcing = true;
+        try {
+            mob.setTarget(target);
+        } finally {
+            forcing = false;
+        }
+    }
+
     private static void force(Mob mob, Player p, String why) {
         forcing = true;
         try {

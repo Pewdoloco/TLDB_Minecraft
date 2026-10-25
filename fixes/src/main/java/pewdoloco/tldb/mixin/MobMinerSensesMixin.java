@@ -29,6 +29,21 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
     public abstract LivingEntity getTarget();
 
     @Unique private boolean tldb$miner;
+    @Unique private boolean tldb$goalChecked;
+
+    /**
+     * Enhanced AI добавляет цель «копать к цели», только когда сам впервые выставляет флаг шахтёра. Если флаг уже
+     * в данных моба (перезапуск сервера, выгрузка чанка, шахтёр с полигона) — цели нет, кирка есть, копать не может.
+     * Возвращаем цель с тем же приоритетом 1. Cave Dweller — своя логика (CaveDwellerBrainMixin).
+     */
+    @Unique
+    private void tldb$restoreMinerGoal(Mob self) {
+        if (tldb$miner || self.level().isClientSide || self instanceof CaveDwellerEntity) return;
+        net.minecraft.nbt.CompoundTag d = self.getPersistentData().getCompound("insanelib").getCompound("nbt_tags")
+                .getCompound("enhancedai").getCompound("miner_mobs");
+        if (!d.getBoolean("miner")) return;
+        goalSelector.addGoal(1, new insane96mcp.enhancedai.module.mobs.miner.MineTowardsTargetGoal(self));
+    }
 
     @Override
     public void tldb$markMiner() {
@@ -62,6 +77,30 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
 
     @Inject(method = "serverAiStep", at = @At("HEAD"), remap = false)
     private void tldb$minerSenses(CallbackInfo ci) {
+        Mob self = (Mob) (Object) this;
+        if (!tldb$goalChecked) {
+            tldb$goalChecked = true;
+            tldb$restoreMinerGoal(self);
+        }
+        if (self.getTarget() == null && self.tickCount % 10 == 0 && self.getTags().contains("tldb.dig_log")) {
+            // Отладка: цель «tldb.dig_target» сквозь стены — как будто шахтёр услышал игрока.
+            for (LivingEntity e : self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(32),
+                    e -> e.getTags().contains("tldb.dig_target"))) {
+                MinerSenses.forceTarget(self, e);
+                break;
+            }
+        }
+        if (self.tickCount % 20 == 0 && self.getTags().contains("tldb.dig_log")) {
+            StringBuilder sb = new StringBuilder();
+            for (WrappedGoal w : goalSelector.getAvailableGoals()) {
+                String n = w.getGoal().getClass().getSimpleName();
+                if (w.isRunning() || n.contains("Mine")) sb.append(' ').append(w.getPriority()).append(':').append(n)
+                        .append(w.isRunning() ? "*" : "").append(w.getFlags());
+            }
+            LivingEntity t = getTarget();
+            com.mojang.logging.LogUtils.getLogger().info("[tldb dig {} goals] miner={} target={} goals:{}", self.getId(), tldb$miner,
+                    t == null ? "-" : t.getType().getDescriptionId(), sb);
+        }
         if (tldb$miner && !((Object) this instanceof CaveDwellerEntity)) MinerSenses.observe((Mob) (Object) this);
     }
 }

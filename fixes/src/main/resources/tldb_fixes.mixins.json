@@ -26,7 +26,8 @@
     "SoundAttractHearMixin",
     "SoundAttractForcedTargetMixin",
     "MinersWatchMixin",
-    "SoundAttractBreakReportMixin"
+    "SoundAttractBreakReportMixin",
+    "EaiMinerDigLogMixin"
   ],
   "injectors": {
     "defaultRequire": 1
