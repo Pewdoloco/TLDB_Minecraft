@@ -101,6 +101,9 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
             com.mojang.logging.LogUtils.getLogger().info("[tldb dig {} goals] miner={} target={} goals:{}", self.getId(), tldb$miner,
                     t == null ? "-" : t.getType().getDescriptionId(), sb);
         }
-        if (tldb$miner && !((Object) this instanceof CaveDwellerEntity)) MinerSenses.observe((Mob) (Object) this);
+        if (tldb$miner && !((Object) this instanceof CaveDwellerEntity)) {
+            MinerSenses.observe(self);
+            MinerSenses.crowdPush(self);
+        }
     }
 }

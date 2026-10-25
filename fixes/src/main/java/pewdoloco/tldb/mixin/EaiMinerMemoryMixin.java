@@ -181,6 +181,7 @@ public abstract class EaiMinerMemoryMixin {
             if (r > 0) { tldb$forward = true; ci.cancel(); }
             return;
         }
+        if (dy != 0) dirs = tldb$stairOrder(level, feet, dirs, dy);
         Direction openDir = null;
         for (Direction dir : dirs) {
             int maxK = dy == 0 ? 3 : 1;
@@ -202,8 +203,32 @@ public abstract class EaiMinerMemoryMixin {
         if (tldb$openSince >= 0 && now - tldb$openSince > 40) return;
         BlockPos next = feet.relative(openDir);
         if (dy <= -1) next = next.below();
+        else if (dy >= 1) next = next.above();
         miner.getNavigation().moveTo(next.getX() + 0.5, next.getY(), next.getZ() + 0.5, 1.0);
         ci.cancel();
+    }
+
+    /**
+     * Лестница: сначала направления, где после шага есть пол (вверх — сама ступень, вниз — площадка на ступень ниже):
+     * к цели, затем вбок от неё. Потом — к цели без пола (как раньше: вниз спрыгнет). Вбок без пола — никогда.
+     */
+    @Unique
+    private static List<Direction> tldb$stairOrder(Level level, BlockPos feet, List<Direction> main, int dy) {
+        List<Direction> cand = new ArrayList<>(main);
+        Direction p = main.get(0);
+        for (Direction side : new Direction[]{p.getClockWise(), p.getCounterClockWise()})
+            if (!cand.contains(side)) cand.add(side);
+        List<Direction> supported = new ArrayList<>();
+        List<Direction> rest = new ArrayList<>();
+        for (Direction d : cand) {
+            BlockPos f = feet.relative(d);
+            BlockPos floor = dy > 0 ? f : f.below(2);
+            boolean hasFloor = !level.getBlockState(floor).getCollisionShape(level, floor).isEmpty();
+            if (hasFloor) supported.add(d);
+            else if (main.contains(d)) rest.add(d);
+        }
+        supported.addAll(rest);
+        return supported;
     }
 
     @Unique private BlockPos tldb$openPos;

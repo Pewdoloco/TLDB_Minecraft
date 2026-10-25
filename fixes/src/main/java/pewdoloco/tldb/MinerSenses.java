@@ -127,6 +127,63 @@ public final class MinerSenses {
         }
     }
 
+    private static final class Progress {
+        Vec3 pos;
+        long since;
+        long cooldownUntil;
+    }
+
+    private static final Map<Mob, Progress> PROGRESS = new WeakHashMap<>();
+
+    /**
+     * Сквозь толпу: шахтёр с целью 1 с не продвигается, а прямо перед ним (в сторону цели) стоит враждебный моб
+     * не-шахтёр такого же размера — меняются местами. Только если обоим хватает места; не чаще раза в 1,5 с.
+     */
+    public static void crowdPush(Mob mob) {
+        LivingEntity t = mob.getTarget();
+        if (t == null || mob.level().isClientSide || (mob.tickCount + mob.getId()) % 5 != 0) return;
+        long now = mob.level().getGameTime();
+        Progress pr;
+        synchronized (PROGRESS) { pr = PROGRESS.computeIfAbsent(mob, k -> new Progress()); }
+        Vec3 pos = mob.position();
+        if (pr.pos == null || pr.pos.distanceToSqr(pos) > 0.25) { pr.pos = pos; pr.since = now; return; }
+        if (now - pr.since < 20 || now < pr.cooldownUntil || mob.distanceToSqr(t) < 2.5 * 2.5) return;
+        Vec3 to = new Vec3(t.getX() - mob.getX(), 0, t.getZ() - mob.getZ());
+        if (to.lengthSqr() < 1e-4) return;
+        to = to.normalize();
+        Mob best = null;
+        double bestD = Double.MAX_VALUE;
+        for (Mob o : mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(1.5, 0.5, 1.5), o -> o != mob && o.isAlive())) {
+            if (!(o instanceof net.minecraft.world.entity.monster.Enemy) || o instanceof pt.gif.cave_dweller.entity.CaveDwellerEntity
+                    || (o instanceof MinerFlag f && f.tldb$isMiner()) || o.isPassenger() || o.isVehicle()) continue;
+            if (Math.abs(o.getBbWidth() - mob.getBbWidth()) > 0.15 || Math.abs(o.getBbHeight() - mob.getBbHeight()) > 0.15) continue;
+            if (Math.abs(o.getY() - mob.getY()) > 0.6) continue;
+            Vec3 d = new Vec3(o.getX() - mob.getX(), 0, o.getZ() - mob.getZ());
+            double len = d.length();
+            if (len < 0.2 || len > 1.6 || d.scale(1 / len).dot(to) < 0.7) continue;
+            if (o.distanceToSqr(t) >= mob.distanceToSqr(t)) continue;
+            if (len < bestD) { bestD = len; best = o; }
+        }
+        if (best == null) return;
+        Vec3 a = mob.position(), b = best.position();
+        if (!mob.level().noCollision(mob, mob.getBoundingBox().move(b.subtract(a)))
+                || !mob.level().noCollision(best, best.getBoundingBox().move(a.subtract(b)))) return;
+        mob.teleportTo(b.x, b.y, b.z);
+        best.teleportTo(a.x, a.y, a.z);
+        mob.getNavigation().stop();
+        best.getNavigation().stop();
+        pr.cooldownUntil = now + 30;
+        pr.pos = null;
+        if (mob.getTags().contains("tldb.dig_log"))
+            com.mojang.logging.LogUtils.getLogger().info("[tldb dig {} t={}] swap with {} -> {}", mob.getId(), now,
+                    best.getType().getDescriptionId(), BlockPos.containing(b).toShortString());
+        for (Player p : mob.level().players()) {
+            if (p.getTags().contains(DEBUG_TAG) && p.distanceToSqr(mob) <= 32 * 32)
+                p.sendSystemMessage(Component.literal("[шахтёр " + mob.getId() + "] протиснулся вперёд мимо ")
+                        .append(best.getType().getDescription()).withStyle(ChatFormatting.GRAY));
+        }
+    }
+
     /** Выставить цель в обход отмены Attract to Sound (для отладки и проверок). */
     public static void forceTarget(Mob mob, LivingEntity target) {
         forcing = true;
