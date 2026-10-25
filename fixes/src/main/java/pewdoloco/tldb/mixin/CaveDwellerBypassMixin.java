@@ -27,8 +27,8 @@ import pt.gif.cave_dweller.entity.goals.Roll;
 /**
  * Обход препятствий. Enhanced AI роет только по прямой к цели: упёрся в железную дверь/решётку — выкопал то, что мог,
  * и стоит («ступор», его можно безнаказанно бить); а по уступам его навигация иногда бегает на месте. Если Cave Dweller
- * в погоне и 3 с не приближается к цели (при наличии пути — 6 с), выбираем открытый обычный блок в досягаемости, ближе к цели,
- * чем он сам, и ломаем со скоростью железной кирки (как шахтёры EAI). Укреплённые (enhancedai:miner_blacklist), блоки с содержимым
+ * в погоне и 3 с не приближается к цели (при наличии пути — 6 с), роем ход для себя: обычный блок вплотную к нему (потом — через
+ * клетку), ближе к цели, чем он сам, и ломаем со скоростью железной кирки (как шахтёры EAI). Укреплённые (enhancedai:miner_blacklist), блоки с содержимым
  * фонари и то, что кирка не берёт, — не трогаем. Без кирки (оберег фонаря) не копает.
  */
 @Mixin(value = CaveDwellerEntity.class, remap = false)
@@ -144,24 +144,32 @@ public abstract class CaveDwellerBypassMixin extends Monster {
     }
 
     /**
-     * Среди блоков в досягаемости — те, что ближе к цели, чем он сам, и открыты (рядом воздух); из них самый выгодный:
-     * ближе к цели и к нему. Так находится стена рядом с дверью при любой расстановке.
+     * Ход для себя: сначала клетки вплотную к нему (3×3, на высоту его роста), ближе к цели, чем он сам; если там ломать
+     * нечего — клетки через одну (5×5), но только те, к которым он может подойти (рядом с ним есть свободная клетка).
+     * Не ломаем то, до чего он лишь дотягивается через щель (иначе он «разбирает» стены вокруг игрока).
      */
     @Unique
     private BlockPos tldb$pickBlock(Level level, LivingEntity target, ItemStack tool) {
+        BlockPos near = tldb$pickRing(level, target, tool, 1);
+        return near != null ? near : tldb$pickRing(level, target, tool, 2);
+    }
+
+    @Unique
+    private BlockPos tldb$pickRing(Level level, LivingEntity target, ItemStack tool, int ring) {
         BlockPos base = blockPosition();
         Vec3 aim = target.position().add(0, 1, 0);
         double myDist = position().add(0, 1, 0).distanceToSqr(aim);
         int dy = (int) Math.signum(Math.floor(target.getY()) - base.getY());
         BlockPos best = null;
         double bestScore = Double.MAX_VALUE;
-        for (BlockPos p : BlockPos.betweenClosed(base.offset(-4, Math.min(0, dy), -4), base.offset(4, 2 + Math.max(0, dy), 4))) {
+        for (BlockPos p : BlockPos.betweenClosed(base.offset(-ring, Math.min(0, dy), -ring), base.offset(ring, 2 + Math.max(0, dy), ring))) {
+            if (ring == 2 && Math.max(Math.abs(p.getX() - base.getX()), Math.abs(p.getZ() - base.getZ())) < 2) continue;
             Vec3 c = Vec3.atCenterOf(p);
-            if (distanceToSqr(c) > TLDB_REACH_SQR) continue;
             double toTarget = c.distanceToSqr(aim);
-            if (toTarget >= myDist) continue;
+            if (toTarget >= myDist || distanceToSqr(c) > TLDB_REACH_SQR) continue;
             BlockState state = level.getBlockState(p);
-            if (!tldb$breakable(level, p, state, tool) || !tldb$exposed(level, p)) continue;
+            if (!tldb$breakable(level, p, state, tool)) continue;
+            if (ring == 1 ? !tldb$exposed(level, p) : !tldb$touchesFreeNear(level, p, base)) continue;
             double score = toTarget + 0.5 * distanceToSqr(c);
             if (score < bestScore) {
                 bestScore = score;
@@ -169,6 +177,17 @@ public abstract class CaveDwellerBypassMixin extends Monster {
             }
         }
         return best;
+    }
+
+    /** Есть ли у блока свободная соседняя клетка, которая сама вплотную к Cave Dweller (в его кольце 3×3). */
+    @Unique
+    private static boolean tldb$touchesFreeNear(Level level, BlockPos pos, BlockPos base) {
+        for (Direction d : Direction.values()) {
+            BlockPos n = pos.relative(d);
+            if (Math.max(Math.abs(n.getX() - base.getX()), Math.abs(n.getZ() - base.getZ())) <= 1
+                    && level.getBlockState(n).getCollisionShape(level, n).isEmpty()) return true;
+        }
+        return false;
     }
 
     @Unique

@@ -17,6 +17,7 @@
     "SoundAttractBreakerMixin",
     "SoundAttractNoiseFilterMixin",
     "CaveDwellerWatchMixin",
+    "CaveDwellerSpawnGuardMixin",
     "CaveDwellerSpawnReportMixin",
     "CaveDwellerBypassMixin",
     "FortifiedTooltipMixin",
