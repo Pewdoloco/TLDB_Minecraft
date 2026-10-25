@@ -7,6 +7,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -51,6 +53,8 @@ public abstract class CaveDwellerBrainMixin extends Monster {
         for (Roll r : Roll.values()) tldb$setTag("tldb.roll_" + r.name().toLowerCase(), self.currentRoll == r);
         tldb$setTag("tldb.has_target", getTarget() != null);
 
+        tldb$minerFirst();
+
         boolean provoked = level.getGameTime() < tldb$provokedUntil;
         tldb$setTag("tldb.provoked", provoked);
 
@@ -91,6 +95,37 @@ public abstract class CaveDwellerBrainMixin extends Monster {
             }
         }
         return hurt;
+    }
+
+    /**
+     * Цель Enhanced AI «копать к цели» он получает с приоритетом 1 — как и свою погоню (тоже MOVE+LOOK).
+     * Цель с равным приоритетом не прерывает работающую, поэтому в режиме погони копание не запускалось никогда.
+     * Ставим копанию приоритет 0: упёрся и не может дойти — копает, путь есть — погоня как обычно.
+     * Если цели нет вовсе — добавляем её сами.
+     */
+    @Unique
+    private void tldb$minerFirst() {
+        Goal miner = null;
+        int priority = 0;
+        for (WrappedGoal w : goalSelector.getAvailableGoals()) {
+            if (w.getGoal().getClass().getName().endsWith(".MineTowardsTargetGoal")) {
+                miner = w.getGoal();
+                priority = w.getPriority();
+                break;
+            }
+        }
+        if (miner == null) {
+            // Enhanced AI добавляет цель, только когда сам меняет флаг шахтёра; флаг у нас стоит с момента создания
+            // (CaveDwellerMinerMixin), поэтому цель он не добавляет — добавляем сами.
+            goalSelector.addGoal(0, new insane96mcp.enhancedai.module.mobs.miner.MineTowardsTargetGoal(this));
+            tldb$setTag("tldb.miner_goal", true); // для /function tldb:debug/dweller
+            return;
+        }
+        tldb$setTag("tldb.miner_goal", true);
+        if (priority != 0) {
+            goalSelector.removeGoal(miner);
+            goalSelector.addGoal(0, miner);
+        }
     }
 
     @Unique
