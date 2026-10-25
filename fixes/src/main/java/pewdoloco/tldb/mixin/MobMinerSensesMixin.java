@@ -1,7 +1,14 @@
 package pewdoloco.tldb.mixin;
 
+import com.example.soundattract.ai.AttractionGoal;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,6 +23,11 @@ import pt.gif.cave_dweller.entity.CaveDwellerEntity;
  */
 @Mixin(value = Mob.class, remap = false)
 public abstract class MobMinerSensesMixin implements MinerFlag {
+    @Shadow(remap = false) @Final protected GoalSelector goalSelector;
+
+    @Shadow(remap = false)
+    public abstract LivingEntity getTarget();
+
     @Unique private boolean tldb$miner;
 
     @Override
@@ -26,6 +38,26 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
     @Override
     public boolean tldb$isMiner() {
         return tldb$miner;
+    }
+
+    @Override
+    public String tldb$minerState() {
+        boolean digging = false, digToSound = false, toSound = false;
+        for (WrappedGoal w : goalSelector.getAvailableGoals()) {
+            String n = w.getGoal().getClass().getName();
+            if (w.isRunning() && n.endsWith(".MineTowardsTargetGoal")) digging = true;
+            else if (w.isRunning() && n.endsWith(".BlockBreakerPosGoal")) digToSound = true;
+            else if (w.getGoal() instanceof AttractionGoal a && a.isPursuingSound()) toSound = true;
+        }
+        LivingEntity t = getTarget();
+        if (t != null) {
+            String who = t instanceof Player p ? p.getGameProfile().getName() : t.getType().getDescription().getString();
+            return (digging ? "роет к " : "преследует ") + who;
+        }
+        if (digToSound) return "ломает блок игрока на пути к звуку";
+        int left = MinerSenses.vigilLeft((Mob) (Object) this);
+        if (left > 0) return (toSound ? "идёт на звук, " : "") + "настороже " + left + " с";
+        return toSound ? "идёт на звук" : "бродит";
     }
 
     @Inject(method = "serverAiStep", at = @At("HEAD"), remap = false)

@@ -5,4 +5,7 @@ public interface MinerFlag {
     void tldb$markMiner();
 
     boolean tldb$isMiner();
+
+    /** Что шахтёр делает сейчас — для наблюдения (MinersWatch). */
+    String tldb$minerState();
 }

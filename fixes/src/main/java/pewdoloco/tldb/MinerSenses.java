@@ -47,7 +47,9 @@ public final class MinerSenses {
     }
 
     private static boolean usable(Player p) {
-        return p.isAlive() && !p.isCreative() && !p.isSpectator();
+        // Лежащего без сознания (Hardcore Revival) не слышим и не чуем: мод сам снимает с него цели мобов.
+        return p.isAlive() && !p.isCreative() && !p.isSpectator()
+                && !net.blay09.mods.hardcorerevival.api.HardcoreRevivalAPI.isKnockedOut(p);
     }
 
     /** Каждый тик из цели «копать к цели»: запомнить, кого преследует; без цели — проверить, нет ли игрока вплотную за стеной. */
@@ -70,20 +72,32 @@ public final class MinerSenses {
         if (best != null && !mob.hasLineOfSight(best)) force(mob, best, "чует тебя за стеной");
     }
 
+    /** Сколько секунд бдительности осталось (цели нет), иначе -1. */
+    public static int vigilLeft(Mob mob) {
+        if (mob.getTarget() != null) return -1;
+        Vigil v;
+        synchronized (VIGIL) { v = VIGIL.get(mob); }
+        if (v == null) return -1;
+        long left = VIGIL_TICKS - (mob.level().getGameTime() - v.seenAt());
+        if (left <= 0) return -1;
+        Player p = mob.level().getPlayerByUUID(v.player());
+        if (p == null || mob.distanceToSqr(p) > VIGIL_RANGE * VIGIL_RANGE) return -1;
+        return (int) Math.ceil(left / 20.0);
+    }
+
     /** Новый звук в Attract to Sound (все пути, включая голосовой чат, сходятся в SoundTracker.addSound). */
-    public static void onSound(String dimension, BlockPos pos, double range) {
+    public static void onSound(String dimension, BlockPos pos, double range, double weight, String soundId) {
         if (pos == null || dimension == null || range <= 0) return;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return;
         if (!server.isSameThread()) {
-            server.execute(() -> onSound(dimension, pos, range));
+            server.execute(() -> onSound(dimension, pos, range, weight, soundId));
             return;
         }
         List<Map.Entry<Mob, Vigil>> entries;
         synchronized (VIGIL) { entries = new ArrayList<>(VIGIL.entrySet()); }
         if (entries.isEmpty()) return;
         Vec3 at = Vec3.atCenterOf(pos);
-        double r = Math.min(range, VIGIL_RANGE);
         for (Map.Entry<Mob, Vigil> e : entries) {
             Mob mob = e.getKey();
             Vigil v = e.getValue();
@@ -96,8 +110,20 @@ public final class MinerSenses {
             Player p = mob.level().getPlayerByUUID(v.player());
             if (p == null || !usable(p)) continue;
             if (p.position().distanceToSqr(at) > OWN_SOUND_RANGE * OWN_SOUND_RANGE) continue; // шумит не этот игрок
-            if (mob.distanceToSqr(at) > r * r || mob.distanceToSqr(p) > VIGIL_RANGE * VIGIL_RANGE) continue;
+            if (mob.distanceToSqr(p) > VIGIL_RANGE * VIGIL_RANGE) continue;
+            double r = Math.min(muffled(mob, pos, range, weight, soundId), VIGIL_RANGE); // стены глушат, как у самого Attract to Sound
+            if (mob.distanceToSqr(at) > r * r) continue;
             force(mob, p, "услышал тебя");
+        }
+    }
+
+    private static double muffled(Mob mob, BlockPos pos, double range, double weight, String soundId) {
+        try {
+            double[] m = com.example.soundattract.tracking.SoundTracker.applyBlockMuffling(
+                    mob.level(), pos, mob.blockPosition(), range, weight, soundId, false);
+            return m != null && m.length > 0 ? m[0] : range;
+        } catch (RuntimeException e) {
+            return range;
         }
     }
 

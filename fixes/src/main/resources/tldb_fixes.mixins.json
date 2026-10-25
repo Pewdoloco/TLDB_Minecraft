@@ -24,7 +24,9 @@
     "DoorClosePushMixin",
     "MobMinerSensesMixin",
     "SoundAttractHearMixin",
-    "SoundAttractForcedTargetMixin"
+    "SoundAttractForcedTargetMixin",
+    "MinersWatchMixin",
+    "SoundAttractBreakReportMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -15,6 +15,6 @@ public abstract class SoundAttractHearMixin {
             at = @At("HEAD"), remap = false)
     private static void tldb$minersHear(SoundEvent sound, BlockPos pos, String dimension, double range, double weight,
                                         int lifetime, String soundId, CallbackInfo ci) {
-        MinerSenses.onSound(dimension, pos, range);
+        MinerSenses.onSound(dimension, pos, range, weight, soundId);
     }
 }

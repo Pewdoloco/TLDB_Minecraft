@@ -25,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pewdoloco.tldb.MinerFlag;
+import pewdoloco.tldb.MinersWatch;
 import pewdoloco.tldb.PlacedBlocks;
 import pt.gif.cave_dweller.entity.CaveDwellerEntity;
 
@@ -61,6 +62,8 @@ public abstract class EaiMinerMemoryMixin {
     @Unique private boolean tldb$fromMemory;
     @Unique private long tldb$pathCheckedAt = -100;
     @Unique private boolean tldb$walkable;
+    @Unique private boolean tldb$forward;
+    @Shadow(remap = false) private BlockState blockState;
 
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
     private void tldb$markMiner(Mob mob, CallbackInfo ci) {
@@ -125,6 +128,7 @@ public abstract class EaiMinerMemoryMixin {
      */
     @Inject(method = "fillTargetBlocks", at = @At("HEAD"), cancellable = true, remap = false)
     private void tldb$digForward(CallbackInfo ci) {
+        tldb$forward = false;
         if (miner instanceof CaveDwellerEntity || target == null || miner.getBbHeight() > 2.0F) return;
         BlockPos feet = miner.blockPosition();
         int dy = Mth.floor(target.getY() + 0.2) - feet.getY(); // на плите/ступеньке — ещё «тот же уровень»
@@ -158,11 +162,20 @@ public abstract class EaiMinerMemoryMixin {
             if (blocked) continue;
             if (solid.isEmpty()) { open = true; continue; }
             targetBlocks.addAll(solid);
+            tldb$forward = true;
             ci.cancel();
             return;
         }
         // Ход вперёд уже свободен — шагать, а не рыть потолок и пол лучами EAI.
         if (open) ci.cancel();
+    }
+
+    /** Наблюдение (miners_watch): какой блок сломан и как выбран. */
+    @Inject(method = "tick", remap = false, at = @At(value = "INVOKE", remap = false,
+            target = "Lnet/minecraft/world/level/Level;destroyBlock(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;)Z"))
+    private void tldb$reportBreak(CallbackInfo ci) {
+        if (!targetBlocks.isEmpty() && MinersWatch.isWatchedMiner(miner))
+            MinersWatch.reportBreak(miner, targetBlocks.get(0), blockState, tldb$forward ? "ход вперёд" : "лучи EAI");
     }
 
     @Unique
