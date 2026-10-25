@@ -36,6 +36,20 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
      * в данных моба (перезапуск сервера, выгрузка чанка, шахтёр с полигона) — цели нет, кирка есть, копать не может.
      * Возвращаем цель с тем же приоритетом 1. Cave Dweller — своя логика (CaveDwellerBrainMixin).
      */
+    @Unique private static final net.minecraft.resources.ResourceLocation TLDB_MINER_HP =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tldb", "miner_health");
+
+    /** Шахтёр крепче: +8 здоровья (4 сердца). Модификатор постоянный — сохраняется с мобом, повторно не добавляется. */
+    @Unique
+    private static void tldb$minerHealth(Mob self) {
+        net.minecraft.world.entity.ai.attributes.AttributeInstance hp =
+                self.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (hp == null || hp.hasModifier(TLDB_MINER_HP)) return;
+        hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(TLDB_MINER_HP, 8.0,
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+        self.heal(8.0F);
+    }
+
     @Unique
     private void tldb$restoreMinerGoal(Mob self) {
         if (tldb$miner || self.level().isClientSide || self instanceof CaveDwellerEntity) return;
@@ -81,6 +95,7 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
         if (!tldb$goalChecked) {
             tldb$goalChecked = true;
             tldb$restoreMinerGoal(self);
+            if (tldb$miner && !self.level().isClientSide && !(self instanceof CaveDwellerEntity)) tldb$minerHealth(self);
         }
         if (self.getTarget() == null && self.tickCount % 10 == 0 && self.getTags().contains("tldb.dig_log")) {
             // Отладка: цель «tldb.dig_target» сквозь стены — как будто шахтёр услышал игрока.
