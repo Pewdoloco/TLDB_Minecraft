@@ -1,2 +1,3 @@
-# В полной темноте или в ярости — быстрее (урон не трогаем: он как у автора мода).
+# В полной темноте или в ярости — сильнее и быстрее.
+effect give @s minecraft:strength 2 0 true
 effect give @s minecraft:speed 2 0 true
