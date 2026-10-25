@@ -11,7 +11,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import net.minecraft.world.level.pathfinder.Path;
 import pewdoloco.tldb.PlacedBlocks;
+import pt.gif.cave_dweller.entity.CaveDwellerEntity;
 
 import java.util.List;
 
@@ -30,6 +32,8 @@ public abstract class EaiMinerMemoryMixin {
     @Unique private LivingEntity tldb$remembered;
     @Unique private long tldb$seenAt;
     @Unique private boolean tldb$fromMemory;
+    @Unique private long tldb$pathCheckedAt = -100;
+    @Unique private boolean tldb$walkable;
 
     @Redirect(method = "*", remap = false,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;getTarget()Lnet/minecraft/world/entity/LivingEntity;", remap = false))
@@ -52,6 +56,27 @@ public abstract class EaiMinerMemoryMixin {
         tldb$remembered = null;
         tldb$fromMemory = false;
         return null;
+    }
+
+    /**
+     * Cave Dweller: копать только пока к цели правда не пройти (его навигация умеет ползти в низкие ходы).
+     * Иначе цель копания с приоритетом 0 держит движение — он стоит «турелью» и роет всё вокруг, не нападая.
+     * Ударили и игрок в 3 блоках — не копает, а бьёт.
+     */
+    @ModifyReturnValue(method = {"canUse", "canContinueToUse"}, at = @At("RETURN"), remap = false)
+    private boolean tldb$dwellerDigsOnlyWhenBlocked(boolean ok) {
+        if (!ok || !(miner instanceof CaveDwellerEntity)) return ok;
+        LivingEntity target = miner.getTarget();
+        if (target == null) target = tldb$remembered;
+        if (target == null) return false;
+        if (miner.getTags().contains("tldb.provoked") && miner.distanceToSqr(target) < 3 * 3) return false;
+        long now = miner.level().getGameTime();
+        if (now - tldb$pathCheckedAt >= 10) {
+            tldb$pathCheckedAt = now;
+            Path path = miner.getNavigation().createPath(target, 0);
+            tldb$walkable = path != null && path.canReach();
+        }
+        return !tldb$walkable;
     }
 
     @ModifyReturnValue(method = "canBreakBlock", at = @At("RETURN"), remap = false)

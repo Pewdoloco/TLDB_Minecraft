@@ -48,7 +48,7 @@ targetInvisible = true
 
 [attributes]
 maxHealth = 450.0
-attackDamage = 11.0
+attackDamage = 4.0
 attackSpeed = 0.35
 movementSpeed = 0.5
 swimSpeed = 0.9
