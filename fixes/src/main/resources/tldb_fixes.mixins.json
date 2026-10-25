@@ -15,7 +15,9 @@
     "CaveDwellerBrainMixin",
     "BlockItemPlaceMixin",
     "SoundAttractBreakerMixin",
-    "SoundAttractNoiseFilterMixin"
+    "SoundAttractNoiseFilterMixin",
+    "CaveDwellerWatchMixin",
+    "CaveDwellerSpawnReportMixin"
   ],
   "injectors": {
     "defaultRequire": 1
