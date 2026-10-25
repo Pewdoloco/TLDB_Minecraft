@@ -27,8 +27,8 @@ import pt.gif.cave_dweller.entity.goals.Roll;
 /**
  * Обход препятствий. Enhanced AI роет только по прямой к цели: упёрся в железную дверь/решётку — выкопал то, что мог,
  * и стоит («ступор», его можно безнаказанно бить); а по уступам его навигация иногда бегает на месте. Если Cave Dweller
- * в погоне и 3 с не приближается к цели (при наличии пути — 6 с), выбираем обычный блок перед ним и по бокам препятствия (±1, ±2) на его высоту и
- * ломаем со скоростью железной кирки (как шахтёры EAI). Укреплённые (enhancedai:miner_blacklist), блоки с содержимым
+ * в погоне и 3 с не приближается к цели (при наличии пути — 6 с), выбираем открытый обычный блок в досягаемости, ближе к цели,
+ * чем он сам, и ломаем со скоростью железной кирки (как шахтёры EAI). Укреплённые (enhancedai:miner_blacklist), блоки с содержимым
  * фонари и то, что кирка не берёт, — не трогаем. Без кирки (оберег фонаря) не копает.
  */
 @Mixin(value = CaveDwellerEntity.class, remap = false)
@@ -38,7 +38,7 @@ public abstract class CaveDwellerBypassMixin extends Monster {
     @Unique private static final TagKey<Block> TLDB_WARD_SOUL = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("tldb", "ward_soul_lights"));
     @Unique private static final double TLDB_REACH_SQR = 4.5 * 4.5;
     @Unique private BlockPos tldb$digPos;
-    @Unique private int tldb$digTicks, tldb$digTotal, tldb$noProgress;
+    @Unique private int tldb$digTicks, tldb$digTotal, tldb$noProgress, tldb$nothingSecs;
     @Unique private double tldb$bestDist = Double.MAX_VALUE;
 
     protected CaveDwellerBypassMixin(EntityType<? extends Monster> type, Level level) {
@@ -89,9 +89,17 @@ public abstract class CaveDwellerBypassMixin extends Monster {
 
         BlockPos pick = tldb$pickBlock(level, target, tool);
         if (pick == null) {
-            tldb$state("nothing");
+            // Ломать нечего — убежище целиком укреплено. 10 с подряд — «крепость устояла»: уходит (его ролл FLEE).
+            if (++tldb$nothingSecs >= 10) {
+                ((CaveDwellerEntity) (Object) this).currentRoll = Roll.FLEE;
+                tldb$nothingSecs = 0;
+                tldb$state("fleeing");
+            } else {
+                tldb$state("nothing");
+            }
             return;
         }
+        tldb$nothingSecs = 0;
         BlockState state = level.getBlockState(pick);
         float speed = Math.max(1f, tool.getDestroySpeed(state));
         tldb$digTotal = Math.max(5, (int) Math.ceil(state.getDestroySpeed(level, pick) * 30f / speed * 1.25f));
@@ -103,7 +111,7 @@ public abstract class CaveDwellerBypassMixin extends Monster {
     /** Для /function tldb:debug/dweller: состояние обхода. */
     @Unique
     private void tldb$state(String state) {
-        for (String s : new String[]{"idle", "moving", "waiting", "digging", "nothing"}) {
+        for (String s : new String[]{"idle", "moving", "waiting", "digging", "nothing", "fleeing"}) {
             if (s.equals(state)) addTag("tldb.bp_" + s);
             else removeTag("tldb.bp_" + s);
         }
@@ -135,24 +143,40 @@ public abstract class CaveDwellerBypassMixin extends Monster {
         tldb$digPos = null;
     }
 
-    /** Блок перед ним по направлению к цели и по бокам (0, +1, −1, +2, −2), на высоту 0..2; ближайший подходящий. */
+    /**
+     * Среди блоков в досягаемости — те, что ближе к цели, чем он сам, и открыты (рядом воздух); из них самый выгодный:
+     * ближе к цели и к нему. Так находится стена рядом с дверью при любой расстановке.
+     */
     @Unique
     private BlockPos tldb$pickBlock(Level level, LivingEntity target, ItemStack tool) {
         BlockPos base = blockPosition();
-        Vec3 d = target.position().subtract(position());
-        Direction fwd = Math.abs(d.x) >= Math.abs(d.z) ? (d.x >= 0 ? Direction.EAST : Direction.WEST) : (d.z >= 0 ? Direction.SOUTH : Direction.NORTH);
-        Direction side = fwd.getClockWise();
-        for (int k : new int[]{0, 1, -1, 2, -2}) {
-            for (int step = 1; step >= 0; step--) {
-                for (int h = 0; h <= 2; h++) {
-                    BlockPos pos = base.relative(fwd, step).relative(side, k).above(h);
-                    if (step == 0 && k == 0) continue;
-                    BlockState state = level.getBlockState(pos);
-                    if (tldb$breakable(level, pos, state, tool) && distanceToSqr(Vec3.atCenterOf(pos)) <= TLDB_REACH_SQR) return pos;
-                }
+        Vec3 aim = target.position().add(0, 1, 0);
+        double myDist = position().add(0, 1, 0).distanceToSqr(aim);
+        int dy = (int) Math.signum(Math.floor(target.getY()) - base.getY());
+        BlockPos best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(base.offset(-4, Math.min(0, dy), -4), base.offset(4, 2 + Math.max(0, dy), 4))) {
+            Vec3 c = Vec3.atCenterOf(p);
+            if (distanceToSqr(c) > TLDB_REACH_SQR) continue;
+            double toTarget = c.distanceToSqr(aim);
+            if (toTarget >= myDist) continue;
+            BlockState state = level.getBlockState(p);
+            if (!tldb$breakable(level, p, state, tool) || !tldb$exposed(level, p)) continue;
+            double score = toTarget + 0.5 * distanceToSqr(c);
+            if (score < bestScore) {
+                bestScore = score;
+                best = p.immutable();
             }
         }
-        return null;
+        return best;
+    }
+
+    @Unique
+    private static boolean tldb$exposed(Level level, BlockPos pos) {
+        for (Direction d : Direction.values()) {
+            if (level.getBlockState(pos.relative(d)).getCollisionShape(level, pos.relative(d)).isEmpty()) return true;
+        }
+        return false;
     }
 
     @Unique

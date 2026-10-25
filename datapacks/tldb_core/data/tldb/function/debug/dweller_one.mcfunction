@@ -17,4 +17,5 @@ execute unless entity @s[tag=tldb.miner_goal] run tellraw @a[tag=tldb.dbg_viewer
 execute if entity @s[tag=tldb.bp_moving] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: идёт к цели","color":"gray"}
 execute if entity @s[tag=tldb.bp_waiting] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: не приближается — ждёт (3 с, при наличии пути 6 с)","color":"yellow"}
 execute if entity @s[tag=tldb.bp_digging] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: ломает блок рядом с препятствием","color":"gold"}
-execute if entity @s[tag=tldb.bp_nothing] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: застрял, но рядом нечего ломать (вокруг укреплённое)","color":"red"}
+execute if entity @s[tag=tldb.bp_nothing] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: застрял, рядом нечего ломать (вокруг укреплённое) — через 10 с уйдёт","color":"red"}
+execute if entity @s[tag=tldb.bp_fleeing] run tellraw @a[tag=tldb.dbg_viewer] {"text":"   обход: убежище устояло — уходит","color":"aqua"}
