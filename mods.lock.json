@@ -979,7 +979,7 @@
  "deployed_configs": {
   "client:enhancedai/common.toml": "ff571cae137864003b19b4ca2f0f4460922938ab9dc0f9930e828c33ce30d006",
   "client:improvedmobs/client.toml": "750d73495881ce0bd532d086c8778161f70efb9e379edb44127cef64036ec7ff",
-  "client:improvedmobs/common.toml": "fb505d282dc3941cf3f0b484cc0f149bf5e9d47a05c21b1d495a71d824645a52",
+  "client:improvedmobs/common.toml": "492fd1fa88f652771a4fbeabc5643fcd03a377f8f136327c9c71707a2477d083",
   "client:incontrol/spawner.json": "32949cded631d76194b448f7a8837bb03a3ff4e4ddea19b0c978caa5d96b096d",
   "client:more_darkness.json": "1580fce73e013fc32bab1f2d9e897b7f3aabfff6b06c0ddad1e9f7f313f82af7",
   "client:soundattract/general.toml": "607a77cb37fee4484b2b8152b732fa4926a63de17961bf381ae14ac050fe2766",
@@ -989,7 +989,7 @@
   "client:incontrol/spawn.json": "f4fde39b8a563583e2f141b611ff0a61b88a8db6873661a6350b15af6722b2c8",
   "server:enhancedai/common.toml": "ff571cae137864003b19b4ca2f0f4460922938ab9dc0f9930e828c33ce30d006",
   "server:improvedmobs/client.toml": "750d73495881ce0bd532d086c8778161f70efb9e379edb44127cef64036ec7ff",
-  "server:improvedmobs/common.toml": "fb505d282dc3941cf3f0b484cc0f149bf5e9d47a05c21b1d495a71d824645a52",
+  "server:improvedmobs/common.toml": "492fd1fa88f652771a4fbeabc5643fcd03a377f8f136327c9c71707a2477d083",
   "server:incontrol/spawner.json": "32949cded631d76194b448f7a8837bb03a3ff4e4ddea19b0c978caa5d96b096d",
   "server:more_darkness.json": "1580fce73e013fc32bab1f2d9e897b7f3aabfff6b06c0ddad1e9f7f313f82af7",
   "server:soundattract/general.toml": "607a77cb37fee4484b2b8152b732fa4926a63de17961bf381ae14ac050fe2766",
