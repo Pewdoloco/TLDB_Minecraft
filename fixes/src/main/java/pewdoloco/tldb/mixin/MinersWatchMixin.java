@@ -15,5 +15,6 @@ public abstract class MinersWatchMixin {
     @Inject(method = "tick", at = @At("HEAD"), remap = false)
     private void tldb$minersWatch(BooleanSupplier hasTime, CallbackInfo ci) {
         MinersWatch.tick((ServerLevel) (Object) this);
+        pewdoloco.tldb.FootstepsAway.tick((ServerLevel) (Object) this);
     }
 }

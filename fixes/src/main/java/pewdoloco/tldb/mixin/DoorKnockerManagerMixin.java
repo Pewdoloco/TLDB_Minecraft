@@ -38,6 +38,7 @@ public abstract class DoorKnockerManagerMixin {
                     .append(Component.literal(" в " + String.format("%.0f", Math.sqrt(pos.distSqr(player.blockPosition()))) + " бл. ("
                             + pos.toShortString() + "): " + why).withStyle(result ? ChatFormatting.RED : ChatFormatting.GRAY)));
         }
+        pewdoloco.tldb.FootstepsAway.schedule(player.serverLevel(), pos, player); // кто-то убегает от двери
         return result;
     }
 }
