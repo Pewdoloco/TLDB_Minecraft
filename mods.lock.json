@@ -755,6 +755,21 @@
    "requires": [
     "8BmcQJ2H"
    ]
+  },
+  "luminous-beasts": {
+   "version": "9250718",
+   "file": "Luminous Beasts V1.2.8 - NeoForge 1.21.1.jar",
+   "url": "https://mediafilez.forgecdn.net/files/9250/718/Luminous%20Beasts%20V1.2.8%20-%20NeoForge%201.21.1.jar",
+   "sha512": "2d52ccadc7e43fb918a8791387ca6e3727ea0475b5cef146582308d2b5fc22b5c922e229898809c25528eae39dd21d3fd9521a33f857ccfd7fc4344f70c9a0de",
+   "source": "curseforge",
+   "requires": []
+  },
+  "forgified-fabric-api": {
+   "version": "0.116.15+2.3.5+1.21.1",
+   "file": "forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/Aqlf1Shp/versions/V9WdDUTx/forgified-fabric-api-0.116.15%2B2.3.5%2B1.21.1.jar",
+   "sha512": "2b44ecd839544e3668a02f8de86433d507417d068dcafeee7f698744fc2b12fd888a1bba509da57c8e2884d01dbaf344f49bbac0f22cdae599507356ed0cbe30",
+   "requires": []
   }
  },
  "deployed": {
@@ -772,6 +787,7 @@
    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
    "InvMove-0.9.3+1.21.1-NeoForge.jar",
    "ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
+   "Luminous Beasts V1.2.8 - NeoForge 1.21.1.jar",
    "Luminous Monsters V1.2.8 - NeoForge 1.21.1.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
@@ -815,6 +831,7 @@
    "ferritecore-7.0.3-neoforge.jar",
    "fetzisdisplays-neoforge-1.1.1-1.21.jar",
    "firstperson-neoforge-2.7.3-mc1.21.1.jar",
+   "forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar",
    "fzzy_config-0.7.7+1.21+neoforge.jar",
    "geckolib-neoforge-1.21.1-4.9.3.jar",
    "gravestone-neoforge-1.21.1-1.0.40.jar",
@@ -830,6 +847,7 @@
    "lambdynamiclights-4.8.11+1.21.1.jar",
    "lithium-neoforge-0.15.4+mc1.21.1.jar",
    "lithostitched-1.8.1-neoforge-21.1.jar",
+   "livelyinteractions-0.1.1-mc1.21.1-neoforge.jar",
    "lost_ocean_whale-1.0.0-neoforge-1.21.1.jar",
    "modelfix-1.21-1.10.jar",
    "modernfix-neoforge-5.27.26+mc1.21.1.jar",
@@ -868,6 +886,7 @@
    "FarmersDelight-1.21.1-1.3.4.jar",
    "ForgeEndertech-1.21.1-12.1.4.0-NeoForge-build.1161.jar",
    "Incendium_1.21.x_v5.4.4.jar",
+   "Luminous Beasts V1.2.8 - NeoForge 1.21.1.jar",
    "Luminous Monsters V1.2.8 - NeoForge 1.21.1.jar",
    "MoogsMineshaftsReimagined-universal-1.21-1.1.0.jar",
    "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
@@ -991,6 +1010,8 @@
   "client:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a",
   "server:lithium.properties": "4f59c70dd1fa888dac3b92f9c444b058ba5ccbd934e133b653e060225a1a685a",
   "server:cave_dweller/server_config.toml": "5fce4462d01e21fa12b01ebc7bfa53caea605605bb3794866b5f4f05bf895045",
-  "client:cave_dweller/server_config.toml": "60d5f3e89236266e24ef251fbc8a94f2d0f091a089284f617a6cc195b175d540"
+  "client:cave_dweller/server_config.toml": "60d5f3e89236266e24ef251fbc8a94f2d0f091a089284f617a6cc195b175d540",
+  "client:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947",
+  "server:Luminous_Beasts_Configuration.toml": "17b50e3527c14d344b4b41677417baff8a309bf5627efcab140a1715083ba947"
  }
 }

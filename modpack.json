@@ -510,6 +510,27 @@
       "slug": "luminous-monsters",
       "side": "both",
       "batch": "6"
+    },
+    {
+      "slug": "luminous-beasts",
+      "side": "both",
+      "batch": "7",
+      "cf": true,
+      "note": "проба 25 окт: только морские змеи и пиглины-палачи (остальные выключены конфигом и датапаком)"
+    },
+    {
+      "slug": "lively-interactions",
+      "side": "client",
+      "batch": "7",
+      "cf": true,
+      "note": "проба 25 окт: анимации блоков, только клиент"
+    },
+    {
+      "slug": "forgified-fabric-api",
+      "side": "client",
+      "batch": "7",
+      "version_id": "V9WdDUTx",
+      "note": "для Lively Interactions; 2.3.5 — последняя под NeoForge 21.1.259 (2.3.6 требует 262)"
     }
   ],
   "resourcepacks": [

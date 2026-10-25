@@ -155,7 +155,9 @@
 | Horses With Chests | 1.0.2 | C+S | ✅ старт | Сундук на лошадь |
 | Fading Depths | 1.0.0 | C | ⏳ клиент | Темнота под водой с глубиной (новый мод — проверить с Sodium/More Darkness) |
 | Better Lanterns (ресурс-пак) | 1.2 | C | ⏳ клиент | Объёмные фонари и цепи (действует и на фонари Hardcore Torches) |
-| ~~Lively Interactions~~ | — | — | отложен | Требует Forgified Fabric API (5.6 МБ) ради косметики |
+| Lively Interactions | 0.1.1 | C | 🧪 проба 25 окт | Анимации дверей, люков, калиток, редстоуна, компостера (только клиент, ARR). Сервер с ним + FFAPI: старт +1,3 с, без ошибок |
+| Forgified Fabric API | 0.116.15+2.3.5 | C | 🧪 проба 25 окт | Для Lively Interactions; 45 модулей Fabric. **2.3.5** — 2.3.6 требует NeoForge 21.1.262 (у нас 259) |
+| Luminous Beasts | 1.2.8 | C+S | 🧪 проба 25 окт | 33 МБ (GeckoLib). Оставлены только пиглины-палачи (Незер) и морские змеи (кладки в океанах); 22 спауна пустыми biome_modifier в tldb_core + выкл. в конфиге; рецепт Beast Pit убран |
 | ~~From The Caves, Railcraft Reborn, D&D Spellbooks, Eating Animation~~ | — | — | ❌ | Скримеры/стиль; техно; магия; нужен GroovyModLoader |
 
 ## Наши слои (пишем сами)
