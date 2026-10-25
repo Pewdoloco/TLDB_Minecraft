@@ -144,7 +144,8 @@ public abstract class CaveDwellerBypassMixin extends Monster {
     }
 
     /**
-     * Ход для себя: сначала клетки вплотную к нему (3×3, на высоту его роста), ближе к цели, чем он сам; если там ломать
+     * Ход для себя: сначала клетки вплотную к нему (3×3, на высоту его роста; уровень ног — в приоритете: лаз 1×1, он ползёт),
+     * ближе к цели, чем он сам; если там ломать
      * нечего — клетки через одну (5×5), но только те, к которым он может подойти (рядом с ним есть свободная клетка).
      * Не ломаем то, до чего он лишь дотягивается через щель (иначе он «разбирает» стены вокруг игрока).
      */
@@ -170,7 +171,9 @@ public abstract class CaveDwellerBypassMixin extends Monster {
             BlockState state = level.getBlockState(p);
             if (!tldb$breakable(level, p, state, tool)) continue;
             if (ring == 1 ? !tldb$exposed(level, p) : !tldb$touchesFreeNear(level, p, base)) continue;
-            double score = toTarget + 0.5 * distanceToSqr(c);
+            // Он умеет ползти в лаз высотой 1: блок на уровне ног — в первую очередь, выше — только если иначе никак.
+            int height = Math.abs(p.getY() - (base.getY() + Math.min(0, dy)));
+            double score = toTarget + 0.5 * distanceToSqr(c) + 6.0 * height;
             if (score < bestScore) {
                 bestScore = score;
                 best = p.immutable();
