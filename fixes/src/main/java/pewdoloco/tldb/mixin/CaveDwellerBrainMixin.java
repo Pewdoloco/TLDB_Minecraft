@@ -47,6 +47,10 @@ public abstract class CaveDwellerBrainMixin extends Monster {
         if (level.isClientSide || tickCount % 20 != 0) return;
         CaveDwellerEntity self = (CaveDwellerEntity) (Object) this;
 
+        // Только для отладки (/function tldb:debug/dweller): текущий ролл и есть ли цель.
+        for (Roll r : Roll.values()) tldb$setTag("tldb.roll_" + r.name().toLowerCase(), self.currentRoll == r);
+        tldb$setTag("tldb.has_target", getTarget() != null);
+
         boolean provoked = level.getGameTime() < tldb$provokedUntil;
         tldb$setTag("tldb.provoked", provoked);
 
