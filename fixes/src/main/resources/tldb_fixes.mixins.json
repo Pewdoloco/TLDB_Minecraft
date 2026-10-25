@@ -21,7 +21,10 @@
     "CaveDwellerSpawnReportMixin",
     "CaveDwellerBypassMixin",
     "FortifiedTooltipMixin",
-    "DoorClosePushMixin"
+    "DoorClosePushMixin",
+    "MobMinerSensesMixin",
+    "SoundAttractHearMixin",
+    "SoundAttractForcedTargetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
