@@ -7,6 +7,8 @@
   счёт ценного урезан, зачарованное золотое яблоко убрано. Не прошло по глубине — бросок уходит на обычный лут.
 - worldgen/placed_feature/{cave,deep_cave}_skeletons.json — точка, попавшая в воздух пещеры, ищет пол вниз
   (environment_scan), попыток вдвое меньше.
+- worldgen/configured_feature/{cave,deep_cave}_skeletons.json — без случайного сдвига random_patch (по умолчанию
+  ±7 по горизонтали и ±3 по высоте — найденный пол терялся, и скелет почти всегда попадал в камень).
 Перезапускать после обновления мода.
 """
 import json
@@ -114,6 +116,12 @@ def main(jar):
     for name, lo, hi in (("cave_skeletons", 3, 5), ("deep_cave_skeletons", 4, 6)):
         n = base + f"worldgen/placed_feature/{name}.json"
         d = scan_floor(json.loads(z.read(n)), lo, hi)
+        c = json.loads(z.read(base + f"worldgen/configured_feature/{name}.json"))
+        c["config"]["xz_spread"] = 0
+        c["config"]["y_spread"] = 0
+        cdst = os.path.join(OUT, "worldgen", "configured_feature", name + ".json")
+        os.makedirs(os.path.dirname(cdst), exist_ok=True)
+        open(cdst, "w", encoding="utf-8").write(json.dumps(c, indent=2, ensure_ascii=False) + "\n")
         dst = os.path.join(OUT, "worldgen", "placed_feature", name + ".json")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, "w", encoding="utf-8").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")

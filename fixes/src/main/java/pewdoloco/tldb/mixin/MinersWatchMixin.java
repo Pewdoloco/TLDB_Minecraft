@@ -16,5 +16,6 @@ public abstract class MinersWatchMixin {
     private void tldb$minersWatch(BooleanSupplier hasTime, CallbackInfo ci) {
         MinersWatch.tick((ServerLevel) (Object) this);
         pewdoloco.tldb.FootstepsAway.tick((ServerLevel) (Object) this);
+        pewdoloco.tldb.CreepersWatch.tick((ServerLevel) (Object) this);
     }
 }

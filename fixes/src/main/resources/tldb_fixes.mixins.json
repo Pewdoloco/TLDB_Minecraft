@@ -31,7 +31,8 @@
     "SoundAttractParasiteStealthMixin",
     "DoorKnockerWatchMixin",
     "DoorKnockerSearchWatchMixin",
-    "RemovedEntitiesMixin"
+    "RemovedEntitiesMixin",
+    "InControlSquadFastMixin"
   ],
   "injectors": {
     "defaultRequire": 1
