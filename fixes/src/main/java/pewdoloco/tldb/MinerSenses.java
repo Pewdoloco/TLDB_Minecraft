@@ -46,7 +46,7 @@ public final class MinerSenses {
         return forcing;
     }
 
-    private static boolean usable(Player p) {
+    public static boolean usable(Player p) {
         // Лежащего без сознания (Hardcore Revival) не слышим и не чуем: мод сам снимает с него цели мобов.
         return p.isAlive() && !p.isCreative() && !p.isSpectator()
                 && !net.blay09.mods.hardcorerevival.api.HardcoreRevivalAPI.isKnockedOut(p);

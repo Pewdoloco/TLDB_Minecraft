@@ -126,5 +126,6 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
             MinerSenses.observe(self);
             MinerSenses.crowdPush(self);
         }
+        if (!self.level().isClientSide) pewdoloco.tldb.TouchSense.tick(self);
     }
 }
