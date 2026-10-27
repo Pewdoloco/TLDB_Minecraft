@@ -8,7 +8,8 @@
 - worldgen/placed_feature/{cave,deep_cave}_skeletons.json — точка, попавшая в воздух пещеры, ищет пол вниз
   (environment_scan), попыток вдвое меньше.
 - worldgen/configured_feature/{cave,deep_cave}_skeletons.json — без случайного сдвига random_patch (по умолчанию
-  ±7 по горизонтали и ±3 по высоте — найденный пол терялся, и скелет почти всегда попадал в камень).
+  ±7 по горизонтали и ±3 по высоте — найденный пол терялся, и скелет почти всегда попадал в камень);
+  плюс богатые виды (RICH), редко.
 Перезапускать после обновления мода.
 """
 import json
@@ -34,6 +35,14 @@ CAP = {
     "coal": 3, "iron_nugget": 4, "gold_nugget": 3, "raw_copper": 3, "raw_iron": 2, "copper_ingot": 3,
     "raw_gold": 2, "gold_ingot": 2, "redstone": 4, "lapis_lazuli": 4, "emerald": 2, "diamond": 1,
     "amethyst_shard": 2, "ender_pearl": 2,
+}
+# Богатые виды в пещерах (у мода они только на поверхности). Обычные пещерные ×4, богатые — по весу ниже:
+# пещеры (Y до 55) ~11%, глубина (Y до 4) ~18%. Что выпадет — решает глубина (TIER_Y).
+BASE_MULT = 4
+RICH = {
+    "cave_skeletons": {"common_skeleton": 1, "slain_skeleton": 1, "duelist_skeleton": 1, "headless_skeleton": 1},
+    "deep_cave_skeletons": {"unsaved_skeleton": 3, "headless_skeleton": 1, "headache_skeleton": 1,
+                            "common_skeleton": 1, "slain_skeleton": 1},
 }
 REMOVE = {"enchanted_golden_apple"}  # где искать — решается отдельно (GDD: только находка в глубине)
 
@@ -119,6 +128,10 @@ def main(jar):
         c = json.loads(z.read(base + f"worldgen/configured_feature/{name}.json"))
         c["config"]["xz_spread"] = 0
         c["config"]["y_spread"] = 0
+        entries = c["config"]["feature"]["feature"]["config"]["to_place"]["entries"]
+        for e in entries:
+            e["weight"] *= BASE_MULT
+        entries += [{"data": {"Name": "realmrpg_skeletons:" + b}, "weight": w} for b, w in RICH[name].items()]
         cdst = os.path.join(OUT, "worldgen", "configured_feature", name + ".json")
         os.makedirs(os.path.dirname(cdst), exist_ok=True)
         open(cdst, "w", encoding="utf-8").write(json.dumps(c, indent=2, ensure_ascii=False) + "\n")

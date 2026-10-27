@@ -13,17 +13,41 @@
                 "data": {
                   "Name": "realmrpg_skeletons:dungeon_crawler_skeleton"
                 },
-                "weight": 5
+                "weight": 20
               },
               {
                 "data": {
                   "Name": "realmrpg_skeletons:webbed_skeleton"
                 },
-                "weight": 2
+                "weight": 8
               },
               {
                 "data": {
                   "Name": "realmrpg_skeletons:explorer_skeleton"
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "realmrpg_skeletons:common_skeleton"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "realmrpg_skeletons:slain_skeleton"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "realmrpg_skeletons:duelist_skeleton"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "realmrpg_skeletons:headless_skeleton"
                 },
                 "weight": 1
               }
