@@ -1014,6 +1014,8 @@
   "client:Luminous_Beasts_Configuration.toml": "8e596923c507222741495515b8b266a9e7dabe150a0b8606d6645497f1b01ca6",
   "server:Luminous_Beasts_Configuration.toml": "8e596923c507222741495515b8b266a9e7dabe150a0b8606d6645497f1b01ca6",
   "server:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac",
-  "client:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac"
+  "client:doorknocker-common.toml": "7fd698ea33939415b74f3ab6bc4187a811ec4333a0dbe489dba564a842e553ac",
+  "client:ambientsounds-client.json": "080740a7292a1709d94b3ac179cad580eb76c4c79cba76aae4ffcc8a81e465bf",
+  "server:ambientsounds-client.json": "080740a7292a1709d94b3ac179cad580eb76c4c79cba76aae4ffcc8a81e465bf"
  }
 }
