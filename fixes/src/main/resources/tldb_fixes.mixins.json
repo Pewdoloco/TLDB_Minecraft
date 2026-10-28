@@ -32,7 +32,8 @@
     "DoorKnockerWatchMixin",
     "DoorKnockerSearchWatchMixin",
     "RemovedEntitiesMixin",
-    "InControlSquadFastMixin"
+    "InControlSquadFastMixin",
+    "DeepAppleLootMixin"
   ],
   "injectors": {
     "defaultRequire": 1
