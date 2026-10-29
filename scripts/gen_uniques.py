@@ -78,6 +78,21 @@ UNIQUE["king_axe"] = item_table("minecraft:iron_axe", {
     "minecraft:custom_data": {"tldb_unique": "king_axe"},
 }, functions=[{"function": "minecraft:set_enchantments", "enchantments": {"minecraft:unbreaking": 3, "minecraft:efficiency": 3}}])
 
+# Глубже (ниже Y −32): клинок, что мерцает рядом с Cave Dweller (DwellerBlade в моде).
+UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
+    "minecraft:custom_name": txt("Клинок, что помнит тьму", "aqua"),
+    "minecraft:lore": lore("Выкован для тех, кто спускался глубже всех.", "Говорят, он не спит, когда спит хозяин."),
+    "minecraft:rarity": "epic",
+    "minecraft:max_damage": 1500,
+    "minecraft:attribute_modifiers": {"modifiers": [
+        {"type": "minecraft:generic.attack_damage", "id": "minecraft:base_attack_damage", "amount": 6,
+         "operation": "add_value", "slot": "mainhand"},
+        {"type": "minecraft:generic.attack_speed", "id": "minecraft:base_attack_speed", "amount": -2.4,
+         "operation": "add_value", "slot": "mainhand"}], "show_in_tooltip": True},
+    "minecraft:enchantment_glint_override": False,
+    "minecraft:custom_data": {"tldb_unique": "dweller_blade"},
+})}
+
 # --- Карта забытых врат (не уникальная) ---
 GATE_MAP = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
     "type": "minecraft:item", "name": "minecraft:map",
@@ -90,30 +105,31 @@ GATE_MAP = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
             "minecraft:rarity": "rare"}}]}]}]}
 
 # --- Летописи (не уникальные): атмосфера + правдивые подсказки о механиках сборки ---
+# Летописи — намёки, а не справка: без чисел, названий блоков и прямых правил (игрок познаёт мир сам).
 BOOKS = {
     "chronicle_depths": ("Записи десятника", "Десятник Брор", [
-        "День третий. Спустились ниже первых выработок. Наверху, до черты нуля, ещё терпимо: твари обычные, их немного.",
-        "Ниже нуля — большие залы. Твари там крепче и бьют больнее. Ниже сороковой черты — корни мира, древние города. Туда мы не пойдём.",
-        "Факелы прогорают. Фонарь держит дольше, но масло кончается. Свет — это время. Считай его.",
-        "Освещённый и заложенный камнем отрезок штольни — единственное место, где можно спать. Ставь стены за собой.",
+        "День третий. Чем ниже уходит штольня, тем злее твари. Наверху они почти ленивы. Внизу — будто ждали нас.",
+        "Старики говорят: есть глубина, где камень дышит иначе, а под ней — города, которых никто не строил при нас. Мы туда не пойдём.",
+        "Огонь здесь — время. Каждый факел — счёт, который однажды кончится.",
+        "Спали только там, где сами заложили ходы и оставили свет. Больше нигде.",
     ]),
     "chronicle_hearing": ("Дневник рудознатца", "Рудознатец Кили", [
-        "Они слышат. Шаги, кирку, скрип двери, даже шёпот. Пригнись — и ты тише. Беги — и тебя услышат все.",
-        "Некоторые из них копают. Камень, землю, дерево — им всё одно. Но тёмный сланцевый кирпич, полированный чернокамень, железо и обсидиан им не по зубам.",
-        "Окно — дыра в стене. Через стекло они видят тебя и ломятся. Глухая стена прячет.",
-        "Деревянная дверь — до утра. Железная — навсегда.",
+        "Ори уронил кирку. Звон ушёл далеко, дальше, чем видно. Они пришли со всех сторон.",
+        "Не все из них ходят по ходам. Некоторые прокладывают свои. Камень их не держит — держит лишь то, что рождено глубиной и огнём.",
+        "Стекло для них — не стена. Они видят нас, как мы их.",
+        "Дерево держит до рассвета. Не дольше.",
     ]),
     "chronicle_dweller": ("Последние страницы", "Неизвестный", [
-        "Оно ходит за нами третий день. Не шумит, не дышит. Камень для него не преграда.",
-        "Если оно погналось — не стой. Погоня не вечна: оно отстаёт, если продержаться и уйти далеко.",
-        "Стук в дверь ночью — не открывай и не жди. Иногда дверь открывается сама. За ней потом слышны шаги — прочь.",
-        "Я больше не могу писать. Свет гаснет.",
+        "Оно идёт за нами. Без звука. Стены для него — что вода.",
+        "Ори бежал, пока не упал, — и оно отстало. Не знаю, устало оно или наскучило ему.",
+        "Ночью в дверь постучали. Мы не открыли. Потом — шаги прочь, торопливые, будто стучавший испугался сам.",
+        "Свет гаснет.",
     ]),
     "chronicle_letter": ("Письмо брату", "Двалин", [
-        "Брат, если найдёшь это — не ходи за мной. Внизу зелёные ходят стаями, по двое-пятеро. Услышишь шипение — беги, не оборачивайся.",
-        "Золотое яблоко с зачарованием возвращает утраченное. Такие лежат только глубоко, ниже тридцать второй черты. Наверху их нет.",
-        "Под ногами повсюду кости тех, кто шёл раньше. В них бывает добро: глубже — богаче.",
-        "Прощай. Я ухожу к древним вратам.",
+        "Брат, не ходи за мной. Внизу шипит зелень — и где одна, там и другие.",
+        "Говорят, в самой глуби лежат золотые плоды, что возвращают отнятое. Наверху я таких не встречал.",
+        "Кости под ногами — не только кости. Кто шёл глубже, нёс с собой больше.",
+        "Прощай. Я ухожу к вратам, что на старой карте.",
     ]),
 }
 CHRONICLE = {}
@@ -129,6 +145,8 @@ for bid, (title, author, pages) in BOOKS.items():
 FINDS = {
     "deep_unique": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
         {"type": "minecraft:loot_table", "value": f"tldb:unique/{uid}"} for uid in UNIQUE]}]},
+    "deeper_unique": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
+        {"type": "minecraft:loot_table", "value": f"tldb:unique/{uid}"} for uid in UNIQUE_DEEPER]}]},
     "gate_map": GATE_MAP,
     "chronicle": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": list(CHRONICLE.values())}]},
 }
@@ -159,6 +177,9 @@ MODIFIERS = {
     # Уникальные: глубже нуля. Сундуки 4%, богатые останки 3%.
     "unique_chests": ("deep_unique", [tables(*DEEP_CHESTS), below(0), {"condition": "minecraft:random_chance", "chance": 0.04}]),
     "unique_corpses": ("deep_unique", [tables(*RICH_CORPSES), below(0), {"condition": "minecraft:random_chance", "chance": 0.03}]),
+    # Глубже −32: сундуки 3%, богатые останки 2%.
+    "deeper_unique_chests": ("deeper_unique", [tables(*DEEP_CHESTS), below(-32), {"condition": "minecraft:random_chance", "chance": 0.03}]),
+    "deeper_unique_corpses": ("deeper_unique", [tables(*RICH_CORPSES), below(-32), {"condition": "minecraft:random_chance", "chance": 0.02}]),
     # Карта к древнему городу: шахты и данжи 6%, останки исследователя 4% (Верхний мир, любая глубина).
     "gate_map_chests": ("gate_map", [tables(*MINE_CHESTS), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.06}]),
     "gate_map_corpses": ("gate_map", [tables("realmrpg_skeletons:blocks/explorer_skeleton"), OVERWORLD,
@@ -170,7 +191,7 @@ MODIFIERS = {
 
 
 def main():
-    for uid, t in UNIQUE.items():
+    for uid, t in {**UNIQUE, **UNIQUE_DEEPER}.items():
         write(f"tldb/loot_table/unique/{uid}.json", t)
     for fid, t in FINDS.items():
         write(f"tldb/loot_table/finds/{fid}.json", t)

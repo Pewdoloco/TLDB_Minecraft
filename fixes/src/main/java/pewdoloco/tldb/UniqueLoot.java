@@ -15,6 +15,8 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
  * Уникальные находки (custom_data {tldb_unique:"id"}): каждая выпадает один раз на мир — кто первым открыл сундук
  * или разбил останки, тот и забрал. Учёт — в табло «tldb.unique» (держатель = id, 1 = уже выпал).
  * Сбросить для проверки: /scoreboard players reset * tldb.unique.
+ * Утеряна (сгорела, упала в пустоту, исчезла на земле, сломалась) — отметка снимается, и вещь снова может выпасть
+ * в любом ещё не открытом сундуке или неразбитых останках.
  */
 public final class UniqueLoot {
     public static final String KEY = "tldb_unique";
@@ -42,6 +44,25 @@ public final class UniqueLoot {
                 com.mojang.logging.LogUtils.getLogger().info("[tldb] уникальная находка выпала: {}", id);
             }
         }
+    }
+
+    /** id уникальной находки или null. */
+    public static String idOf(ItemStack s) {
+        if (s == null || s.isEmpty()) return null;
+        CustomData data = s.get(DataComponents.CUSTOM_DATA);
+        if (data == null || !data.contains(KEY)) return null;
+        String id = data.copyTag().getString(KEY);
+        return id.isEmpty() ? null : id;
+    }
+
+    /** Вещь утеряна — снова может выпасть. */
+    public static void release(String id, MinecraftServer server) {
+        if (id == null || server == null) return;
+        Scoreboard sb = server.getScoreboard();
+        Objective obj = sb.getObjective(OBJECTIVE);
+        if (obj == null) return;
+        sb.resetSinglePlayerScore(ScoreHolder.forNameOnly(id), obj);
+        com.mojang.logging.LogUtils.getLogger().info("[tldb] уникальная находка утеряна и снова может выпасть: {}", id);
     }
 
     private static Objective objective(Scoreboard sb) {

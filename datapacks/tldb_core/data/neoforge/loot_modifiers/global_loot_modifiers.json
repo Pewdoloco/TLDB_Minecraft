@@ -3,6 +3,8 @@
   "entries": [
     "tldb:unique_chests",
     "tldb:unique_corpses",
+    "tldb:deeper_unique_chests",
+    "tldb:deeper_unique_corpses",
     "tldb:gate_map_chests",
     "tldb:gate_map_corpses",
     "tldb:chronicle_chests",

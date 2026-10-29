@@ -33,7 +33,9 @@
     "DoorKnockerSearchWatchMixin",
     "RemovedEntitiesMixin",
     "InControlSquadFastMixin",
-    "DeepAppleLootMixin"
+    "DeepAppleLootMixin",
+    "UniqueLossEntityMixin",
+    "UniqueLossBreakMixin"
   ],
   "injectors": {
     "defaultRequire": 1
