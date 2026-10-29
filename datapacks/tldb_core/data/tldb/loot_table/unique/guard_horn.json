@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:goat_horn",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Рог стража\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Его голос гонит тьму прочь.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Но тьма помнит, откуда он прозвучал.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:instrument": "minecraft:call_goat_horn",
+                "minecraft:custom_data": {
+                  "tldb_unique": "guard_horn"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

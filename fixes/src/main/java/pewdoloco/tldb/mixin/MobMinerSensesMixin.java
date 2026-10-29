@@ -103,6 +103,8 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
             tldb$restoreMinerGoal(self);
             if (tldb$miner && !self.level().isClientSide && !(self instanceof CaveDwellerEntity)) tldb$minerHealth(self);
         }
+        // «Рог стража»: моб в страхе — без цели, бежит прочь, чутьё молчит.
+        boolean feared = !self.level().isClientSide && pewdoloco.tldb.GuardHorn.tick(self);
         if (self.getTarget() == null && self.tickCount % 10 == 0 && self.getTags().contains("tldb.dig_log")) {
             // Отладка: цель «tldb.dig_target» сквозь стены — как будто шахтёр услышал игрока.
             for (LivingEntity e : self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(32),
@@ -122,10 +124,10 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
             com.mojang.logging.LogUtils.getLogger().info("[tldb dig {} goals] miner={} target={} goals:{}", self.getId(), tldb$miner,
                     t == null ? "-" : t.getType().getDescriptionId(), sb);
         }
-        if (tldb$miner && !((Object) this instanceof CaveDwellerEntity)) {
+        if (tldb$miner && !feared && !((Object) this instanceof CaveDwellerEntity)) {
             MinerSenses.observe(self);
             MinerSenses.crowdPush(self);
         }
-        if (!self.level().isClientSide) pewdoloco.tldb.TouchSense.tick(self);
+        if (!self.level().isClientSide && !feared) pewdoloco.tldb.TouchSense.tick(self);
     }
 }

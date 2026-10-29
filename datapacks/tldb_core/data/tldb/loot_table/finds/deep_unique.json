@@ -23,6 +23,10 @@
         {
           "type": "minecraft:loot_table",
           "value": "tldb:unique/king_axe"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/guard_horn"
         }
       ]
     }

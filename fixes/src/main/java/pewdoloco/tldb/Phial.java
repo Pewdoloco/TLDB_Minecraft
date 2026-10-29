@@ -67,7 +67,7 @@ public final class Phial {
         return true;
     }
 
-    /** Раз в секунду из ServerLevel.tick: зарядка от луны. */
+    /** Раз в секунду из ServerLevel.tick: зарядка от луны — в инвентаре игрока и в рамках (на стене или на земле). */
     public static void tick(ServerLevel level) {
         if (level.getGameTime() % 20 != 11 || level.dimension() != Level.OVERWORLD || !level.isNight()) return;
         float moon = level.getMoonBrightness();
@@ -75,17 +75,32 @@ public final class Phial {
         for (ServerPlayer p : level.players()) {
             if (!level.canSeeSky(p.blockPosition().above())) continue;
             Inventory inv = p.getInventory();
-            for (int i = 0; i < inv.getContainerSize(); i++) {
-                ItemStack s = inv.getItem(i);
-                if (!is(s) || charge(s) >= MAX) continue;
-                double acc = acc(s) + PER_SECOND * moon;
-                int whole = (int) acc;
-                if (whole > 0) s.setDamageValue(Math.max(0, s.getDamageValue() - whole));
-                setAcc(s, acc - whole);
-                if (charge(s) >= MAX)
-                    level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F);
-            }
+            for (int i = 0; i < inv.getContainerSize(); i++)
+                if (charge(inv.getItem(i), moon)) chime(level, p.blockPosition());
         }
+        for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
+            if (!(e instanceof net.minecraft.world.entity.decoration.ItemFrame f)) continue;
+            ItemStack s = f.getItem();
+            if (!is(s) || charge(s) >= MAX || !level.canSeeSky(f.blockPosition())) continue;
+            ItemStack c = s.copy();
+            boolean full = charge(c, moon);
+            f.setItem(c, false);
+            if (full) chime(level, f.blockPosition());
+        }
+    }
+
+    /** +заряд от луны; true — фиал только что наполнился. */
+    private static boolean charge(ItemStack s, float moon) {
+        if (!is(s) || charge(s) >= MAX) return false;
+        double acc = acc(s) + PER_SECOND * moon;
+        int whole = (int) (acc + 1e-9);
+        if (whole > 0) s.setDamageValue(Math.max(0, s.getDamageValue() - whole));
+        setAcc(s, acc - whole);
+        return charge(s) >= MAX;
+    }
+
+    private static void chime(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F);
     }
 
     private static double acc(ItemStack s) {

@@ -36,7 +36,12 @@
     "DeepAppleLootMixin",
     "UniqueLossEntityMixin",
     "UniqueLossBreakMixin",
-    "PhialUseMixin"
+    "PhialUseMixin",
+    "GuardHornMixin",
+    "UniqueCraftGuardMixin",
+    "UniqueFurnaceGuardMixin",
+    "UniqueEnchantGuardMixin",
+    "UniqueAnvilGuardMixin"
   ],
   "injectors": {
     "defaultRequire": 1

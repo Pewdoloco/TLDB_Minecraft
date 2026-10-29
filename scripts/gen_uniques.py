@@ -83,14 +83,14 @@ UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
     "minecraft:custom_name": txt("Клинок, что помнит тьму", "aqua"),
     "minecraft:lore": lore("Выкован для тех, кто спускался глубже всех.", "Говорят, он не спит, когда спит хозяин."),
     "minecraft:rarity": "epic",
-    "minecraft:max_damage": 1500,
+    "minecraft:max_damage": 2500,
     "minecraft:attribute_modifiers": {"modifiers": [
-        {"type": "minecraft:generic.attack_damage", "id": "minecraft:base_attack_damage", "amount": 6,
+        {"type": "minecraft:generic.attack_damage", "id": "minecraft:base_attack_damage", "amount": 7,
          "operation": "add_value", "slot": "mainhand"},
         {"type": "minecraft:generic.attack_speed", "id": "minecraft:base_attack_speed", "amount": -2.4,
          "operation": "add_value", "slot": "mainhand"}], "show_in_tooltip": True},
     "minecraft:enchantment_glint_override": False,
-    "minecraft:custom_data": {"tldb_unique": "dweller_blade"},
+    "minecraft:custom_data": {"tldb_unique": "dweller_blade", "tldb_no_enchant": True},
 }),
     # Фиал звёздного света (Phial в моде): свет в руке; ПКМ полным — изгнать Cave Dweller; заряд от луны (полоска).
     "phial": item_table("minecraft:heart_of_the_sea", {
@@ -103,6 +103,15 @@ UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
         "minecraft:damage": 0,
         "minecraft:custom_data": {"tldb_unique": "phial"},
     })}
+
+# Рог стража (GuardHorn в моде): мобы рядом в страхе 7 с, зато звук слышен на 100 блоков; перезарядка 60 с.
+UNIQUE["guard_horn"] = item_table("minecraft:goat_horn", {
+    "minecraft:custom_name": txt("Рог стража", "gold"),
+    "minecraft:lore": lore("Его голос гонит тьму прочь.", "Но тьма помнит, откуда он прозвучал."),
+    "minecraft:rarity": "epic",
+    "minecraft:instrument": "minecraft:call_goat_horn",
+    "minecraft:custom_data": {"tldb_unique": "guard_horn"},
+})
 
 # --- Карта забытых врат (не уникальная) ---
 GATE_MAP = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
