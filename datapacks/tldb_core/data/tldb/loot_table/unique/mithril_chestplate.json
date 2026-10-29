@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_chestplate",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Кольчуга истинного серебра\", \"italic\": false, \"color\": \"aqua\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Лёгкая, как шёлк, и крепче стали.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Кольца не звенят — их ковали для тех,\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"кто ходит в темноте.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Часть сета (4 предмета).\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:max_damage": 1600,
+                "minecraft:attribute_modifiers": {
+                  "modifiers": [
+                    {
+                      "type": "minecraft:generic.armor",
+                      "id": "tldb:mithril_chest_armor",
+                      "amount": 8,
+                      "operation": "add_value",
+                      "slot": "chest"
+                    },
+                    {
+                      "type": "minecraft:generic.armor_toughness",
+                      "id": "tldb:mithril_chest_toughness",
+                      "amount": 2,
+                      "operation": "add_value",
+                      "slot": "chest"
+                    }
+                  ],
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_data": {
+                  "tldb_unique": "mithril_chestplate"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

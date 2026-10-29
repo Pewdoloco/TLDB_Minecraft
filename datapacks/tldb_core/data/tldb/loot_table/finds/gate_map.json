@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "functions": [
+            {
+              "function": "minecraft:exploration_map",
+              "destination": "tldb:on_gate_maps",
+              "decoration": "minecraft:red_x",
+              "zoom": 1,
+              "search_radius": 50,
+              "skip_existing_chunks": false
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Карта забытых врат\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Пометка выцвела, но крестик ещё виден.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Внизу приписка: «глубже, чем ты думаешь».\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "rare"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

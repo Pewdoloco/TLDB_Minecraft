@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/mithril_helmet"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/mithril_chestplate"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/mithril_leggings"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/mithril_boots"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/king_axe"
+        }
+      ]
+    }
+  ]
+}

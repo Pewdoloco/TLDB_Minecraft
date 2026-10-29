@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "entries": [
+    "tldb:unique_chests",
+    "tldb:unique_corpses",
+    "tldb:gate_map_chests",
+    "tldb:gate_map_corpses",
+    "tldb:chronicle_chests",
+    "tldb:chronicle_corpses"
+  ]
+}

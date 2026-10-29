@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_axe",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Топор короля под горой\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Рукоять стёрта ладонями многих поколений.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Лезвие так и не затупилось.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:max_damage": 2000,
+                "minecraft:attribute_modifiers": {
+                  "modifiers": [
+                    {
+                      "type": "minecraft:generic.attack_damage",
+                      "id": "minecraft:base_attack_damage",
+                      "amount": 10,
+                      "operation": "add_value",
+                      "slot": "mainhand"
+                    },
+                    {
+                      "type": "minecraft:generic.attack_speed",
+                      "id": "minecraft:base_attack_speed",
+                      "amount": -3.0,
+                      "operation": "add_value",
+                      "slot": "mainhand"
+                    }
+                  ],
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_data": {
+                  "tldb_unique": "king_axe"
+                }
+              }
+            },
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 3,
+                "minecraft:efficiency": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
