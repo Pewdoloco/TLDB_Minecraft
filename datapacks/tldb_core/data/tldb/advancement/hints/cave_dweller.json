@@ -1,4 +1,9 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "criteria": {
     "hurt": {
       "trigger": "minecraft:entity_hurt_player",

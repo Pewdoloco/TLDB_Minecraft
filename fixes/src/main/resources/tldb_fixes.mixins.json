@@ -35,7 +35,8 @@
     "InControlSquadFastMixin",
     "DeepAppleLootMixin",
     "UniqueLossEntityMixin",
-    "UniqueLossBreakMixin"
+    "UniqueLossBreakMixin",
+    "PhialUseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

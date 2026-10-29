@@ -91,7 +91,18 @@ UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
          "operation": "add_value", "slot": "mainhand"}], "show_in_tooltip": True},
     "minecraft:enchantment_glint_override": False,
     "minecraft:custom_data": {"tldb_unique": "dweller_blade"},
-})}
+}),
+    # Фиал звёздного света (Phial в моде): свет в руке; ПКМ полным — изгнать Cave Dweller; заряд от луны (полоска).
+    "phial": item_table("minecraft:heart_of_the_sea", {
+        "minecraft:custom_name": txt("Фиал звёздного света", "aqua"),
+        "minecraft:lore": lore("Внутри дрожит отблеск далёкой звезды.", "Он помнит ночное небо.",
+                               "Тьма, что ходит без звука, не выносит его взгляда."),
+        "minecraft:rarity": "epic",
+        "minecraft:max_stack_size": 1,
+        "minecraft:max_damage": 100,
+        "minecraft:damage": 0,
+        "minecraft:custom_data": {"tldb_unique": "phial"},
+    })}
 
 # --- Карта забытых врат (не уникальная) ---
 GATE_MAP = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{

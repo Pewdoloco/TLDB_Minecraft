@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heart_of_the_sea",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Фиал звёздного света\", \"italic\": false, \"color\": \"aqua\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Внутри дрожит отблеск далёкой звезды.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Он помнит ночное небо.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Тьма, что ходит без звука, не выносит его взгляда.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:max_stack_size": 1,
+                "minecraft:max_damage": 100,
+                "minecraft:damage": 0,
+                "minecraft:custom_data": {
+                  "tldb_unique": "phial"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
