@@ -90,6 +90,7 @@ UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
         {"type": "minecraft:generic.attack_speed", "id": "minecraft:base_attack_speed", "amount": -2.4,
          "operation": "add_value", "slot": "mainhand"}], "show_in_tooltip": True},
     "minecraft:enchantment_glint_override": False,
+    "minecraft:custom_model_data": 1,
     "minecraft:custom_data": {"tldb_unique": "dweller_blade", "tldb_no_enchant": True},
 }),
     # Фиал звёздного света (Phial в моде): свет в руке; ПКМ полным — изгнать Cave Dweller; заряд от луны (полоска).
@@ -101,6 +102,7 @@ UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
         "minecraft:max_stack_size": 1,
         "minecraft:max_damage": 100,
         "minecraft:damage": 0,
+        "minecraft:custom_model_data": 1,
         "minecraft:custom_data": {"tldb_unique": "phial"},
     })}
 

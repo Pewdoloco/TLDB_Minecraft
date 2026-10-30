@@ -1,0 +1,105 @@
+"""Текстуры толкиновских находок из ванильных (16×16), без чужих картинок.
+
+    python -I scripts/gen_textures.py <путь к клиентскому 1.21.1.jar>
+
+Пишет в resourcepack/tldb_ru/assets/tldb/textures/item/:
+- dweller_blade.png — железный меч, воронёная сталь, тёмные руны по долу (обычный вид);
+- dweller_blade_lit.png — лезвие светится голубым, руны горят (рядом Cave Dweller);
+- phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
+  наполовину, пустая (по заряду).
+"""
+import io
+import os
+import sys
+import zipfile
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "resourcepack", "tldb_ru", "assets", "tldb", "textures", "item")
+
+
+def hexc(h):
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def load(z, name):
+    return Image.open(io.BytesIO(z.read(f"assets/minecraft/textures/item/{name}.png"))).convert("RGBA")
+
+
+def is_blade(x, y, rgb):
+    # Лезвие — диагональ сверху справа; гарда, рукоять и навершие — ниже-левее.
+    if (x, y) == (7, 8):
+        return True
+    return y <= 9 and x >= 6 and x + y >= 14 and rgb != hexc("6b6b6b")
+
+
+def blade(src, lit):
+    im = src.copy()
+    if lit:
+        pal = {"ffffff": "f0fdff", "d8d8d8": "aef2ff", "bebebe": "4fe0ff", "969696": "7fd8f0",
+               "444444": "2b8fb3", "181818": "1a5f7f"}
+    else:
+        pal = {"ffffff": "dfe7f2", "d8d8d8": "aeb9cc", "bebebe": "4a5a7a", "969696": "8592a8",
+               "444444": "2f3a4c", "181818": "141a24"}
+    guard = {"444444": "3b4557", "6b6b6b": "6f7c93", "969696": "a3afc4", "181818": "1a1f29"}
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            h = "%02x%02x%02x" % (r, g, b)
+            if is_blade(x, y, (r, g, b)) and h in pal:
+                im.putpixel((x, y), hexc(pal[h]) + (255,))
+            elif not is_blade(x, y, (r, g, b)) and h in guard and y <= 10:
+                im.putpixel((x, y), hexc(guard[h]) + (255,))
+    return im
+
+
+def phial(potion, overlay, level):
+    """level: 1 — полный, 0.5 — наполовину, 0 — пустой."""
+    im = potion.copy()
+    cap = {"d46d49": "c8ced8", "a94725": "8a93a3", "973716": "6b7383", "ccafa5": "e6eaf1"}
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = im.getpixel((x, y))
+            h = "%02x%02x%02x" % (r, g, b)
+            if a and h in cap:
+                im.putpixel((x, y), hexc(cap[h]) + (255,))
+    rows = [y for y in range(16) if any(overlay.getpixel((x, y))[3] for x in range(16))]
+    top = rows[0] + round((1 - level) * len(rows)) if level > 0 else 99
+    for y in range(16):
+        for x in range(16):
+            o = overlay.getpixel((x, y))
+            if not o[3]:
+                continue
+            if y >= top:
+                v = o[0] / 255.0  # 0.39…1.0 — объём жидкости
+                if level >= 1:
+                    c = (int(150 + 105 * v), int(205 + 50 * v), 255)
+                else:
+                    c = (int(110 + 90 * v), int(150 + 70 * v), int(200 + 40 * v))
+                im.putpixel((x, y), c + (255,))
+            elif level == 0 and o[0] > 200:
+                im.putpixel((x, y), (205, 220, 235, 255))  # блик на пустом стекле
+    if level >= 1:
+        for x, y in ((8, 10), (9, 12), (7, 11)):
+            im.putpixel((x, y), (255, 255, 236, 255))  # искры звезды
+    return im
+
+
+def main(jar):
+    z = zipfile.ZipFile(jar)
+    os.makedirs(OUT, exist_ok=True)
+    sword = load(z, "iron_sword")
+    blade(sword, False).save(os.path.join(OUT, "dweller_blade.png"))
+    blade(sword, True).save(os.path.join(OUT, "dweller_blade_lit.png"))
+    potion, overlay = load(z, "potion"), load(z, "potion_overlay")
+    phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
+    phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))
+    phial(potion, overlay, 0).save(os.path.join(OUT, "phial_empty.png"))
+    print("ok:", sorted(os.listdir(OUT)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

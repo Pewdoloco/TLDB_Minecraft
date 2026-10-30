@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/heart_of_the_sea"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "tldb:item/phial"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "damage": 0.5
+      },
+      "model": "tldb:item/phial_half"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "damage": 0.95
+      },
+      "model": "tldb:item/phial_empty"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "item/sword",
+  "textures": {
+    "sword": "item/iron_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "tldb:item/dweller_blade"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "tldb:item/dweller_blade_lit"
+    }
+  ]
+}

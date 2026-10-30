@@ -5,16 +5,19 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 import pt.gif.cave_dweller.entity.CaveDwellerEntity;
 
 /**
- * «Клинок, что помнит тьму» (уникальная находка, custom_data tldb_unique:"dweller_blade"): мерцает, когда рядом Cave Dweller.
- * В 48 блоках — ровное сияние (зачарованный блеск), ближе 16 — сияние пульсирует. Без Dweller — обычный меч.
- * Раз в полсекунды для каждого игрока; клинок может лежать где угодно в инвентаре.
+ * «Клинок, что помнит тьму» (уникальная находка, custom_data tldb_unique:"dweller_blade"): светится, когда рядом Cave Dweller.
+ * Вид — своя текстура через custom_model_data (ресурс-пак tldb_ru): 1 — воронёная сталь, 2 — лезвие горит голубым.
+ * В 48 блоках — горит ровно, ближе 16 — мерцает. Раз в полсекунды для каждого игрока; клинок может лежать где угодно в инвентаре.
+ * Заодно проставляет модель фиалу, найденному до появления текстур.
  */
 public final class DwellerBlade {
     public static final String ID = "dweller_blade";
     private static final double FAR = 48, NEAR = 16;
+    private static final CustomModelData IDLE = new CustomModelData(1), LIT = new CustomModelData(2);
 
     private DwellerBlade() {}
 
@@ -27,16 +30,20 @@ public final class DwellerBlade {
             ItemStack blade = null;
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack s = inv.getItem(i);
-                if (ID.equals(UniqueLoot.idOf(s))) { blade = s; break; }
+                String id = UniqueLoot.idOf(s);
+                if (ID.equals(id)) blade = s;
+                else if (Phial.ID.equals(id) && s.get(DataComponents.CUSTOM_MODEL_DATA) == null)
+                    s.set(DataComponents.CUSTOM_MODEL_DATA, IDLE);
             }
             if (blade == null) continue;
+            if (Boolean.TRUE.equals(blade.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)))
+                blade.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
             double d = Double.MAX_VALUE;
             for (CaveDwellerEntity e : level.getEntitiesOfClass(CaveDwellerEntity.class, p.getBoundingBox().inflate(FAR), CaveDwellerEntity::isAlive))
                 d = Math.min(d, e.distanceTo(p));
             boolean glow = d <= FAR && (d > NEAR || (t / 10) % 2 == 0);
-            Boolean cur = blade.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
-            if (glow && !Boolean.TRUE.equals(cur)) blade.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-            else if (!glow && Boolean.TRUE.equals(cur)) blade.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+            CustomModelData want = glow ? LIT : IDLE;
+            if (!want.equals(blade.get(DataComponents.CUSTOM_MODEL_DATA))) blade.set(DataComponents.CUSTOM_MODEL_DATA, want);
         }
     }
 }
