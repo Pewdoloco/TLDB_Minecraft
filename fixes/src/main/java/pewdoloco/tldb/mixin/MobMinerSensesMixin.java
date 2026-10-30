@@ -24,6 +24,13 @@ import pt.gif.cave_dweller.entity.CaveDwellerEntity;
 @Mixin(value = Mob.class, remap = false)
 public abstract class MobMinerSensesMixin implements MinerFlag {
     @Shadow(remap = false) @Final protected GoalSelector goalSelector;
+    @Shadow(remap = false) @Final protected GoalSelector targetSelector;
+
+    /** «Рог стража»: пока моб в страхе, цель ему не выставить (ни своим целям, ни EAI, ни Attract to Sound). */
+    @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true, remap = false)
+    private void tldb$fearNoTarget(LivingEntity target, CallbackInfo ci) {
+        if (target != null && pewdoloco.tldb.GuardHorn.isFeared((Mob) (Object) this)) ci.cancel();
+    }
 
     @Shadow(remap = false)
     public abstract LivingEntity getTarget();
@@ -104,7 +111,19 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
             if (tldb$miner && !self.level().isClientSide && !(self instanceof CaveDwellerEntity)) tldb$minerHealth(self);
         }
         // «Рог стража»: моб в страхе — без цели, бежит прочь, чутьё молчит.
-        boolean feared = !self.level().isClientSide && pewdoloco.tldb.GuardHorn.tick(self);
+        pewdoloco.tldb.GuardHorn.State fear = self.level().isClientSide ? pewdoloco.tldb.GuardHorn.State.NONE
+                : pewdoloco.tldb.GuardHorn.tick(self);
+        boolean feared = fear == pewdoloco.tldb.GuardHorn.State.FEARED;
+        if (feared) {
+            // Свои цели движения и атаки молчат — двигает только бегство (навигация тикает отдельно).
+            goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+            goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
+            targetSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.TARGET);
+        } else if (fear == pewdoloco.tldb.GuardHorn.State.ENDED) {
+            goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+            goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
+            targetSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.TARGET);
+        }
         if (self.getTarget() == null && self.tickCount % 10 == 0 && self.getTags().contains("tldb.dig_log")) {
             // Отладка: цель «tldb.dig_target» сквозь стены — как будто шахтёр услышал игрока.
             for (LivingEntity e : self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(32),
