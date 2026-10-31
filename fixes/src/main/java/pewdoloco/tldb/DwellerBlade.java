@@ -36,6 +36,13 @@ public final class DwellerBlade {
                 else if (Phial.ID.equals(id) && s.get(DataComponents.CUSTOM_MODEL_DATA) == null)
                     s.set(DataComponents.CUSTOM_MODEL_DATA, IDLE);
             }
+            // Рог в открытом сундуке/бочке — показывает готовность того, кто смотрит.
+            if (p.containerMenu != p.inventoryMenu)
+                for (net.minecraft.world.inventory.Slot slot : p.containerMenu.slots) {
+                    if (slot.container == inv || !GuardHorn.ID.equals(UniqueLoot.idOf(slot.getItem()))) continue;
+                    GuardHorn.updateLook(p, slot.getItem(), t);
+                    slot.setChanged();
+                }
             if (blade == null) continue;
             if (Boolean.TRUE.equals(blade.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)))
                 blade.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);

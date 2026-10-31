@@ -25,6 +25,28 @@ import pt.gif.cave_dweller.entity.CaveDwellerEntity;
 public abstract class MobMinerSensesMixin implements MinerFlag {
     @Shadow(remap = false) @Final protected GoalSelector goalSelector;
     @Shadow(remap = false) @Final protected GoalSelector targetSelector;
+    @Shadow(remap = false) @Final protected float[] handDropChances;
+
+    /**
+     * Скелеты (кроме иссушённых): в основной руке всегда лук, во второй — щит или ничего. Improved Mobs выдаёт мобам
+     * мечи и щиты, подобранное с земли тоже уходит. Чужое (выданное модом) исчезает, подобранное — выпадает.
+     */
+    @Unique
+    private void tldb$skeletonGear(Mob self) {
+        self.setCanPickUpLoot(false);
+        var main = self.getMainHandItem();
+        if (!(main.getItem() instanceof net.minecraft.world.item.BowItem)) {
+            if (!main.isEmpty() && handDropChances[0] > 1.0F) self.spawnAtLocation(main);
+            self.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOW));
+            handDropChances[0] = 0.085F;
+        }
+        var off = self.getOffhandItem();
+        if (!off.isEmpty() && !(off.getItem() instanceof net.minecraft.world.item.ShieldItem)) {
+            if (handDropChances[1] > 1.0F) self.spawnAtLocation(off);
+            self.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
+            handDropChances[1] = 0.085F;
+        }
+    }
 
     /** «Рог стража»: пока моб в страхе, цель ему не выставить (ни своим целям, ни EAI, ни Attract to Sound). */
     @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true, remap = false)
@@ -124,6 +146,8 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
             goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
             targetSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.TARGET);
         }
+        if (self.tickCount % 20 == 7 && !self.level().isClientSide && self instanceof net.minecraft.world.entity.monster.AbstractSkeleton
+                && !(self instanceof net.minecraft.world.entity.monster.WitherSkeleton)) tldb$skeletonGear(self);
         if (self.getTarget() == null && self.tickCount % 10 == 0 && self.getTags().contains("tldb.dig_log")) {
             // Отладка: цель «tldb.dig_target» сквозь стены — как будто шахтёр услышал игрока.
             for (LivingEntity e : self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(32),
