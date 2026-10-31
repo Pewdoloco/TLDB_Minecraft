@@ -32,6 +32,7 @@ public final class DwellerBlade {
                 ItemStack s = inv.getItem(i);
                 String id = UniqueLoot.idOf(s);
                 if (ID.equals(id)) blade = s;
+                else if (GuardHorn.ID.equals(id)) GuardHorn.updateLook(p, s, t);
                 else if (Phial.ID.equals(id) && s.get(DataComponents.CUSTOM_MODEL_DATA) == null)
                     s.set(DataComponents.CUSTOM_MODEL_DATA, IDLE);
             }

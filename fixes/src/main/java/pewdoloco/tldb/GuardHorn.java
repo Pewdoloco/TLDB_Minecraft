@@ -61,9 +61,13 @@ public final class GuardHorn {
     public static void blown(ServerLevel level, Player player, ItemStack horn) {
         long now = level.getGameTime();
         Deque<Long> q = BLOWS.computeIfAbsent(player.getUUID(), k -> new ArrayDeque<>());
-        while (!q.isEmpty() && now - q.peekFirst() > MEMORY) q.pollFirst();
-        q.addLast(now);
-        int n = q.size();
+        int n;
+        synchronized (q) {
+            while (!q.isEmpty() && now - q.peekFirst() > MEMORY) q.pollFirst();
+            q.addLast(now);
+            n = q.size();
+        }
+        updateLook(player, horn, now);
 
         int scared = 0, enraged = 0;
         if (n <= 2) {
@@ -92,6 +96,29 @@ public final class GuardHorn {
         }
         player.getCooldowns().addCooldown(horn.getItem(), COOLDOWN);
         com.mojang.logging.LogUtils.getLogger().info("[tldb] рог стража: {}-й за 10 мин, в страхе {}, в ярости {}", n, scared, enraged);
+    }
+
+    /** Сколько раз игрок трубил за последние 10 минут. */
+    public static int recentBlows(UUID player, long now) {
+        Deque<Long> q = BLOWS.get(player);
+        if (q == null) return 0;
+        synchronized (q) {
+            while (!q.isEmpty() && now - q.peekFirst() > MEMORY) q.pollFirst();
+            return q.size();
+        }
+    }
+
+    /**
+     * Вид рога по готовности (ресурс-пак tldb_ru, custom_model_data): 1 — обычный (трубил 0 раз за 10 мин: страх 7 с),
+     * 2 — бледный (1 раз: следующий — страх 4 с), 3 — красный (2+: следующий — ярость). Откатывается по мере того,
+     * как старые трубления уходят за 10 минут.
+     */
+    public static void updateLook(Player holder, ItemStack horn, long now) {
+        int n = recentBlows(holder.getUUID(), now);
+        int want = n == 0 ? 1 : n == 1 ? 2 : 3;
+        net.minecraft.world.item.component.CustomModelData cur = horn.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+        if (cur == null || cur.value() != want)
+            horn.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(want));
     }
 
     private static boolean affected(Mob m) {

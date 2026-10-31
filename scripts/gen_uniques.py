@@ -112,6 +112,7 @@ UNIQUE["guard_horn"] = item_table("minecraft:goat_horn", {
     "minecraft:lore": lore("Его голос гонит тьму прочь.", "Но тьма помнит, откуда он прозвучал."),
     "minecraft:rarity": "epic",
     "minecraft:instrument": "minecraft:call_goat_horn",
+    "minecraft:custom_model_data": 1,
     "minecraft:custom_data": {"tldb_unique": "guard_horn"},
 })
 

@@ -18,6 +18,7 @@
                 ],
                 "minecraft:rarity": "epic",
                 "minecraft:instrument": "minecraft:call_goat_horn",
+                "minecraft:custom_model_data": 1,
                 "minecraft:custom_data": {
                   "tldb_unique": "guard_horn"
                 }

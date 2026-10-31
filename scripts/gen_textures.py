@@ -5,6 +5,7 @@
 Пишет в resourcepack/tldb_ru/assets/tldb/textures/item/:
 - dweller_blade.png — железный меч, воронёная сталь, тёмные руны по долу (обычный вид);
 - dweller_blade_lit.png — лезвие светится голубым, руны горят (рядом Cave Dweller);
+- guard_horn_pale.png / guard_horn_red.png — рог стража: бледный (протрубил недавно) и красный (следующий раз — ярость);
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -88,12 +89,31 @@ def phial(potion, overlay, level):
     return im
 
 
+def horn(src, mode):
+    im = src.copy()
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
+            if mode == "pale":
+                c = tuple(int(v + (238 - v) * 0.6) for v in (r, g, b))
+            else:
+                c = (int(90 + 165 * lum), int(20 + 60 * lum), int(15 + 45 * lum))
+            im.putpixel((x, y), c + (a,))
+    return im
+
+
 def main(jar):
     z = zipfile.ZipFile(jar)
     os.makedirs(OUT, exist_ok=True)
     sword = load(z, "iron_sword")
     blade(sword, False).save(os.path.join(OUT, "dweller_blade.png"))
     blade(sword, True).save(os.path.join(OUT, "dweller_blade_lit.png"))
+    goat = load(z, "goat_horn")
+    horn(goat, "pale").save(os.path.join(OUT, "guard_horn_pale.png"))
+    horn(goat, "red").save(os.path.join(OUT, "guard_horn_red.png"))
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))
