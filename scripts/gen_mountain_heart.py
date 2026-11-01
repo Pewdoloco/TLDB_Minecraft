@@ -5,7 +5,7 @@
 Пишет в datapacks/tldb_core/data/tldb/:
 - structure/mountain_heart/chamber.nbt — замурованная пещерка 9×7×9: кальцит, изнутри аметист, щётки на полу,
   в центре бочка с лутом. Камень вокруг пещерки не трогается (неперечисленные блоки шаблона не ставятся);
-- worldgen/structure/mountain_heart.json — на ~30 блоков ниже поверхности пика (проекция на WORLD_SURFACE_WG);
+- worldgen/structure/mountain_heart.json — на ~30 блоков ниже поверхности пика (проекция на WORLD_SURFACE_WG); terrain_adaptation encapsulate — вокруг пещерки всегда камень, даже в обрыве или пещере;
 - worldgen/structure_set/mountain_heart.json — попытка раз на 32×32 чанка, удачная только в пиках;
 - worldgen/template_pool/mountain_heart/start.json;
 - tags/worldgen/biome/has_structure/mountain_heart.json — ванильные пики + пики Terralith (#c:is_mountain/peak);
@@ -149,7 +149,7 @@ def main():
         "biomes": "#tldb:has_structure/mountain_heart",
         "step": "underground_structures",
         "spawn_overrides": {},
-        "terrain_adaptation": "none",
+        "terrain_adaptation": "encapsulate",
         "start_pool": "tldb:mountain_heart/start",
         "size": 1,
         "start_height": {"absolute": -30},

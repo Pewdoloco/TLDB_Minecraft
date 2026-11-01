@@ -3,7 +3,7 @@
   "biomes": "#tldb:has_structure/mountain_heart",
   "step": "underground_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "none",
+  "terrain_adaptation": "encapsulate",
   "start_pool": "tldb:mountain_heart/start",
   "size": 1,
   "start_height": {

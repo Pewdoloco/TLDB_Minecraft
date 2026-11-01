@@ -53,11 +53,13 @@ import java.util.concurrent.ConcurrentHashMap;
  *       отменяется: Сердце рассыпается, игрок встаёт с 3 сердцами (это новый максимум), враждебные мобы в 12 блоках
  *       гибнут, Cave Dweller исчезает; боссы и Хранитель не затронуты. Не спасает от пустоты и /kill.</li>
  *   <li>В инвентаре — не больше одного: второе не поднять (глухой каменный звук), лишнее из сундука выпадает.</li>
- *   <li>Тайник с Сердцем гудит сквозь камень в ~16 блоках — пока Сердце не взято.</li>
+ *   <li>Тайник с Сердцем гудит сквозь камень в ~24 блоках — пока Сердце не взято.</li>
  * </ul>
  */
 public final class MountainHeart {
     private static final double BLAST = 12;
+    /** Гул тайника слышен в 24 блоках (звук громкостью 1.8 — до ~29 блоков). */
+    private static final int HUM_RANGE = 24;
     private static final int RISE_HP = 6;
     private static final ResourceKey<Structure> CACHE = ResourceKey.create(Registries.STRUCTURE,
             ResourceLocation.fromNamespaceAndPath("tldb", "mountain_heart"));
@@ -141,11 +143,11 @@ public final class MountainHeart {
                 if (start == null || !start.isValid()) continue;
                 BoundingBox box = start.getBoundingBox();
                 BlockPos mid = box.getCenter();
-                if (mid.distSqr(p.blockPosition()) > 16 * 16) continue;
+                if (mid.distSqr(p.blockPosition()) > HUM_RANGE * HUM_RANGE) continue;
                 BlockPos barrel = findFullBarrel(level, box);
                 if (barrel == null) continue;
-                p.connection.send(new ClientboundSoundPacket(h(SoundEvents.BEACON_AMBIENT), SoundSource.AMBIENT,
-                        barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5, 1.0F, 0.5F, level.random.nextLong()));
+                p.connection.send(new ClientboundSoundPacket(h(SoundEvents.BEACON_AMBIENT), SoundSource.BLOCKS,
+                        barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5, 1.8F, 0.5F, level.random.nextLong()));
             }
     }
 
