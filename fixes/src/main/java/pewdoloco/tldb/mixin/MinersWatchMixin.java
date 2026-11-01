@@ -19,5 +19,6 @@ public abstract class MinersWatchMixin {
         pewdoloco.tldb.CreepersWatch.tick((ServerLevel) (Object) this);
         pewdoloco.tldb.DwellerBlade.tick((ServerLevel) (Object) this);
         pewdoloco.tldb.Phial.tick((ServerLevel) (Object) this);
+        pewdoloco.tldb.MountainHeart.tick((ServerLevel) (Object) this);
     }
 }

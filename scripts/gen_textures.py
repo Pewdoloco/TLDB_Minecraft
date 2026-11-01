@@ -6,6 +6,8 @@
 - dweller_blade.png — железный меч, воронёная сталь, тёмные руны по долу (обычный вид);
 - dweller_blade_lit.png — лезвие светится голубым, руны горят (рядом Cave Dweller);
 - guard_horn_pale.png / guard_horn_red.png — рог стража: бледный (протрубил недавно) и красный (следующий раз — ярость);
+- mountain_heart.png / mountain_heart_awake.png — сердце горы: тёплый тёмный камень с янтарной жилкой (спит)
+  и раскалённое, как угли (у хозяина последнее сердце);
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -105,6 +107,34 @@ def horn(src, mode):
     return im
 
 
+HEART_CRACKS = [(7, 3), (7, 4), (6, 5), (7, 6), (8, 7), (8, 8), (9, 9), (8, 10), (9, 11), (10, 12),
+                (5, 8), (6, 8), (7, 8), (4, 9), (10, 6), (11, 5), (9, 7)]
+
+
+def mountain_heart(src, awake):
+    """Камень с трещинами: спит — серый тёплый камень, жилки тускло-янтарные; проснулось — жилки горят, как магма."""
+    im = src.copy()
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
+            base = (int(50 + 95 * lum), int(46 + 85 * lum), int(44 + 72 * lum))
+            if awake:
+                base = (int(40 + 70 * lum), int(32 + 50 * lum), int(30 + 40 * lum))
+            im.putpixel((x, y), base + (a,))
+    for i, (x, y) in enumerate(HEART_CRACKS):
+        if not im.getpixel((x, y))[3]:
+            continue
+        if awake:
+            c = (255, 214, 92) if i % 3 == 0 else (250, 140, 30)
+        else:
+            c = (176, 118, 52) if i % 3 == 0 else (128, 86, 44)
+        im.putpixel((x, y), c + (255,))
+    return im
+
+
 def main(jar):
     z = zipfile.ZipFile(jar)
     os.makedirs(OUT, exist_ok=True)
@@ -114,6 +144,9 @@ def main(jar):
     goat = load(z, "goat_horn")
     horn(goat, "pale").save(os.path.join(OUT, "guard_horn_pale.png"))
     horn(goat, "red").save(os.path.join(OUT, "guard_horn_red.png"))
+    sea = load(z, "heart_of_the_sea")
+    mountain_heart(sea, False).save(os.path.join(OUT, "mountain_heart.png"))
+    mountain_heart(sea, True).save(os.path.join(OUT, "mountain_heart_awake.png"))
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))

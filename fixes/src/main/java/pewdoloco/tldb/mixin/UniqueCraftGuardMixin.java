@@ -23,7 +23,7 @@ public abstract class UniqueCraftGuardMixin {
                                            ResultContainer result, RecipeHolder<CraftingRecipe> recipe, CallbackInfo ci) {
         if (level.isClientSide) return;
         for (ItemStack s : grid.getItems()) {
-            if (UniqueLoot.idOf(s) == null) continue;
+            if (UniqueLoot.idOf(s) == null && !pewdoloco.tldb.MountainHeart.is(s)) continue;
             result.setItem(0, ItemStack.EMPTY);
             menu.setRemoteSlot(0, ItemStack.EMPTY);
             if (player instanceof net.minecraft.server.level.ServerPlayer sp)

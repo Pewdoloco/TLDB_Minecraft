@@ -41,7 +41,9 @@
     "UniqueCraftGuardMixin",
     "UniqueFurnaceGuardMixin",
     "UniqueEnchantGuardMixin",
-    "UniqueAnvilGuardMixin"
+    "UniqueAnvilGuardMixin",
+    "MountainHeartDeathMixin",
+    "MountainHeartPickupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

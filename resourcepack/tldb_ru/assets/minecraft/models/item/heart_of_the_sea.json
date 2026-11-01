@@ -23,6 +23,18 @@
         "damage": 0.95
       },
       "model": "tldb:item/phial_empty"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "tldb:item/mountain_heart"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "tldb:item/mountain_heart_awake"
     }
   ]
 }
