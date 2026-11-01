@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -163,7 +162,8 @@ public final class MountainHeart {
 
     /** Из CommonHooks.onLivingDeath (смерть не отменена никем): true — Сердце спасло. */
     public static boolean trySave(ServerPlayer p, DamageSource src) {
-        if (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !lastHeart(p)) return false;
+        // Не спасает от пустоты и /kill. Таймер Hardcore Revival тоже «пробивает неуязвимость», поэтому не по тегу.
+        if (src.is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD) || src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL) || !lastHeart(p)) return false;
         Inventory inv = p.getInventory();
         int slot = -1;
         for (int i = 0; i < inv.getContainerSize(); i++) if (is(inv.getItem(i))) { slot = i; break; }
