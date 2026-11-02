@@ -31,14 +31,15 @@ import java.util.Set;
  *       склады в выгруженных чанках помнятся с последнего пересчёта. Бочки тайников горы не считаются.</li>
  *   <li>Сердца считаются вместе, если склады ближе {@value #CLUSTER} блоков друг к другу: разнести по сундукам рядом
  *       не поможет.</li>
- *   <li>Раз в 10 с склад тихо бьётся (слышно ~10 блоков). Раз в 90 с каждый склад в 128 блоках от игрока бьётся громко (слышат все) и звук для
+ *   <li>Каждое Сердце склада тихо бьётся вразнобой (в среднем раз в 10 с). Раз в 90 с каждый склад в 128 блоках от игрока бьётся громко (слышат все) и звук для
  *       Attract to Sound на 24 блока за одно Сердце, +12 за каждое следующее (до 96).</li>
  * </ul>
- * В лог: «склад сердец: …».
+ * В лог (dev): «склад сердец: …». Проверка (dev): /function tldb_testkit:heart_call — позвать сейчас, враждебные в радиусе подсвечиваются.
  */
 public final class HeartStashes extends SavedData {
     private static final int CLUSTER = 512, SCAN_CHUNKS = 4, NEAR = 128;
     private static final String NAME = "tldb_heart_stashes";
+    public static final String DEBUG_TAG = "tldb.dbg_heart_call";
     private final Map<Long, Integer> stashes = new HashMap<>();
 
     private static HeartStashes get(ServerLevel level) {
@@ -68,8 +69,16 @@ public final class HeartStashes extends SavedData {
     public static void tick(ServerLevel level) {
         long t = level.getGameTime();
         if (t % 600 == 305) scan(level);
-        if (t % 1800 == 905) call(level);
-        else if (t % 200 == 105) beat(level);
+        if (t % 1800 == 905) call(level, false);
+        if (t % 10 == 5) beat(level);
+        if (t % 10 == 5) for (ServerPlayer p : level.players())
+            if (p.getTags().contains(DEBUG_TAG)) {
+                // /function tldb_testkit:heart_call (dev): пересчитать склады и позвать тьму сейчас, с подсветкой.
+                p.removeTag(DEBUG_TAG);
+                scan(level);
+                call(level, true);
+                break;
+            }
     }
 
     private static void scan(ServerLevel level) {
@@ -119,18 +128,27 @@ public final class HeartStashes extends SavedData {
         return n;
     }
 
-    /** Раз в 10 с — тихое сердцебиение склада для игроков рядом (без зова мобов): чтобы было слышно, откуда беда. */
+    /**
+     * Каждое Сердце на складе бьётся само по себе, вразнобой: в среднем раз в 10 с, тихо (слышно ~10 блоков).
+     * Чем больше Сердец, тем чаще и тревожнее (учитываются до 8 на склад). Только склады в 32 блоках от игрока.
+     */
     private static void beat(ServerLevel level) {
         if (level.players().isEmpty()) return;
         HeartStashes d = get(level);
-        for (long k : d.stashes.keySet().stream().mapToLong(Long::longValue).toArray()) {
-            BlockPos pos = BlockPos.of(k);
+        for (var e : d.stashes.entrySet()) {
+            BlockPos pos = BlockPos.of(e.getKey());
             if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
-            level.playSound(null, pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.6F, 0.5F);
+            boolean near = false;
+            for (ServerPlayer p : level.players()) if (p.blockPosition().distSqr(pos) <= 32 * 32) { near = true; break; }
+            if (!near) continue;
+            for (int i = 0; i < Math.min(8, e.getValue()); i++)
+                if (level.random.nextFloat() < 0.05F)
+                    level.playSound(null, pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS,
+                            0.5F + level.random.nextFloat() * 0.2F, 0.45F + level.random.nextFloat() * 0.15F);
         }
     }
 
-    private static void call(ServerLevel level) {
+    private static void call(ServerLevel level, boolean debug) {
         if (level.players().isEmpty()) return;
         HeartStashes d = get(level);
         for (long k : d.stashes.keySet().stream().mapToLong(Long::longValue).toArray()) {
@@ -147,8 +165,18 @@ public final class HeartStashes extends SavedData {
                         level.dimension().location().toString(), range, 10.0, 200, "tldb:heart_stash");
             } catch (RuntimeException | LinkageError ignored) {
             }
-            com.mojang.logging.LogUtils.getLogger().info("[tldb] склад сердец: {} у {}, вместе с соседними {}, зов на {} бл.",
+            Dev.log(level.getServer(), "[tldb] склад сердец: {} у {}, вместе с соседними {}, зов на {} бл.",
                     d.stashes.get(k), pos.toShortString(), n, range);
+            if (debug) {
+                var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(pos).inflate(range),
+                        m -> m.isAlive() && m instanceof net.minecraft.world.entity.monster.Enemy && m.blockPosition().distSqr(pos) <= (double) range * range);
+                for (var m : mobs) m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 20 * 20, 0));
+                net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.literal(
+                        "[отладка] склад " + pos.toShortString() + ": Сердец " + d.stashes.get(k) + " (вместе с соседними " + n
+                                + "), зов на " + range + " бл., враждебных в радиусе: " + mobs.size() + " — подсвечены 20 с")
+                        .withStyle(net.minecraft.ChatFormatting.GOLD);
+                for (ServerPlayer p : level.players()) if (p.blockPosition().distSqr(pos) <= NEAR * NEAR) p.sendSystemMessage(msg);
+            }
         }
     }
 }

@@ -35,6 +35,8 @@ def _str(s):
 
 
 def _payload(tag, v):
+    if tag == 1:
+        return struct.pack(">b", v)
     if tag == 3:
         return struct.pack(">i", v)
     if tag == 8:
@@ -101,7 +103,9 @@ def chamber():
             palette.append(entry)
         b = {"state": (3, index[key]), "pos": (9, (3, list(p)))}
         if name == "minecraft:barrel":
-            b["nbt"] = C({"id": S("minecraft:barrel"), "LootTable": S("tldb:chests/mountain_heart")})
+            # NeoForgeData — постоянные данные блока NeoForge: метка «бочка тайника» (MountainHeart.inCache).
+            b["nbt"] = C({"id": S("minecraft:barrel"), "LootTable": S("tldb:chests/mountain_heart"),
+                          "NeoForgeData": C({"tldb_cache": (1, 1)})})
         blocks.append(b)
     return {
         "DataVersion": (3, DATA_VERSION),

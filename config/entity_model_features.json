@@ -13,6 +13,7 @@
   "entityVanillaHologramOverrides": {},
   "modelsNamesDisabled": [
     "chest_large",
+    "ender_chest",
     "trapped_chest_large"
   ],
   "allowEBEModConfigModify": true,

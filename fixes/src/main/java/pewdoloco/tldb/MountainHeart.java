@@ -158,7 +158,10 @@ public final class MountainHeart {
                         tired == 0 ? 0.8F : tired == 1 ? 0.65F : 0.55F, level.random.nextLong()));
             // Гул — раз в 7 с (длина звука при пониженном тоне: чаще — копии накладываются и «плывут»),
             // между ними — редкий аметистовый звон, чтобы гул не сливался с пещерным фоном.
-            if (level.dimension() == Level.OVERWORLD && (t % 140 == 5 || t % 140 == 75)) hum(level, p, t % 140 == 75);
+            // + спящее сердцебиение раз в 3,5 с — медленное, ниже, чем у проснувшегося Сердца.
+            long ph = t % 140;
+            if (level.dimension() == Level.OVERWORLD && (ph == 5 || ph == 75 || ph == 45 || ph == 115))
+                hum(level, p, ph == 5 ? 0 : ph == 75 ? 1 : 2);
         }
     }
 
@@ -215,16 +218,21 @@ public final class MountainHeart {
     }
 
     /**
-     * Бочка тайника горы: бочка на аметистовом блоке (так её ставит шаблон tldb:mountain_heart/chamber).
-     * По блокам, а не по записи структуры: /place structure запись о структуре в чанк не кладёт.
+     * Бочка тайника горы. Шаблон tldb:mountain_heart/chamber ставит её с меткой NeoForgeData{tldb_cache:1b};
+     * у тайников, созданных до метки, — по записи структуры в чанке. Бочку игрока (даже на аметисте) не путаем.
      */
     public static boolean inCache(ServerLevel level, BlockPos pos) {
-        return level.getBlockState(pos).is(Blocks.BARREL) && level.getBlockState(pos.below()).is(Blocks.AMETHYST_BLOCK);
+        var be = level.getBlockEntity(pos);
+        if (!(be instanceof BarrelBlockEntity)) return false;
+        if (be.getPersistentData().getBoolean("tldb_cache")) return true;
+        Structure cache = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CACHE);
+        return cache != null && level.structureManager().getStructureWithPieceAt(pos, cache).isValid();
     }
 
     private static final Map<UUID, Long> HUM_LOGGED = new ConcurrentHashMap<>();
 
-    private static void hum(ServerLevel level, ServerPlayer p, boolean chime) {
+    /** kind: 0 — гул, 1 — аметистовый звон, 2 — спящее сердцебиение. */
+    private static void hum(ServerLevel level, ServerPlayer p, int kind) {
         int cx = p.getBlockX() >> 4, cz = p.getBlockZ() >> 4;
         for (int dx = -2; dx <= 2; dx++)
             for (int dz = -2; dz <= 2; dz++) {
@@ -237,13 +245,15 @@ public final class MountainHeart {
                     boolean full = b.getLootTable() != null;
                     for (int i = 0; !full && i < b.getContainerSize(); i++) full = is(b.getItem(i));
                     if (!full) continue;
-                    p.connection.send(new ClientboundSoundPacket(h(chime ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.BEACON_AMBIENT),
-                            SoundSource.BLOCKS, barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5,
-                            chime ? 1.6F : 1.8F, chime ? 0.5F + level.random.nextFloat() * 0.2F : 0.5F, level.random.nextLong()));
+                    SoundEvent e = kind == 0 ? SoundEvents.BEACON_AMBIENT : kind == 1 ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.WARDEN_HEARTBEAT;
+                    float vol = kind == 0 ? 1.8F : kind == 1 ? 1.6F : 1.0F;
+                    float pitch = kind == 1 ? 0.5F + level.random.nextFloat() * 0.2F : kind == 2 ? 0.45F : 0.5F;
+                    p.connection.send(new ClientboundSoundPacket(h(e), SoundSource.BLOCKS,
+                            barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5, vol, pitch, level.random.nextLong()));
                     Long last = HUM_LOGGED.get(p.getUUID());
                     if (last == null || level.getGameTime() - last > 1200) {
                         HUM_LOGGED.put(p.getUUID(), level.getGameTime());
-                        com.mojang.logging.LogUtils.getLogger().info("[tldb] гул тайника у {} слышит {} ({} бл.)", barrel.toShortString(),
+                        Dev.log(level.getServer(), "[tldb] гул тайника у {} слышит {} ({} бл.)", barrel.toShortString(),
                                 p.getGameProfile().getName(), (int) Math.sqrt(barrel.distSqr(p.blockPosition())));
                     }
                 }
