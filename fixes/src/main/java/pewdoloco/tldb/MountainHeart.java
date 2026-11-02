@@ -48,22 +48,28 @@ import java.util.concurrent.ConcurrentHashMap;
  * пиками (структура tldb:mountain_heart, scripts/gen_mountain_heart.py).
  * <ul>
  *   <li>Спит, пока у хозяина больше одного сердца (tldb.hp &gt; 2). На последнем сердце просыпается: раскалённый
- *       вид (custom_model_data 4) и сердцебиение, слышное только хозяину.</li>
+ *       вид и сердцебиение, слышное только хозяину.</li>
  *   <li>Окончательная смерть (последнее сердце, Hardcore Revival не перехватил — истёк таймер, добили, лава) —
- *       отменяется: Сердце рассыпается, игрок встаёт с 3 сердцами (это новый максимум), враждебные мобы в 12 блоках
- *       гибнут, Cave Dweller исчезает; боссы и Хранитель не затронуты. Не спасает от пустоты и /kill.</li>
- *   <li>В инвентаре — не больше одного: второе не поднять (глухой каменный звук), лишнее из сундука выпадает.</li>
- *   <li>Тайник с Сердцем гудит сквозь камень в ~24 блоках — пока Сердце не взято.</li>
+ *       отменяется: Сердце рассыпается, враждебные мобы вокруг гибнут, Cave Dweller исчезает; боссы и Хранитель
+ *       не затронуты. Не спасает от пустоты и /kill.</li>
+ *   <li>Гора устаёт: спасения хозяина за последние 7 игровых дней (табло tldb.hs1/tldb.hs2, игровые секунды).
+ *       0 — встаёшь с 3 сердцами, взрыв 12 бл.; 1 — 2 сердца, 8 бл.; 2+ — 1 сердце, 4 бл. Уставшее Сердце —
+ *       тусклые трещины и тихое, медленное сердцебиение. custom_model_data: 3 спит, 4 проснулось, 5/6 — то же, устало.</li>
+ *   <li>В инвентаре — не больше одного: второе не поднять (глухой каменный звук), лишнее из сундука выпадает.
+ *       Не терпит переносных тайников: из эндер-сундука, шалкера и мешка в инвентаре выпадает.</li>
+ *   <li>Тайник с Сердцем гудит сквозь камень в ~24 блоках (низкий гул и редкий аметистовый звон) — пока Сердце не взято.</li>
+ *   <li>Сердца на складах зовут тьму — {@link HeartStashes}.</li>
  * </ul>
  */
 public final class MountainHeart {
-    private static final double BLAST = 12;
+    /** Память горы о спасениях — 7 игровых дней, в игровых секундах. */
+    private static final long MEMORY_S = 7 * 24000 / 20;
     /** Гул тайника слышен в 24 блоках (звук громкостью 1.8 — до ~29 блоков). */
     private static final int HUM_RANGE = 24;
-    private static final int RISE_HP = 6;
     private static final ResourceKey<Structure> CACHE = ResourceKey.create(Registries.STRUCTURE,
             ResourceLocation.fromNamespaceAndPath("tldb", "mountain_heart"));
-    private static final CustomModelData ASLEEP = new CustomModelData(3), AWAKE = new CustomModelData(4);
+    private static final CustomModelData ASLEEP = new CustomModelData(3), AWAKE = new CustomModelData(4),
+            ASLEEP_TIRED = new CustomModelData(5), AWAKE_TIRED = new CustomModelData(6);
     private static final Map<UUID, Long> REFUSED = new ConcurrentHashMap<>();
 
     private MountainHeart() {}
@@ -89,6 +95,33 @@ public final class MountainHeart {
         return s == null ? -1 : s.value();
     }
 
+    /** Сколько раз Сердце спасало игрока за последние 7 игровых дней (0–2). */
+    public static int fatigue(ServerPlayer p) {
+        long now = p.serverLevel().getGameTime() / 20;
+        int n = 0;
+        for (String o : new String[]{"tldb.hs1", "tldb.hs2"}) {
+            Objective obj = p.server.getScoreboard().getObjective(o);
+            if (obj == null) continue;
+            ReadOnlyScoreInfo s = p.server.getScoreboard().getPlayerScoreInfo(p, obj);
+            if (s != null && s.value() > 0 && now - s.value() < MEMORY_S) n++;
+        }
+        return n;
+    }
+
+    private static Objective objective(Scoreboard sb, String name) {
+        Objective obj = sb.getObjective(name);
+        return obj != null ? obj : sb.addObjective(name, net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY,
+                net.minecraft.network.chat.Component.literal(name), net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER, false, null);
+    }
+
+    private static void rememberSave(ServerPlayer p) {
+        Scoreboard sb = p.server.getScoreboard();
+        Objective s1 = objective(sb, "tldb.hs1"), s2 = objective(sb, "tldb.hs2");
+        ReadOnlyScoreInfo prev = sb.getPlayerScoreInfo(p, s1);
+        sb.getOrCreatePlayerScore(p, s2).set(prev == null ? 0 : prev.value());
+        sb.getOrCreatePlayerScore(p, s1).set((int) (p.serverLevel().getGameTime() / 20));
+    }
+
     private static boolean lastHeart(ServerPlayer p) {
         int hp = hp(p);
         return hp > 0 && hp <= 2;
@@ -101,7 +134,9 @@ public final class MountainHeart {
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator()) continue;
             Inventory inv = p.getInventory();
+            evictFromPortable(level, p);
             boolean awake = lastHeart(p), found = false;
+            int tired = fatigue(p);
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack s = inv.getItem(i);
                 if (!is(s)) continue;
@@ -112,13 +147,18 @@ public final class MountainHeart {
                     if (found) continue;
                 }
                 found = true;
-                CustomModelData want = awake ? AWAKE : ASLEEP;
+                CustomModelData want = tired > 0 ? (awake ? AWAKE_TIRED : ASLEEP_TIRED) : (awake ? AWAKE : ASLEEP);
                 if (!want.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) s.set(DataComponents.CUSTOM_MODEL_DATA, want);
             }
-            if (found && awake && t % 30 == 5)
+            // Сердцебиение: свежая гора — громко и часто, уставшая — тише и реже.
+            int period = tired == 0 ? 30 : tired == 1 ? 40 : 60;
+            if (found && awake && t % period == 5)
                 p.connection.send(new ClientboundSoundPacket(h(SoundEvents.WARDEN_HEARTBEAT), SoundSource.PLAYERS,
-                        p.getX(), p.getY(), p.getZ(), 0.7F, 0.8F, level.random.nextLong()));
-            if (t % 40 == 5 && level.dimension() == Level.OVERWORLD) hum(level, p);
+                        p.getX(), p.getY(), p.getZ(), tired == 0 ? 0.7F : tired == 1 ? 0.45F : 0.3F,
+                        tired == 0 ? 0.8F : tired == 1 ? 0.65F : 0.55F, level.random.nextLong()));
+            // Гул — раз в 7 с (длина звука при пониженном тоне: чаще — копии накладываются и «плывут»),
+            // между ними — редкий аметистовый звон, чтобы гул не сливался с пещерным фоном.
+            if (level.dimension() == Level.OVERWORLD && (t % 140 == 5 || t % 140 == 75)) hum(level, p, t % 140 == 75);
         }
     }
 
@@ -131,7 +171,56 @@ public final class MountainHeart {
         level.playSound(null, p.blockPosition(), SoundEvents.DEEPSLATE_BREAK, SoundSource.PLAYERS, 0.8F, 0.5F);
     }
 
-    private static void hum(ServerLevel level, ServerPlayer p) {
+    /** Сердца не лежат в переносных тайниках: эндер-сундук, шалкер и мешок в инвентаре — выпадают. */
+    private static void evictFromPortable(ServerLevel level, ServerPlayer p) {
+        var ender = p.getEnderChestInventory();
+        for (int i = 0; i < ender.getContainerSize(); i++)
+            if (is(ender.getItem(i))) {
+                p.drop(ender.removeItemNoUpdate(i), false, false);
+                ender.setChanged();
+                refuse(level, p);
+            }
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            var box = s.get(DataComponents.CONTAINER);
+            if (box != null && box.stream().anyMatch(MountainHeart::is)) {
+                net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(27, ItemStack.EMPTY);
+                box.copyInto(items);
+                for (int k = 0; k < items.size(); k++)
+                    if (is(items.get(k))) { p.drop(items.get(k), false, false); items.set(k, ItemStack.EMPTY); }
+                s.set(DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(items));
+                refuse(level, p);
+            }
+            var bundle = s.get(DataComponents.BUNDLE_CONTENTS);
+            if (bundle != null && bundle.itemCopyStream().anyMatch(MountainHeart::is)) {
+                java.util.List<ItemStack> keep = new java.util.ArrayList<>();
+                bundle.itemCopyStream().forEach(x -> { if (is(x)) p.drop(x, false, false); else keep.add(x); });
+                s.set(DataComponents.BUNDLE_CONTENTS, new net.minecraft.world.item.component.BundleContents(keep));
+                refuse(level, p);
+            }
+        }
+    }
+
+    /** Сердца в предмете (с вложенными шалкерами и мешками). */
+    public static int count(ItemStack s) {
+        if (s.isEmpty()) return 0;
+        if (is(s)) return s.getCount();
+        int n = 0;
+        var box = s.get(DataComponents.CONTAINER);
+        if (box != null) n += box.stream().mapToInt(MountainHeart::count).sum();
+        var bundle = s.get(DataComponents.BUNDLE_CONTENTS);
+        if (bundle != null) n += bundle.itemCopyStream().mapToInt(MountainHeart::count).sum();
+        return n;
+    }
+
+    /** Позиция внутри тайника горы (его бочка — не склад игрока). */
+    public static boolean inCache(ServerLevel level, BlockPos pos) {
+        Structure cache = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CACHE);
+        return cache != null && level.structureManager().getStructureWithPieceAt(pos, cache).isValid();
+    }
+
+    private static void hum(ServerLevel level, ServerPlayer p, boolean chime) {
         Structure cache = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CACHE);
         if (cache == null) return;
         int cx = p.getBlockX() >> 4, cz = p.getBlockZ() >> 4;
@@ -146,8 +235,9 @@ public final class MountainHeart {
                 if (mid.distSqr(p.blockPosition()) > HUM_RANGE * HUM_RANGE) continue;
                 BlockPos barrel = findFullBarrel(level, box);
                 if (barrel == null) continue;
-                p.connection.send(new ClientboundSoundPacket(h(SoundEvents.BEACON_AMBIENT), SoundSource.BLOCKS,
-                        barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5, 1.8F, 0.5F, level.random.nextLong()));
+                p.connection.send(new ClientboundSoundPacket(h(chime ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.BEACON_AMBIENT),
+                        SoundSource.BLOCKS, barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5,
+                        chime ? 1.6F : 1.8F, chime ? 0.5F + level.random.nextFloat() * 0.2F : 0.5F, level.random.nextLong()));
             }
     }
 
@@ -172,6 +262,11 @@ public final class MountainHeart {
         if (slot < 0) return false;
         inv.getItem(slot).shrink(1);
         ServerLevel level = p.serverLevel();
+        int tired = fatigue(p);
+        int riseHp = tired == 0 ? 6 : tired == 1 ? 4 : 2;
+        double blast = tired == 0 ? 12 : tired == 1 ? 8 : 4;
+        float fx = tired == 0 ? 1.0F : tired == 1 ? 0.6F : 0.3F;
+        rememberSave(p);
 
         try {
             if (net.blay09.mods.hardcorerevival.HardcoreRevivalManager.isKnockedOut(p))
@@ -180,31 +275,32 @@ public final class MountainHeart {
         }
         Scoreboard sb = p.server.getScoreboard();
         Objective hpObj = sb.getObjective("tldb.hp"), heartsObj = sb.getObjective("tldb.hearts");
-        if (hpObj != null) sb.getOrCreatePlayerScore(p, hpObj).set(RISE_HP);
-        if (heartsObj != null) sb.getOrCreatePlayerScore(p, heartsObj).set(RISE_HP / 2);
+        if (hpObj != null) sb.getOrCreatePlayerScore(p, hpObj).set(riseHp);
+        if (heartsObj != null) sb.getOrCreatePlayerScore(p, heartsObj).set(riseHp / 2);
         var maxHp = p.getAttribute(Attributes.MAX_HEALTH);
-        if (maxHp != null) maxHp.setBaseValue(RISE_HP);
-        p.setHealth(RISE_HP);
+        if (maxHp != null) maxHp.setBaseValue(riseHp);
+        p.setHealth(riseHp);
         p.clearFire();
         p.invulnerableTime = 60;
         p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 15 * 20, 0));
 
         int killed = 0;
-        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(BLAST), m -> m.isAlive() && m instanceof Enemy)) {
+        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(blast), m -> m.isAlive() && m instanceof Enemy)) {
             if (m instanceof Warden || m.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) continue;
             if (m instanceof CaveDwellerEntity d) d.disappear();
             else m.kill();
             killed++;
         }
-        level.playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.5F, 0.6F);
-        level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F, 0.5F);
-        level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F, 0.5F);
+        // Чем сильнее устала гора, тем слабее вспышка.
+        level.playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.5F * fx, 0.6F);
+        level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F * fx, 0.5F);
+        level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F * fx, 0.5F);
         BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CALCITE.defaultBlockState());
-        level.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), 250, BLAST / 3, 1.0, BLAST / 3, 0.2);
-        level.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + 1, p.getZ(), 12, BLAST / 3, 0.5, BLAST / 3, 0);
-        level.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 1, p.getZ(), 60, 0.6, 1.0, 0.6, 0.05);
-        com.mojang.logging.LogUtils.getLogger().info("[tldb] сердце горы спасло {} ({}), погибло мобов: {}",
-                p.getGameProfile().getName(), src.getMsgId(), killed);
+        level.sendParticles(dust, p.getX(), p.getY() + 1, p.getZ(), (int) (250 * fx), blast / 3, 1.0, blast / 3, 0.2);
+        level.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + 1, p.getZ(), (int) (12 * fx), blast / 3, 0.5, blast / 3, 0);
+        level.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 1, p.getZ(), (int) (60 * fx), 0.6, 1.0, 0.6, 0.05);
+        com.mojang.logging.LogUtils.getLogger().info("[tldb] сердце горы спасло {} ({}): спасений за 7 дней до этого {}, встал с {} серд., погибло мобов в {} бл.: {}",
+                p.getGameProfile().getName(), src.getMsgId(), tired, riseHp / 2, (int) blast, killed);
         return true;
     }
 

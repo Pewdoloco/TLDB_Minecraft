@@ -7,7 +7,7 @@
 - dweller_blade_lit.png — лезвие светится голубым, руны горят (рядом Cave Dweller);
 - guard_horn_pale.png / guard_horn_red.png — рог стража: бледный (протрубил недавно) и красный (следующий раз — ярость);
 - mountain_heart.png / mountain_heart_awake.png — сердце горы: тёплый тёмный камень с янтарной жилкой (спит)
-  и раскалённое, как угли (у хозяина последнее сердце);
+  и раскалённое, как угли (у хозяина последнее сердце); *_tired — то же, когда гора устала (недавно спасала);
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -111,7 +111,7 @@ HEART_CRACKS = [(7, 3), (7, 4), (6, 5), (7, 6), (8, 7), (8, 8), (9, 9), (8, 10),
                 (5, 8), (6, 8), (7, 8), (4, 9), (10, 6), (11, 5), (9, 7)]
 
 
-def mountain_heart(src, awake):
+def mountain_heart(src, awake, tired=False):
     """Камень с трещинами: спит — серый тёплый камень, жилки тускло-янтарные; проснулось — жилки горят, как магма."""
     im = src.copy()
     for y in range(16):
@@ -127,8 +127,12 @@ def mountain_heart(src, awake):
     for i, (x, y) in enumerate(HEART_CRACKS):
         if not im.getpixel((x, y))[3]:
             continue
-        if awake:
+        if awake and tired:
+            c = (196, 120, 60) if i % 3 == 0 else (150, 80, 40)  # тлеет
+        elif awake:
             c = (255, 214, 92) if i % 3 == 0 else (250, 140, 30)
+        elif tired:
+            c = (104, 92, 80) if i % 3 == 0 else (84, 74, 66)  # остывшие, пепельные
         else:
             c = (176, 118, 52) if i % 3 == 0 else (128, 86, 44)
         im.putpixel((x, y), c + (255,))
@@ -147,6 +151,8 @@ def main(jar):
     sea = load(z, "heart_of_the_sea")
     mountain_heart(sea, False).save(os.path.join(OUT, "mountain_heart.png"))
     mountain_heart(sea, True).save(os.path.join(OUT, "mountain_heart_awake.png"))
+    mountain_heart(sea, False, True).save(os.path.join(OUT, "mountain_heart_tired.png"))
+    mountain_heart(sea, True, True).save(os.path.join(OUT, "mountain_heart_awake_tired.png"))
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))
