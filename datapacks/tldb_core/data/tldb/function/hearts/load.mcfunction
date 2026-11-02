@@ -2,6 +2,9 @@
 # tldb.hp — макс. здоровье игрока в половинках сердца (20 = 10 сердец, 0 = пал окончательно).
 scoreboard objectives add tldb.died deathCount
 scoreboard objectives add tldb.hp dummy
+# Память горы о спасениях Сердцем горы (игровые секунды двух последних спасений) — MountainHeart.
+scoreboard objectives add tldb.hs1 dummy
+scoreboard objectives add tldb.hs2 dummy
 scoreboard objectives add tldb.hearts dummy "❤"
 scoreboard objectives add tldb.tmp dummy
 scoreboard objectives setdisplay list tldb.hearts

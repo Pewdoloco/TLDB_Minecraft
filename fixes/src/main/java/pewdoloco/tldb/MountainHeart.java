@@ -214,42 +214,40 @@ public final class MountainHeart {
         return n;
     }
 
-    /** Позиция внутри тайника горы (его бочка — не склад игрока). */
+    /**
+     * Бочка тайника горы: бочка на аметистовом блоке (так её ставит шаблон tldb:mountain_heart/chamber).
+     * По блокам, а не по записи структуры: /place structure запись о структуре в чанк не кладёт.
+     */
     public static boolean inCache(ServerLevel level, BlockPos pos) {
-        Structure cache = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CACHE);
-        return cache != null && level.structureManager().getStructureWithPieceAt(pos, cache).isValid();
+        return level.getBlockState(pos).is(Blocks.BARREL) && level.getBlockState(pos.below()).is(Blocks.AMETHYST_BLOCK);
     }
 
+    private static final Map<UUID, Long> HUM_LOGGED = new ConcurrentHashMap<>();
+
     private static void hum(ServerLevel level, ServerPlayer p, boolean chime) {
-        Structure cache = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CACHE);
-        if (cache == null) return;
         int cx = p.getBlockX() >> 4, cz = p.getBlockZ() >> 4;
         for (int dx = -2; dx <= 2; dx++)
             for (int dz = -2; dz <= 2; dz++) {
                 LevelChunk c = level.getChunkSource().getChunkNow(cx + dx, cz + dz);
                 if (c == null) continue;
-                StructureStart start = c.getStartForStructure(cache);
-                if (start == null || !start.isValid()) continue;
-                BoundingBox box = start.getBoundingBox();
-                BlockPos mid = box.getCenter();
-                if (mid.distSqr(p.blockPosition()) > HUM_RANGE * HUM_RANGE) continue;
-                BlockPos barrel = findFullBarrel(level, box);
-                if (barrel == null) continue;
-                p.connection.send(new ClientboundSoundPacket(h(chime ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.BEACON_AMBIENT),
-                        SoundSource.BLOCKS, barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5,
-                        chime ? 1.6F : 1.8F, chime ? 0.5F + level.random.nextFloat() * 0.2F : 0.5F, level.random.nextLong()));
+                for (var be : c.getBlockEntities().values()) {
+                    if (!(be instanceof BarrelBlockEntity b)) continue;
+                    BlockPos barrel = b.getBlockPos();
+                    if (barrel.distSqr(p.blockPosition()) > HUM_RANGE * HUM_RANGE || !inCache(level, barrel)) continue;
+                    boolean full = b.getLootTable() != null;
+                    for (int i = 0; !full && i < b.getContainerSize(); i++) full = is(b.getItem(i));
+                    if (!full) continue;
+                    p.connection.send(new ClientboundSoundPacket(h(chime ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.BEACON_AMBIENT),
+                            SoundSource.BLOCKS, barrel.getX() + 0.5, barrel.getY() + 0.5, barrel.getZ() + 0.5,
+                            chime ? 1.6F : 1.8F, chime ? 0.5F + level.random.nextFloat() * 0.2F : 0.5F, level.random.nextLong()));
+                    Long last = HUM_LOGGED.get(p.getUUID());
+                    if (last == null || level.getGameTime() - last > 1200) {
+                        HUM_LOGGED.put(p.getUUID(), level.getGameTime());
+                        com.mojang.logging.LogUtils.getLogger().info("[tldb] гул тайника у {} слышит {} ({} бл.)", barrel.toShortString(),
+                                p.getGameProfile().getName(), (int) Math.sqrt(barrel.distSqr(p.blockPosition())));
+                    }
+                }
             }
-    }
-
-    /** Бочка тайника, в которой Сердце ещё лежит (или лут ещё не разложен). */
-    private static BlockPos findFullBarrel(ServerLevel level, BoundingBox box) {
-        for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
-            if (!level.getBlockState(pos).is(Blocks.BARREL)) continue;
-            if (!(level.getBlockEntity(pos) instanceof BarrelBlockEntity b)) continue;
-            if (b.getLootTable() != null) return pos.immutable();
-            for (int i = 0; i < b.getContainerSize(); i++) if (is(b.getItem(i))) return pos.immutable();
-        }
-        return null;
     }
 
     /** Из CommonHooks.onLivingDeath (смерть не отменена никем): true — Сердце спасло. */

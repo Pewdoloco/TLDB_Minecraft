@@ -9,7 +9,7 @@ transition шагов сводит его со следующим внахлёс
 
 Пишет оверрайды в resourcepack/tldb_ru/assets/ambientsounds/basic/{regions,sound_collections}/ — только файлы,
 где есть что править: length + transition укладываются в самый короткий файл звука (с запасом 2 с); случайный старт с середины файла выключаем в ambientsounds-client.json.
-Звуки с паузами (pause — птицы, волки) и из одного файла не трогаем. Перезапускать после обновления мода.
+Звуки с паузами (pause — птицы, волки) и из одного файла не трогаем. Отдельно: гроза под землёй (storm.away) — только у самой поверхности. Перезапускать после обновления мода.
 """
 import json
 import os
@@ -72,6 +72,12 @@ def main(jar):
             touched = True
             changed.append(f"{n.split('/')[-1][:-5]}/{s['name']}: файлы {[round(x) for x in durs]} с -> "
                            f"звучит {s['length']['min'] * STEP:.0f}–{cap * STEP:.0f} с, переход {tr * STEP:.0f} с")
+        if os.path.basename(n) == "storm.away.json":
+            # Приглушённая гроза «из-под крыши» по умолчанию слышна до 30 блоков под поверхностью — в глухой
+            # пещере это странно. Оставляем её под навесом и у входа: тише с 4 блоков вглубь, тишина с 12.
+            d["relative-height"] = {"min": -12, "fade": 8}
+            touched = True
+            changed.append("storm.away: гроза под землёй до -12 бл. (было -30)")
         if touched:
             dst = os.path.join(OUT, sub, os.path.basename(n))
             os.makedirs(os.path.dirname(dst), exist_ok=True)

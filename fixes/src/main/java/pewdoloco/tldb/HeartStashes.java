@@ -31,7 +31,7 @@ import java.util.Set;
  *       склады в выгруженных чанках помнятся с последнего пересчёта. Бочки тайников горы не считаются.</li>
  *   <li>Сердца считаются вместе, если склады ближе {@value #CLUSTER} блоков друг к другу: разнести по сундукам рядом
  *       не поможет.</li>
- *   <li>Раз в 90 с каждый склад в 128 блоках от игрока бьётся: глухое сердцебиение (слышат все) и звук для
+ *   <li>Раз в 10 с склад тихо бьётся (слышно ~10 блоков). Раз в 90 с каждый склад в 128 блоках от игрока бьётся громко (слышат все) и звук для
  *       Attract to Sound на 24 блока за одно Сердце, +12 за каждое следующее (до 96).</li>
  * </ul>
  * В лог: «склад сердец: …».
@@ -69,6 +69,7 @@ public final class HeartStashes extends SavedData {
         long t = level.getGameTime();
         if (t % 600 == 305) scan(level);
         if (t % 1800 == 905) call(level);
+        else if (t % 200 == 105) beat(level);
     }
 
     private static void scan(ServerLevel level) {
@@ -116,6 +117,17 @@ public final class HeartStashes extends SavedData {
             if (dx * dx + dz * dz <= (double) CLUSTER * CLUSTER) n += e.getValue();
         }
         return n;
+    }
+
+    /** Раз в 10 с — тихое сердцебиение склада для игроков рядом (без зова мобов): чтобы было слышно, откуда беда. */
+    private static void beat(ServerLevel level) {
+        if (level.players().isEmpty()) return;
+        HeartStashes d = get(level);
+        for (long k : d.stashes.keySet().stream().mapToLong(Long::longValue).toArray()) {
+            BlockPos pos = BlockPos.of(k);
+            if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
+            level.playSound(null, pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.6F, 0.5F);
+        }
     }
 
     private static void call(ServerLevel level) {
