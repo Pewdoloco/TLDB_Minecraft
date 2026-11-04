@@ -73,6 +73,13 @@ public final class HeartStashes extends SavedData {
         return tag;
     }
 
+    /** Реестр складов мира (живой; изменения сохраняются) — для модуля HeartDetonation. */
+    static Map<Long, Integer> stashes(ServerLevel level) {
+        HeartStashes d = get(level);
+        d.setDirty();
+        return d.stashes;
+    }
+
     /** Из ServerLevel.tick. */
     public static void tick(ServerLevel level) {
         long t = level.getGameTime();

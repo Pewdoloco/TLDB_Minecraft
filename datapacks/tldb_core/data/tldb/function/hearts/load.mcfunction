@@ -16,3 +16,6 @@ scoreboard objectives add tldb.dz dummy
 scoreboard players set #-1 tldb.tmp -1
 scoreboard players set #280 tldb.tmp 280
 scoreboard objectives add tldb.light dummy
+# Выключатели игровых модулей (1 — вкл, 0 — выкл; по умолчанию вкл). Модули читают их в моде tldb_fixes.
+scoreboard objectives add tldb.modules dummy
+execute unless score #heart_detonation tldb.modules = #heart_detonation tldb.modules run scoreboard players set #heart_detonation tldb.modules 1

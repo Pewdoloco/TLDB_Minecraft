@@ -43,7 +43,8 @@
     "UniqueEnchantGuardMixin",
     "UniqueAnvilGuardMixin",
     "MountainHeartDeathMixin",
-    "MountainHeartPickupMixin"
+    "MountainHeartPickupMixin",
+    "HeartBlastProofMixin"
   ],
   "injectors": {
     "defaultRequire": 1
