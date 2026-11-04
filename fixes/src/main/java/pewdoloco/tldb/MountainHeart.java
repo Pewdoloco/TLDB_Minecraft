@@ -80,6 +80,17 @@ public final class MountainHeart {
         return d != null && d.copyTag().getBoolean("tldb_heart");
     }
 
+    private static final String LORE_CALM = "Тёплое. Будто ждёт.", LORE_HOT = "Скоро пробудится.";
+
+    /** Надпись Сердца: обычная или раскалённая (склад закипает — HeartDetonation). Меняет, только если отличается. */
+    public static void setLore(ItemStack s, boolean hot) {
+        String want = hot ? LORE_HOT : LORE_CALM;
+        var cur = s.get(DataComponents.LORE);
+        if (cur != null && cur.lines().size() == 1 && want.equals(cur.lines().get(0).getString())) return;
+        s.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(java.util.List.of(
+                net.minecraft.network.chat.Component.literal(want).withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC))));
+    }
+
     public static boolean has(Player p) {
         Inventory inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) if (is(inv.getItem(i))) return true;
@@ -149,6 +160,7 @@ public final class MountainHeart {
                 found = true;
                 CustomModelData want = tired > 0 ? (awake ? AWAKE_TIRED : ASLEEP_TIRED) : (awake ? AWAKE : ASLEEP);
                 if (!want.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) s.set(DataComponents.CUSTOM_MODEL_DATA, want);
+                setLore(s, false); // вынутое из закипающего склада — снова обычная надпись
             }
             // Сердцебиение: свежая гора — громко и часто, уставшая — тише и реже.
             int period = tired == 0 ? 30 : tired == 1 ? 40 : 60;

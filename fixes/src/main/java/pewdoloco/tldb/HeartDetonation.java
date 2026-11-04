@@ -27,10 +27,11 @@ import java.util.Set;
  * Модуль «Детонация скоплений Сердец» (отдельный, выключается без перезапуска:
  * {@code /scoreboard players set #heart_detonation tldb.modules 0}, включить — 1).
  * <ul>
- *   <li>Склад Сердец (см. {@link HeartStashes}), рядом с которым в {@value #RADIUS} блоках лежат вместе
- *       {@value #THRESHOLD}+ Сердец, «закипает» — пока рядом игрок (чанк загружен).</li>
+ *   <li>Склад Сердец (см. {@link HeartStashes}; хранилища и рамки, не пол и не инвентарь игрока, не тайники горы),
+ *       рядом с которым в {@value #RADIUS} блоках лежат вместе {@value #THRESHOLD}+ Сердец, «закипает» — пока рядом
+ *       игрок (чанк загружен). Одно Сердце про запас — можно, два — уже нет.</li>
  *   <li>Нагнетание ~2 мин: по блокам вокруг расползаются трещины (как при ломании), из них летят угли, в воздухе пепел;
- *       Сердца в сундуке раскаляются; их стук всё чаще и громче.</li>
+ *       Сердца в сундуке раскаляются, надпись «Скоро пробудится.»; их стук всё чаще и громче.</li>
  *   <li>Убрал Сердца ниже порога — успокаивается (трещины гаснут). Не убрал — взрыв силы крипера на каждом складе
  *       скопления (ломает блоки, по правилу mobGriefing). Сердца не гибнут — разлетаются по полу.
  *       После взрыва округа 5 мин не закипает.</li>
@@ -38,7 +39,7 @@ import java.util.Set;
  * Проверка (dev): /function tldb_testkit:heart_blast_fast — нагнетание в 10 раз быстрее (повтор — выключить).
  */
 public final class HeartDetonation {
-    public static final int THRESHOLD = 4, RADIUS = 96;
+    public static final int THRESHOLD = 2, RADIUS = 96;
     private static final int BUILD_TICKS = 120 * 20, COOLDOWN_TICKS = 5 * 60 * 20, MAX_CRACKS = 48;
     private static final float POWER = 3.0F;
     public static final String FAST_TAG = "tldb.dbg_heart_blast_fast";
@@ -121,14 +122,15 @@ public final class HeartDetonation {
         return n;
     }
 
-    /** Сердец в блоке-хранилище или на сущностях (рамка, предмет) в этой точке. */
+    /** Сердец в блоке-хранилище или на сущностях (рамка, вагонетка с сундуком) в этой точке. На полу — не считаются. */
     private static int countAt(ServerLevel level, BlockPos pos) {
         int n = 0;
         if (level.getBlockEntity(pos) instanceof Container c)
             for (int i = 0; i < c.getContainerSize(); i++) n += MountainHeart.count(c.getItem(i));
         for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(pos))) {
-            if (e instanceof ItemEntity it) n += MountainHeart.count(it.getItem());
-            else if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f) n += MountainHeart.count(f.getItem());
+            if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f) n += MountainHeart.count(f.getItem());
+            else if (e instanceof Container c && !(e instanceof net.minecraft.world.entity.player.Player))
+                for (int i = 0; i < c.getContainerSize(); i++) n += MountainHeart.count(c.getItem(i));
         }
         return n;
     }
@@ -160,7 +162,11 @@ public final class HeartDetonation {
             if (level.random.nextInt(3) != 0) continue;
             level.sendParticles(ParticleTypes.SMALL_FLAME, b.getX() + level.random.nextDouble(), b.getY() + 1.05, b.getZ() + level.random.nextDouble(), 1, 0, 0, 0, 0);
         }
-        level.sendParticles(ParticleTypes.ASH, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, (int) (4 + f * 30), 3 + f * 3, 1.5, 3 + f * 3, 0);
+        double spread = 2 + f * 5;
+        for (int i = 0; i < 3 + (int) (f * 9); i++)
+            level.sendParticles(i % 2 == 0 ? ParticleTypes.WHITE_ASH : ParticleTypes.ASH,
+                    pos.getX() + 0.5 + (level.random.nextDouble() * 2 - 1) * spread, pos.getY() + 0.5 + level.random.nextDouble() * 3,
+                    pos.getZ() + 0.5 + (level.random.nextDouble() * 2 - 1) * spread, 4, 0.8, 0.8, 0.8, 0.01);
         if (f > 0.6F) level.sendParticles(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.3, 0.1, 0.3, 0);
 
         // Сердца раскаляются; стук всё чаще: от раза в 3 с до каждых 0,5 с, громче и выше.
@@ -173,16 +179,27 @@ public final class HeartDetonation {
     }
 
     private static void setLook(ServerLevel level, BlockPos pos, CustomModelData look) {
-        if (!(level.getBlockEntity(pos) instanceof Container c)) return;
-        boolean changed = false;
-        for (int i = 0; i < c.getContainerSize(); i++) {
-            ItemStack s = c.getItem(i);
-            if (MountainHeart.is(s) && !look.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) {
-                s.set(DataComponents.CUSTOM_MODEL_DATA, look);
-                changed = true;
+        boolean hot = look.equals(AWAKE);
+        if (level.getBlockEntity(pos) instanceof Container c) {
+            boolean changed = false;
+            for (int i = 0; i < c.getContainerSize(); i++) {
+                ItemStack s = c.getItem(i);
+                if (MountainHeart.is(s) && !look.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) {
+                    s.set(DataComponents.CUSTOM_MODEL_DATA, look);
+                    MountainHeart.setLore(s, hot);
+                    changed = true;
+                }
             }
+            if (changed) c.setChanged();
         }
-        if (changed) c.setChanged();
+        for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, new net.minecraft.world.phys.AABB(pos))) {
+            ItemStack s = e.getItem();
+            if (!MountainHeart.is(s) || look.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) continue;
+            ItemStack c = s.copy();
+            c.set(DataComponents.CUSTOM_MODEL_DATA, look);
+            MountainHeart.setLore(c, hot);
+            e.setItem(c, false);
+        }
     }
 
     private static void calmDown(ServerLevel level, long k) {

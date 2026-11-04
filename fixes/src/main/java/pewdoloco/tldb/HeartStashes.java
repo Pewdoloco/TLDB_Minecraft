@@ -27,7 +27,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * «Зов тьмы»: Сердца горы вне инвентаря (сундуки, бочки, рамки, на земле, вагонетки с сундуком) бьются — мобы их слышат.
+ * «Зов тьмы»: Сердца горы в хранилищах (сундуки, бочки, печи, рамки, вагонетки с сундуком…) бьются — мобы их слышат.
+ * На полу не считаются: предмет на земле и так исчезнет через 5 минут.
  * <ul>
  *   <li>Реестр складов на мир (SavedData tldb_heart_stashes): раз в 30 с чанки в 4 чанках от игроков пересчитываются;
  *       склады в выгруженных чанках помнятся с последнего пересчёта. Бочки тайников горы не считаются.</li>
@@ -147,7 +148,6 @@ public final class HeartStashes extends SavedData {
             for (Entity e : level.getEntities((Entity) null, new AABB(p.blockPosition()).inflate(r), e -> !(e instanceof Player))) {
                 int n = 0;
                 if (e instanceof ItemFrame f) n = MountainHeart.count(f.getItem());
-                else if (e instanceof ItemEntity it) n = MountainHeart.count(it.getItem());
                 else if (e instanceof Container box) for (int i = 0; i < box.getContainerSize(); i++) n += MountainHeart.count(box.getItem(i));
                 if (n > 0) found.merge(e.blockPosition().asLong(), n, Integer::sum);
             }
