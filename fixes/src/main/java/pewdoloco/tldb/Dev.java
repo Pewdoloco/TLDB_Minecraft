@@ -7,14 +7,15 @@ import net.minecraft.server.MinecraftServer;
  * в modpack.json, в релизе убирает). Отладочные логи и проверочные команды — только в dev.
  */
 public final class Dev {
-    private static volatile boolean on;
-    private static volatile long checkedAt = Long.MIN_VALUE;
+    private static volatile boolean on, checked;
+    private static volatile long checkedAt;
 
     private Dev() {}
 
     public static boolean on(MinecraftServer server) {
         long now = server.getTickCount();
-        if (now - checkedAt > 200 || now < checkedAt) {
+        if (!checked || now - checkedAt > 200 || now < checkedAt) {
+            checked = true;
             on = server.getPackRepository().getSelectedIds().contains("file/tldb_testkit");
             checkedAt = now;
         }

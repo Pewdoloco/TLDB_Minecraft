@@ -45,7 +45,7 @@ public final class HeartStashes extends SavedData {
     public static final String DEBUG_TAG = "tldb.dbg_heart_call";
     /** Сколько мобы идут на зов (60 с) и с какой скоростью. */
     private static final int PULL_TICKS = 60 * 20;
-    private static final double PULL_SPEED = 1.0;
+    private static final double PULL_SPEED = 1.15;
     /** Моб → {склад (BlockPos.asLong), до какого тика идёт}. */
     private static final Map<Mob, long[]> PULLED = new java.util.WeakHashMap<>();
     private final Map<Long, Integer> stashes = new HashMap<>();
@@ -187,7 +187,14 @@ public final class HeartStashes extends SavedData {
     private static void call(ServerLevel level, boolean debug) {
         if (level.players().isEmpty()) return;
         HeartStashes d = get(level);
-        for (long k : d.stashes.keySet().stream().mapToLong(Long::longValue).toArray()) {
+        // Соседние склады (8 бл.) зовут как один — от самого полного. Иначе каждый сундук перехватывал тех же мобов.
+        java.util.List<Long> heads = new java.util.ArrayList<>();
+        d.stashes.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).forEach(e -> {
+            BlockPos q = BlockPos.of(e.getKey());
+            for (long h : heads) if (BlockPos.of(h).distSqr(q) <= 64) return;
+            heads.add(e.getKey());
+        });
+        for (long k : heads) {
             BlockPos pos = BlockPos.of(k);
             if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
             boolean near = false;
@@ -201,6 +208,8 @@ public final class HeartStashes extends SavedData {
                     m -> pullable(m) && m.blockPosition().distSqr(pos) <= (double) range * range)) {
                 synchronized (PULLED) { PULLED.put(m, new long[]{k, level.getGameTime() + PULL_TICKS}); }
                 m.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, PULL_SPEED);
+                // Услышавшие откликаются голосом — по ним слышно, что тьма пошла на зов, а не бродит.
+                if (level.random.nextInt(3) == 0) m.playAmbientSound();
                 if (debug) m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 20 * 20, 0));
                 pulled++;
             }
