@@ -36,7 +36,8 @@ import java.util.Set;
  *       скопления (ломает блоки, по правилу mobGriefing). Сердца не гибнут — разлетаются по полу.
  *       После взрыва округа 5 мин не закипает.</li>
  * </ul>
- * Проверка (dev): /function tldb_testkit:heart_blast_fast — нагнетание в 10 раз быстрее (повтор — выключить).
+ * Проверка (dev): /function tldb_testkit:heart_blast_fast — нагнетание в 10 раз быстрее и без тишины после взрыва
+ * (повтор — выключить).
  */
 public final class HeartDetonation {
     public static final int THRESHOLD = 2, RADIUS = 96;
@@ -90,7 +91,7 @@ public final class HeartDetonation {
         for (long k : stashes.keySet()) {
             BlockPos pos = BlockPos.of(k);
             if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
-            if (calmHere(pos)) continue;
+            if (step == 10 && calmHere(pos)) continue;
             boolean near = false;
             for (ServerPlayer p : level.players()) if (p.blockPosition().distSqr(pos) <= 128 * 128) { near = true; break; }
             if (near && around(stashes, pos) >= THRESHOLD) hot.add(k);
@@ -192,6 +193,18 @@ public final class HeartDetonation {
             }
             if (changed) c.setChanged();
         }
+        for (Container c : entityContainers(level, pos)) {
+            boolean changed = false;
+            for (int i = 0; i < c.getContainerSize(); i++) {
+                ItemStack s = c.getItem(i);
+                if (MountainHeart.is(s) && !look.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) {
+                    s.set(DataComponents.CUSTOM_MODEL_DATA, look);
+                    MountainHeart.setLore(s, hot);
+                    changed = true;
+                }
+            }
+            if (changed) c.setChanged();
+        }
         for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, new net.minecraft.world.phys.AABB(pos))) {
             ItemStack s = e.getItem();
             if (!MountainHeart.is(s) || look.equals(s.get(DataComponents.CUSTOM_MODEL_DATA))) continue;
@@ -200,6 +213,15 @@ public final class HeartDetonation {
             MountainHeart.setLore(c, hot);
             e.setItem(c, false);
         }
+    }
+
+    /** Сущности-хранилища (вагонетка с сундуком, лодка с сундуком…) в этой точке. */
+    private static List<Container> entityContainers(ServerLevel level, BlockPos pos) {
+        List<Container> out = new ArrayList<>();
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(pos).inflate(0.5),
+                e -> e instanceof Container && !(e instanceof net.minecraft.world.entity.player.Player)))
+            out.add((Container) e);
+        return out;
     }
 
     private static void calmDown(ServerLevel level, long k) {
@@ -214,9 +236,17 @@ public final class HeartDetonation {
         calmDown(level, k);
         // Сердца — из хранилища наружу до взрыва; после — разлетаются (взрыв их не берёт, см. HeartBlastProofMixin).
         List<ItemStack> hearts = new ArrayList<>();
-        if (level.getBlockEntity(pos) instanceof Container c) {
+        List<Container> holders = new ArrayList<>(entityContainers(level, pos));
+        if (level.getBlockEntity(pos) instanceof Container c) holders.add(c);
+        for (Container c : holders) {
             for (int i = 0; i < c.getContainerSize(); i++)
-                if (MountainHeart.is(c.getItem(i))) { hearts.add(c.getItem(i).copy()); c.setItem(i, ItemStack.EMPTY); }
+                if (MountainHeart.is(c.getItem(i))) {
+                    ItemStack h = c.getItem(i).copy();
+                    h.set(DataComponents.CUSTOM_MODEL_DATA, ASLEEP);
+                    MountainHeart.setLore(h, false);
+                    hearts.add(h);
+                    c.setItem(i, ItemStack.EMPTY);
+                }
             c.setChanged();
         }
         level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, POWER, Level.ExplosionInteraction.MOB);
