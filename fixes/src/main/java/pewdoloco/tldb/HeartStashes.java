@@ -10,6 +10,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,8 +33,9 @@ import java.util.Set;
  *       склады в выгруженных чанках помнятся с последнего пересчёта. Бочки тайников горы не считаются.</li>
  *   <li>Сердца считаются вместе, если склады ближе {@value #CLUSTER} блоков друг к другу: разнести по сундукам рядом
  *       не поможет.</li>
- *   <li>Каждое Сердце склада тихо бьётся вразнобой (в среднем раз в 10 с). Раз в 90 с каждый склад в 128 блоках от игрока бьётся громко (слышат все) и звук для
- *       Attract to Sound на 24 блока за одно Сердце, +12 за каждое следующее (до 96).</li>
+ *   <li>Каждое Сердце склада тихо бьётся вразнобой (в среднем раз в 10 с). Раз в 90 с каждый склад в 128 блоках от игрока бьётся громко (слышат все) — это
+ *       зов: враждебные мобы без цели в 24 блоках за одно Сердце (+12 за каждое следующее, до 96) сами идут к складу
+ *       60 с. Не через Attract to Sound: его звук глушат блоки, и на него мобы не шли.</li>
  * </ul>
  * В лог (dev): «склад сердец: …». Проверка (dev): /function tldb_testkit:heart_call — позвать сейчас, враждебные в радиусе подсвечиваются.
  */
@@ -40,6 +43,11 @@ public final class HeartStashes extends SavedData {
     private static final int CLUSTER = 512, SCAN_CHUNKS = 4, NEAR = 128;
     private static final String NAME = "tldb_heart_stashes";
     public static final String DEBUG_TAG = "tldb.dbg_heart_call";
+    /** Сколько мобы идут на зов (60 с) и с какой скоростью. */
+    private static final int PULL_TICKS = 60 * 20;
+    private static final double PULL_SPEED = 1.0;
+    /** Моб → {склад (BlockPos.asLong), до какого тика идёт}. */
+    private static final Map<Mob, long[]> PULLED = new java.util.WeakHashMap<>();
     private final Map<Long, Integer> stashes = new HashMap<>();
 
     private static HeartStashes get(ServerLevel level) {
@@ -71,6 +79,7 @@ public final class HeartStashes extends SavedData {
         if (t % 600 == 305) scan(level);
         if (t % 1800 == 905) call(level, false);
         if (t % 10 == 5) beat(level);
+        if (t % 40 == 25) keepPulling(level);
         if (t % 10 == 5) for (ServerPlayer p : level.players())
             if (p.getTags().contains(DEBUG_TAG)) {
                 // /function tldb_testkit:heart_call (dev): пересчитать склады и позвать тьму сейчас, с подсветкой.
@@ -79,6 +88,33 @@ public final class HeartStashes extends SavedData {
                 call(level, true);
                 break;
             }
+    }
+
+    /** Враждебный моб без цели, который может пойти на зов (не Cave Dweller, не боссы, не напуганный рогом). */
+    private static boolean pullable(Mob m) {
+        return m.isAlive() && m instanceof PathfinderMob && m instanceof net.minecraft.world.entity.monster.Enemy
+                && m.getTarget() == null && !(m instanceof pt.gif.cave_dweller.entity.CaveDwellerEntity)
+                && !(m instanceof net.minecraft.world.entity.monster.warden.Warden)
+                && !m.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES) && !GuardHorn.isFeared(m);
+    }
+
+    /**
+     * Раз в 2 с: идущие на зов продолжают путь (свои цели — бродить, идти на звук — его сбивают). Отпускаем, когда
+     * пришли (3 блока), нашли цель, напуганы рогом или прошло 60 с. У стены дома — стоят у стены: копают только шахтёры.
+     */
+    private static void keepPulling(ServerLevel level) {
+        if (PULLED.isEmpty()) return;
+        long now = level.getGameTime();
+        synchronized (PULLED) {
+            PULLED.entrySet().removeIf(e -> {
+                Mob m = e.getKey();
+                BlockPos to = BlockPos.of(e.getValue()[0]);
+                if (m.level() != level || now > e.getValue()[1] || !m.isAlive() || m.getTarget() != null || GuardHorn.isFeared(m)
+                        || m.blockPosition().distSqr(to) <= 9) return true;
+                if (m.getNavigation().isDone()) m.getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, PULL_SPEED);
+                return false;
+            });
+        }
     }
 
     private static void scan(ServerLevel level) {
@@ -160,20 +196,20 @@ public final class HeartStashes extends SavedData {
             int n = d.cluster(pos);
             int range = Math.min(96, 24 + 12 * (n - 1));
             level.playSound(null, pos, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 1.2F, 0.5F);
-            try {
-                com.example.soundattract.tracking.SoundTracker.addSound(SoundEvents.WARDEN_HEARTBEAT, pos,
-                        level.dimension().location().toString(), range, 10.0, 200, "tldb:heart_stash");
-            } catch (RuntimeException | LinkageError ignored) {
+            int pulled = 0;
+            for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(range),
+                    m -> pullable(m) && m.blockPosition().distSqr(pos) <= (double) range * range)) {
+                synchronized (PULLED) { PULLED.put(m, new long[]{k, level.getGameTime() + PULL_TICKS}); }
+                m.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, PULL_SPEED);
+                if (debug) m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 20 * 20, 0));
+                pulled++;
             }
-            Dev.log(level.getServer(), "[tldb] склад сердец: {} у {}, вместе с соседними {}, зов на {} бл.",
-                    d.stashes.get(k), pos.toShortString(), n, range);
+            Dev.log(level.getServer(), "[tldb] склад сердец: {} у {}, вместе с соседними {}, зов на {} бл., пошли: {}",
+                    d.stashes.get(k), pos.toShortString(), n, range, pulled);
             if (debug) {
-                var mobs = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(pos).inflate(range),
-                        m -> m.isAlive() && m instanceof net.minecraft.world.entity.monster.Enemy && m.blockPosition().distSqr(pos) <= (double) range * range);
-                for (var m : mobs) m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 20 * 20, 0));
                 net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.literal(
                         "[отладка] склад " + pos.toShortString() + ": Сердец " + d.stashes.get(k) + " (вместе с соседними " + n
-                                + "), зов на " + range + " бл., враждебных в радиусе: " + mobs.size() + " — подсвечены 20 с")
+                                + "), зов на " + range + " бл., пошли к складу: " + pulled + " — подсвечены 20 с")
                         .withStyle(net.minecraft.ChatFormatting.GOLD);
                 for (ServerPlayer p : level.players()) if (p.blockPosition().distSqr(pos) <= NEAR * NEAR) p.sendSystemMessage(msg);
             }
