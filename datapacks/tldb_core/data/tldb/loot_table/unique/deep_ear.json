@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Ухо глубин\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Медь помнит голоса камня.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Приложи — и камень расскажет, кто в нём роет.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:custom_data": {
+                  "tldb_unique": "deep_ear"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

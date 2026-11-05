@@ -44,7 +44,8 @@
     "UniqueAnvilGuardMixin",
     "MountainHeartDeathMixin",
     "MountainHeartPickupMixin",
-    "HeartBlastProofMixin"
+    "HeartBlastProofMixin",
+    "DeepEarMinerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

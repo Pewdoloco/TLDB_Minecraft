@@ -116,6 +116,13 @@ UNIQUE["guard_horn"] = item_table("minecraft:goat_horn", {
     "minecraft:custom_data": {"tldb_unique": "guard_horn"},
 })
 
+UNIQUE["deep_ear"] = item_table("minecraft:spyglass", {
+    "minecraft:custom_name": txt("Ухо глубин", "gold"),
+    "minecraft:lore": lore("Медь помнит голоса камня.", "Приложи — и камень расскажет, кто в нём роет."),
+    "minecraft:rarity": "epic",
+    "minecraft:custom_data": {"tldb_unique": "deep_ear"},
+})
+
 # --- Карта забытых врат (не уникальная) ---
 GATE_MAP = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
     "type": "minecraft:item", "name": "minecraft:map",
