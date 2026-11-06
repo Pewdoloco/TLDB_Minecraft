@@ -11,10 +11,10 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "minecraft:custom_name": "{\"text\": \"Эльфийская сума\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:custom_name": "{\"text\": \"Свёрток лембаса\", \"italic\": false, \"color\": \"gold\"}",
                 "minecraft:lore": [
-                  "{\"text\": \"Лёгкая, как лист, и сытная, как дом.\", \"italic\": true, \"color\": \"gray\"}",
-                  "{\"text\": \"Но не всякую снедь она примет без следа.\", \"italic\": true, \"color\": \"gray\"}"
+                  "{\"text\": \"Лёгок, как лист, и сытен, как дом.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Но не всякую снедь он примет без следа.\", \"italic\": true, \"color\": \"gray\"}"
                 ],
                 "minecraft:rarity": "epic",
                 "minecraft:max_stack_size": 1,

@@ -125,8 +125,8 @@ UNIQUE["deep_ear"] = item_table("minecraft:spyglass", {
 })
 
 UNIQUE["lembas_bag"] = item_table("minecraft:leather", {
-    "minecraft:custom_name": txt("Эльфийская сума", "gold"),
-    "minecraft:lore": lore("Лёгкая, как лист, и сытная, как дом.", "Но не всякую снедь она примет без следа."),
+    "minecraft:custom_name": txt("Свёрток лембаса", "gold"),
+    "minecraft:lore": lore("Лёгок, как лист, и сытен, как дом.", "Но не всякую снедь он примет без следа."),
     "minecraft:rarity": "epic",
     "minecraft:max_stack_size": 1,
     "minecraft:max_damage": 40,

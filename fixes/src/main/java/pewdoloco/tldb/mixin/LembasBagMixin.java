@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pewdoloco.tldb.LembasBag;
 
-/** «Эльфийская сума»: еда, положенная на суму, — в запас; ПКМ сумой — поесть. */
+/** «Свёрток лембаса»: еда, положенная на свёрток, — в запас; ПКМ свёртком — поесть. */
 @Mixin(value = Item.class, remap = false)
 public abstract class LembasBagMixin {
     @Inject(method = "overrideOtherStackedOnMe", at = @At("HEAD"), cancellable = true, remap = false)

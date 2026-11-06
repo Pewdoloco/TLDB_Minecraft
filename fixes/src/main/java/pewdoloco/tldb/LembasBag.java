@@ -21,7 +21,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
 /**
- * «Эльфийская сума» (уникальная находка, кожа с custom_data tldb_unique:"lembas_bag") — дорожный запас еды.
+ * «Свёрток лембаса» (уникальная находка, кожа с custom_data tldb_unique:"lembas_bag") — дорожный запас еды.
  * <ul>
  *   <li>Наполнение — безвозвратно: еду (любую, в том числе блюда Farmer's Delight) кладёшь на суму в инвентаре
  *       (взял стопку и кликнул по суме). Запас — в единицах сытости, до {@value #CAP} (две полные шкалы);
@@ -98,7 +98,7 @@ public final class LembasBag {
         int want = 20 - food.getFoodLevel();
         if (have <= 0) {
             if (!level.isClientSide)
-                player.displayClientMessage(Component.literal("Сума пуста.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
+                player.displayClientMessage(Component.literal("Свёрток пуст.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
             return false;
         }
         if (want <= 0 || player.getCooldowns().isOnCooldown(bag.getItem())) return false;
