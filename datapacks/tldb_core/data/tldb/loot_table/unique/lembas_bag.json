@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Эльфийская сума\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Лёгкая, как лист, и сытная, как дом.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Но не всякую снедь она примет без следа.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:max_stack_size": 1,
+                "minecraft:max_damage": 40,
+                "minecraft:damage": 20,
+                "minecraft:custom_model_data": 1,
+                "minecraft:custom_data": {
+                  "tldb_unique": "lembas_bag"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

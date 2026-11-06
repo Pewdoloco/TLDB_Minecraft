@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/leather"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "tldb:item/lembas_bag"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "damage": 0.99
+      },
+      "model": "tldb:item/lembas_bag_empty"
+    }
+  ]
+}

@@ -31,6 +31,10 @@
         {
           "type": "minecraft:loot_table",
           "value": "tldb:unique/deep_ear"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/lembas_bag"
         }
       ]
     }

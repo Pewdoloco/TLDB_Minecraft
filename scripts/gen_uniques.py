@@ -124,6 +124,17 @@ UNIQUE["deep_ear"] = item_table("minecraft:spyglass", {
     "minecraft:custom_data": {"tldb_unique": "deep_ear"},
 })
 
+UNIQUE["lembas_bag"] = item_table("minecraft:leather", {
+    "minecraft:custom_name": txt("Эльфийская сума", "gold"),
+    "minecraft:lore": lore("Лёгкая, как лист, и сытная, как дом.", "Но не всякую снедь она примет без следа."),
+    "minecraft:rarity": "epic",
+    "minecraft:max_stack_size": 1,
+    "minecraft:max_damage": 40,
+    "minecraft:damage": 20,
+    "minecraft:custom_model_data": 1,
+    "minecraft:custom_data": {"tldb_unique": "lembas_bag"},
+})
+
 # --- Карта забытых врат (не уникальная) ---
 GATE_MAP = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
     "type": "minecraft:item", "name": "minecraft:map",

@@ -47,7 +47,8 @@
     "HeartBlastProofMixin",
     "DeepEarMinerMixin",
     "DeepEarNoZoomMixin",
-    "MinerDepthChanceMixin"
+    "MinerDepthChanceMixin",
+    "LembasBagMixin"
   ],
   "injectors": {
     "defaultRequire": 1

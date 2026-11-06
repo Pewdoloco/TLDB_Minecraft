@@ -10,6 +10,8 @@
   и раскалённое, как угли (у хозяина последнее сердце); *_tired — то же, когда гора устала (недавно спасала);
 - deep_ear.png / deep_ear_model.png — «Ухо глубин»: подзорная труба → старая бронза с патиной, линза — тёмное железо
   (иконка и текстура объёмной модели в руке; модель в руке — из «3D Default», если он есть);
+- lembas_bag.png / lembas_bag_empty.png — «Эльфийская сума»: мешочек (bundle) в серо-зелёном сукне с серебряной
+  застёжкой-листом; полная и пустая;
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -176,6 +178,37 @@ def spyglass_models(z, three_d):
         open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
+def lembas_bag(src):
+    """Кожа мешочка → серо-зелёное эльфийское сукно; шнурок — серебро."""
+    im = src.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
+            if r > g + 25 and r > b + 25:  # кожа
+                c = (int(55 + 95 * lum), int(75 + 105 * lum), int(55 + 80 * lum))
+            else:  # шнурок и тени
+                c = (int(90 + 140 * lum), int(95 + 140 * lum), int(105 + 140 * lum))
+            im.putpixel((x, y), c + (a,))
+    return im
+
+
+def leather_models(z):
+    import json as _json
+    m = _json.loads(z.read("assets/minecraft/models/item/leather.json"))
+    m["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/lembas_bag"},
+                      {"predicate": {"custom_model_data": 1, "damage": 0.99}, "model": "tldb:item/lembas_bag_empty"}]
+    out = {"minecraft/models/item/leather.json": m}
+    for n in ("lembas_bag", "lembas_bag_empty"):
+        out[f"tldb/models/item/{n}.json"] = {"parent": "minecraft:item/generated", "textures": {"layer0": f"tldb:item/{n}"}}
+    for rel, obj in out.items():
+        q = os.path.join(MODELS, rel)
+        os.makedirs(os.path.dirname(q), exist_ok=True)
+        open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+
 def deep_ear(src, active=False):
     """Медь → потемневшая бронза с зелёной патиной; линза → тёмное горло. active — «слышит»: патина светится
     бледно-зелёным, в горле — светлая искра."""
@@ -226,6 +259,9 @@ def main(jar):
     deep_ear(model_src).save(os.path.join(OUT, "deep_ear_model.png"))
     deep_ear(model_src, True).save(os.path.join(OUT, "deep_ear_model_active.png"))
     spyglass_models(z, three_d)
+    lembas_bag(load(z, "bundle_filled")).save(os.path.join(OUT, "lembas_bag.png"))
+    lembas_bag(load(z, "bundle")).save(os.path.join(OUT, "lembas_bag_empty.png"))
+    leather_models(z)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))
