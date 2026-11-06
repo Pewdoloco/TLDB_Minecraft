@@ -28,7 +28,8 @@ import net.minecraft.world.level.Level;
  *       виден полоской прочности. Миски и бутылки от блюд возвращаются.</li>
  *   <li>Сырое мясо и рыба, а также еда с вредными эффектами (гнилая плоть, паучий глаз…) кладутся, но «портят» суму:
  *       пока сума не опустеет, еда из неё отравляет (отравление 5 с и голод 15 с).</li>
- *   <li>ПКМ — поесть: сразу, без долгой анимации, сколько не хватает до полной шкалы, с хорошим насыщением.</li>
+ *   <li>ПКМ — поесть: сразу, без долгой анимации, сколько не хватает до полной шкалы, с хорошим насыщением.
+ *       Сытость и насыщение «одного приёма» видны, как у обычной еды (компонент FOOD, {@link #syncFood}).</li>
  * </ul>
  */
 public final class LembasBag {
@@ -50,6 +51,23 @@ public final class LembasBag {
 
     private static void setStored(ItemStack bag, int n) {
         bag.setDamageValue(CAP - Math.max(0, Math.min(CAP, n)));
+        syncFood(bag);
+    }
+
+    /**
+     * Свёрток выглядит для игры как еда на «один приём»: сытость = запас (не больше полной шкалы), насыщение — как при
+     * еде из свёртка. Так подсказка (AppleSkin) и предпросмотр на шкале голода показывают, что он даст. Пустой — не еда.
+     * Само поедание — наше (ПКМ, сразу), ванильное «есть» не начинается.
+     */
+    public static void syncFood(ItemStack bag) {
+        int n = Math.min(stored(bag), 20);
+        FoodProperties want = n <= 0 ? null : new FoodProperties(n, n * SATURATION * 2.0F, false, 1.6F, java.util.Optional.empty(), java.util.List.of());
+        FoodProperties cur = bag.get(DataComponents.FOOD);
+        if (want == null) {
+            if (cur != null) bag.remove(DataComponents.FOOD);
+        } else if (cur == null || cur.nutrition() != want.nutrition() || cur.saturation() != want.saturation()) {
+            bag.set(DataComponents.FOOD, want);
+        }
     }
 
     private static boolean spoiled(ItemStack bag) {
@@ -71,7 +89,7 @@ public final class LembasBag {
     /** Еду положили на суму (Item.overrideOtherStackedOnMe). true — клик обработан. */
     public static boolean pack(ItemStack bag, ItemStack food, Player player, SlotAccess carried) {
         FoodProperties fp = food.getFoodProperties(player);
-        if (food.isEmpty() || fp == null || fp.nutrition() <= 0) return false;
+        if (food.isEmpty() || is(food) || fp == null || fp.nutrition() <= 0) return false;
         int room = CAP - stored(bag);
         int n = Math.min(food.getCount(), room / fp.nutrition());
         if (n <= 0) {

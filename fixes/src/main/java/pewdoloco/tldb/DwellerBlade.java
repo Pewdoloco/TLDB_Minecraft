@@ -34,6 +34,7 @@ public final class DwellerBlade {
                 if (ID.equals(id)) blade = s;
                 else if (GuardHorn.ID.equals(id)) GuardHorn.updateLook(p, s, t);
                 else if (DeepEar.ID.equals(id)) DeepEar.updateLook(p, s, t);
+                else if (LembasBag.ID.equals(id)) LembasBag.syncFood(s);
                 else if (Phial.ID.equals(id) && s.get(DataComponents.CUSTOM_MODEL_DATA) == null)
                     s.set(DataComponents.CUSTOM_MODEL_DATA, IDLE);
             }
