@@ -17,7 +17,7 @@ public abstract class UniqueLossEntityMixin {
     @Inject(method = "remove", at = @At("HEAD"), remap = false)
     private void tldb$uniqueLost(Entity.RemovalReason reason, CallbackInfo ci) {
         if (!((Object) this instanceof ItemEntity item) || item.level().isClientSide) return;
-        String id = UniqueLoot.idOf(item.getItem());
+        String id = UniqueLoot.keyOf(item.getItem());
         if (id != null) UniqueLoot.release(id, item.level().getServer());
     }
 }

@@ -15,8 +15,7 @@
                 "minecraft:lore": [
                   "{\"text\": \"Лёгкая, как шёлк, и крепче стали.\", \"italic\": true, \"color\": \"gray\"}",
                   "{\"text\": \"Кольца не звенят — их ковали для тех,\", \"italic\": true, \"color\": \"gray\"}",
-                  "{\"text\": \"кто ходит в темноте.\", \"italic\": true, \"color\": \"gray\"}",
-                  "{\"text\": \"Часть сета (4 предмета).\", \"italic\": true, \"color\": \"gray\"}"
+                  "{\"text\": \"кто ходит в темноте.\", \"italic\": true, \"color\": \"gray\"}"
                 ],
                 "minecraft:rarity": "epic",
                 "minecraft:max_damage": 1600,

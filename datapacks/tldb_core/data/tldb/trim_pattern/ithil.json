@@ -1,0 +1,8 @@
+{
+  "asset_id": "tldb:ithil",
+  "decal": false,
+  "description": {
+    "text": "Лунное серебро"
+  },
+  "template_item": "minecraft:barrier"
+}

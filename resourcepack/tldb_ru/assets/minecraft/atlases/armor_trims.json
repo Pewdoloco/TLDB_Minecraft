@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "tldb:trims/models/armor/ithil",
+        "tldb:trims/models/armor/ithil_leggings"
+      ],
+      "palette_key": "trims/color_palettes/trim_palette",
+      "permutations": {
+        "tldb_ithil": "tldb:trims/color_palettes/ithil"
+      }
+    }
+  ]
+}

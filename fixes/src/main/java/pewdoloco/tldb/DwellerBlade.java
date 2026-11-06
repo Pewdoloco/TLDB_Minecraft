@@ -26,6 +26,7 @@ public final class DwellerBlade {
         long t = level.getGameTime();
         if (t % 10 != 3) return;
         for (ServerPlayer p : level.players()) {
+            MithrilSet.tick(p);
             Inventory inv = p.getInventory();
             ItemStack blade = null;
             for (int i = 0; i < inv.getContainerSize(); i++) {

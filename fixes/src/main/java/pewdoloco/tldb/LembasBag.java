@@ -41,6 +41,27 @@ public final class LembasBag {
 
     private LembasBag() {}
 
+    /** Вид личного свёртка: имя и первая строка описания (вторая — общая). */
+    private static final String[][] VARIANTS = {
+            {"Свёрток лембаса", "Лёгок, как лист, и сытен, как дом."},
+            {"Дорожный хлеб эльфов", "Пахнет мэллорном и мёдом."},
+            {"Путевой свёрток", "Узел завязан так, как не вяжут люди."},
+            {"Свёрток из Лориэна", "Лист всё ещё зелёный, хоть пекли его давно."},
+            {"Хлеб в серебряном листе", "Одной лепёшки хватало на день пути."},
+            {"Свёрток странника", "Кто-то нёс его далеко — и не донёс."},
+    };
+
+    /** Найденный свёрток получает свой вид (n — номер варианта по кругу: у разных игроков разные). */
+    public static void dress(ItemStack bag, int n) {
+        String[] v = VARIANTS[Math.floorMod(n, VARIANTS.length)];
+        bag.set(DataComponents.CUSTOM_NAME, Component.literal(v[0])
+                .withStyle(s -> s.withItalic(false).withColor(net.minecraft.ChatFormatting.GOLD)));
+        bag.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(java.util.List.of(
+                Component.literal(v[1]).withStyle(s -> s.withItalic(true).withColor(net.minecraft.ChatFormatting.GRAY)),
+                Component.literal("Но не всякую снедь он примет без следа.")
+                        .withStyle(s -> s.withItalic(true).withColor(net.minecraft.ChatFormatting.GRAY)))));
+    }
+
     public static boolean is(ItemStack s) {
         return ID.equals(UniqueLoot.idOf(s));
     }

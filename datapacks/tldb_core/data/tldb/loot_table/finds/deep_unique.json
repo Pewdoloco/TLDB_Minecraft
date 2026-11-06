@@ -22,6 +22,22 @@
         },
         {
           "type": "minecraft:loot_table",
+          "value": "tldb:unique/ithil_helmet"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/ithil_chestplate"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/ithil_leggings"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/ithil_boots"
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "tldb:unique/king_axe"
         },
         {

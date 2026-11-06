@@ -21,7 +21,7 @@ public abstract class UniqueLossBreakMixin {
     @Inject(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V",
             at = @At("HEAD"), remap = false)
     private void tldb$before(int amount, ServerLevel level, ServerPlayer player, Consumer<Item> onBreak, CallbackInfo ci) {
-        tldb$uid = UniqueLoot.idOf((ItemStack) (Object) this);
+        tldb$uid = UniqueLoot.keyOf((ItemStack) (Object) this);
     }
 
     @Inject(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V",

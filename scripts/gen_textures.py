@@ -12,6 +12,8 @@
   (иконка и текстура объёмной модели в руке; модель в руке — из «3D Default», если он есть);
 - lembas_bag.png / lembas_bag_empty.png — «Свёрток лембаса»: свёрток лембаса в зелёных листьях, перевязанный
   бечёвкой; пустая — развёрнутый лист и развязанная бечёвка (нарисованы по клеткам);
+- ithil_*.png — иконки кольчуги «лунного серебра»; надетая — отделка tldb:ithil (trims/models/armor/ithil*.png,
+  палитра trims/color_palettes/ithil.png, атлас minecraft/atlases/armor_trims.json);
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -245,6 +247,80 @@ def leather_models(z):
         open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
+# «Лунное серебро» — второй комплект кольчуги: те же кольца, чуть голубее и светлее.
+ITHIL_TINT = (0.93, 0.98, 1.14)
+ITHIL_LIFT = 10
+
+
+def ithil_px(r, g, b):
+    return tuple(max(0, min(255, int(c * k) + ITHIL_LIFT)) for c, k in zip((r, g, b), ITHIL_TINT))
+
+
+def ithil_icon(src):
+    im = src.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = im.getpixel((x, y))
+            if a:
+                im.putpixel((x, y), ithil_px(r, g, b) + (a,))
+    return im
+
+
+def ithil_armor(z):
+    """Надетая броня: отделка tldb:ithil во всю кольчугу. Слои кольчуги → 8 ступеней ключевой палитры отделок,
+    а палитра материала tldb_ithil — средняя яркость каждой ступени, подкрашенная (игра красит отделку сама)."""
+    import json as _json
+    key = Image.open(io.BytesIO(z.read("assets/minecraft/textures/trims/color_palettes/trim_palette.png"))).convert("RGBA")
+    keys = [key.getpixel((i, 0)) for i in range(key.width)]
+    order = sorted(range(len(keys)), key=lambda i: sum(keys[i][:3]))  # от тёмной к светлой
+    layers = {n: Image.open(io.BytesIO(z.read(f"assets/minecraft/textures/models/armor/chainmail_layer_{i}.png"))).convert("RGBA")
+              for n, i in (("ithil", 1), ("ithil_leggings", 2))}
+    lums = sorted({int(0.3 * r + 0.59 * g + 0.11 * b) for im in layers.values() for (r, g, b, a) in (im.getpixel((x, y)) for y in range(im.height) for x in range(im.width)) if a})
+    lo, hi = lums[0], lums[-1]
+    sums = [[0, 0] for _ in keys]
+    tex_dir = os.path.join(MODELS, "tldb", "textures", "trims", "models", "armor")
+    os.makedirs(tex_dir, exist_ok=True)
+    for name, im in layers.items():
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = im.getpixel((x, y))
+                if not a:
+                    continue
+                l = int(0.3 * r + 0.59 * g + 0.11 * b)
+                step = min(len(keys) - 1, (l - lo) * len(keys) // max(1, hi - lo + 1))
+                k = order[step]
+                sums[k][0] += l
+                sums[k][1] += 1
+                out.putpixel((x, y), keys[k][:3] + (a,))
+        out.save(os.path.join(tex_dir, name + ".png"))
+    pal = Image.new("RGBA", key.size, (0, 0, 0, 255))
+    for i in range(len(keys)):
+        l = sums[i][0] // sums[i][1] if sums[i][1] else lo + (hi - lo) * order.index(i) // (len(keys) - 1)
+        pal.putpixel((i, 0), ithil_px(l, l, l) + (255,))
+    pal_dir = os.path.join(MODELS, "tldb", "textures", "trims", "color_palettes")
+    os.makedirs(pal_dir, exist_ok=True)
+    pal.save(os.path.join(pal_dir, "ithil.png"))
+    atlas = {"sources": [{"type": "paletted_permutations",
+                          "textures": ["tldb:trims/models/armor/ithil", "tldb:trims/models/armor/ithil_leggings"],
+                          "palette_key": "trims/color_palettes/trim_palette",
+                          "permutations": {"tldb_ithil": "tldb:trims/color_palettes/ithil"}}]}
+    q = os.path.join(MODELS, "minecraft", "atlases", "armor_trims.json")
+    os.makedirs(os.path.dirname(q), exist_ok=True)
+    open(q, "w", encoding="utf-8").write(_json.dumps(atlas, indent=2) + "\n")
+    # Иконки: ванильные модели кольчуги + в конце custom_model_data 1 → своя иконка (последнее совпадение побеждает).
+    for part in ("helmet", "chestplate", "leggings", "boots"):
+        ithil_icon(load(z, f"chainmail_{part}")).save(os.path.join(OUT, f"ithil_{part}.png"))
+        m = _json.loads(z.read(f"assets/minecraft/models/item/chainmail_{part}.json"))
+        m["overrides"] = m.get("overrides", []) + [{"predicate": {"custom_model_data": 1}, "model": f"tldb:item/ithil_{part}"}]
+        for rel, obj in ((f"minecraft/models/item/chainmail_{part}.json", m),
+                         (f"tldb/models/item/ithil_{part}.json",
+                          {"parent": "minecraft:item/generated", "textures": {"layer0": f"tldb:item/ithil_{part}"}})):
+            q = os.path.join(MODELS, rel)
+            os.makedirs(os.path.dirname(q), exist_ok=True)
+            open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+
 def deep_ear(src, active=False):
     """Медь → потемневшая бронза с зелёной патиной; линза → тёмное горло. active — «слышит»: патина светится
     бледно-зелёным, в горле — светлая искра."""
@@ -298,6 +374,7 @@ def main(jar):
     lembas_bag(LEMBAS_FULL).save(os.path.join(OUT, "lembas_bag.png"))
     lembas_bag(LEMBAS_EMPTY).save(os.path.join(OUT, "lembas_bag_empty.png"))
     leather_models(z)
+    ithil_armor(z)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))

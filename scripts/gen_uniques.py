@@ -6,6 +6,7 @@
 - tldb/loot_table/unique/*.json — предметы (ванильные, со своим именем, легендой, свойствами); уникальные несут
   custom_data {tldb_unique:id} — мод (UniqueLoot) выпускает каждый один раз на мир.
 - tldb/loot_table/finds/{deep_unique,gate_map,chronicle}.json — что выпадает (один предмет из набора).
+- tldb/trim_pattern/ithil.json, tldb/trim_material/ithil.json — вид кольчуги «лунного серебра».
 - tldb/loot_modifiers/*.json + neoforge/loot_modifiers/global_loot_modifiers.json — подмешивание в лут
   (neoforge:add_table): сундуки шахт/данжей/древнего города и останки Fallen Adventurers.
 """
@@ -55,16 +56,42 @@ MITHRIL = {
     "mithril_leggings": ("minecraft:chainmail_leggings", "legs", 6, 2, "Поножи истинного серебра"),
     "mithril_boots": ("minecraft:chainmail_boots", "feet", 3, 2, "Сапоги истинного серебра"),
 }
+# Второй комплект — «лунного серебра»: те же свойства, кольца чуть голубее (отделка tldb:ithil, перекрывает кольчугу
+# целиком; текстуры — gen_textures.py). Бонус — от 2 частей любого из комплектов вперемешку (MithrilSet в моде).
+ITHIL_LORE = ("Бледна, как луна сквозь туман.", "Её ковали в пару иной кольчуге —", "порознь они не молчат так, как вместе.")
+ITHIL = {
+    "ithil_helmet": ("minecraft:chainmail_helmet", "head", 3, 2, "Шлем лунного серебра"),
+    "ithil_chestplate": ("minecraft:chainmail_chestplate", "chest", 8, 2, "Кольчуга лунного серебра"),
+    "ithil_leggings": ("minecraft:chainmail_leggings", "legs", 6, 2, "Поножи лунного серебра"),
+    "ithil_boots": ("minecraft:chainmail_boots", "feet", 3, 2, "Сапоги лунного серебра"),
+}
 UNIQUE = {}
 for uid, (item, slot, a, t, name) in MITHRIL.items():
     UNIQUE[uid] = item_table(item, {
         "minecraft:custom_name": txt(name, "aqua"),
-        "minecraft:lore": lore(*MITHRIL_LORE, "Часть сета (4 предмета)."),
+        "minecraft:lore": lore(*MITHRIL_LORE),
         "minecraft:rarity": "epic",
         "minecraft:max_damage": 1600,
         "minecraft:attribute_modifiers": armor(slot, a, t),
         "minecraft:custom_data": {"tldb_unique": uid},
     })
+for uid, (item, slot, a, t, name) in ITHIL.items():
+    UNIQUE[uid] = item_table(item, {
+        "minecraft:custom_name": txt(name, "#C4CCF2"),
+        "minecraft:lore": lore(*ITHIL_LORE),
+        "minecraft:rarity": "epic",
+        "minecraft:max_damage": 1600,
+        "minecraft:attribute_modifiers": armor(slot, a, t),
+        "minecraft:trim": {"pattern": "tldb:ithil", "material": "tldb:ithil", "show_in_tooltip": False},
+        "minecraft:custom_model_data": 1,
+        "minecraft:custom_data": {"tldb_unique": uid},
+    })
+
+# Отделка «лунного серебра»: не делается на столе кузнеца (нет рецепта), только у найденных частей.
+TRIM_PATTERN = {"asset_id": "tldb:ithil", "decal": False, "description": {"text": "Лунное серебро"},
+                "template_item": "minecraft:barrier"}
+TRIM_MATERIAL = {"asset_name": "tldb_ithil", "description": {"text": "Лунное серебро", "color": "#C4CCF2"},
+                 "ingredient": "minecraft:barrier", "item_model_index": 0.05}
 UNIQUE["king_axe"] = item_table("minecraft:iron_axe", {
     "minecraft:custom_name": txt("Топор короля под горой", "gold"),
     "minecraft:lore": lore("Рукоять стёрта ладонями многих поколений.", "Лезвие так и не затупилось."),
@@ -238,6 +265,8 @@ def main():
     for fid, t in FINDS.items():
         write(f"tldb/loot_table/finds/{fid}.json", t)
     write("tldb/tags/worldgen/structure/on_gate_maps.json", {"values": ["minecraft:ancient_city"]})
+    write("tldb/trim_pattern/ithil.json", TRIM_PATTERN)
+    write("tldb/trim_material/ithil.json", TRIM_MATERIAL)
     for mid, (find, conds) in MODIFIERS.items():
         write(f"tldb/loot_modifiers/{mid}.json", {"type": "neoforge:add_table", "conditions": conds, "table": f"tldb:finds/{find}"})
     write("neoforge/loot_modifiers/global_loot_modifiers.json",

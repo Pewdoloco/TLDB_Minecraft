@@ -31,7 +31,7 @@ public abstract class DeepAppleLootMixin {
                                        CallbackInfoReturnable<ObjectArrayList<ItemStack>> cir) {
         ObjectArrayList<ItemStack> out = cir.getReturnValue();
         if (out == null || out.isEmpty()) return;
-        pewdoloco.tldb.UniqueLoot.filter(out, ctx.getLevel().getServer());
+        pewdoloco.tldb.UniqueLoot.filter(out, ctx.getLevel().getServer(), ctx.getParamOrNull(LootContextParams.THIS_ENTITY));
         Vec3 at = ctx.getParamOrNull(LootContextParams.ORIGIN);
         boolean deep = at != null && ctx.getLevel().dimension() == Level.OVERWORLD && at.y <= MAX_Y;
         boolean kept = false;

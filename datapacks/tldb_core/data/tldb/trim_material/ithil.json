@@ -1,0 +1,9 @@
+{
+  "asset_name": "tldb_ithil",
+  "description": {
+    "text": "Лунное серебро",
+    "color": "#C4CCF2"
+  },
+  "ingredient": "minecraft:barrier",
+  "item_model_index": 0.05
+}

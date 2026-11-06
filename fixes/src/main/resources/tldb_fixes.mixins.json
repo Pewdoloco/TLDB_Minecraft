@@ -16,6 +16,7 @@
     "BlockItemPlaceMixin",
     "SoundAttractBreakerMixin",
     "SoundAttractNoiseFilterMixin",
+    "SoundAttractMithrilMixin",
     "CaveDwellerWatchMixin",
     "CaveDwellerSpawnGuardMixin",
     "CaveDwellerSpawnReportMixin",

@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_helmet",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Шлем лунного серебра\", \"italic\": false, \"color\": \"#C4CCF2\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Бледна, как луна сквозь туман.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Её ковали в пару иной кольчуге —\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"порознь они не молчат так, как вместе.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:max_damage": 1600,
+                "minecraft:attribute_modifiers": {
+                  "modifiers": [
+                    {
+                      "type": "minecraft:generic.armor",
+                      "id": "tldb:mithril_head_armor",
+                      "amount": 3,
+                      "operation": "add_value",
+                      "slot": "head"
+                    },
+                    {
+                      "type": "minecraft:generic.armor_toughness",
+                      "id": "tldb:mithril_head_toughness",
+                      "amount": 2,
+                      "operation": "add_value",
+                      "slot": "head"
+                    }
+                  ],
+                  "show_in_tooltip": true
+                },
+                "minecraft:trim": {
+                  "pattern": "tldb:ithil",
+                  "material": "tldb:ithil",
+                  "show_in_tooltip": false
+                },
+                "minecraft:custom_model_data": 1,
+                "minecraft:custom_data": {
+                  "tldb_unique": "ithil_helmet"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

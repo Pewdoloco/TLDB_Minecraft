@@ -17,15 +17,20 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
  * Сбросить для проверки: /scoreboard players reset * tldb.unique.
  * Утеряна (сгорела, упала в пустоту, исчезла на земле, сломалась) — отметка снимается, и вещь снова может выпасть
  * в любом ещё не открытом сундуке или неразбитых останках.
+ * <p>Личные ({@link #PERSONAL}, сейчас — свёрток лембаса): по одной на каждого игрока. Выпадают тому, кто открыл
+ * сундук/разбил останки, если у него своей ещё нет; отметка — «id@uuid», в предмет пишется хозяин (tldb_owner).
+ * Вещь не привязана: её можно отдать, но хозяин найдёт новую, только если эта утеряна.
  */
 public final class UniqueLoot {
     public static final String KEY = "tldb_unique";
     private static final String OBJECTIVE = "tldb.unique";
+    public static final String OWNER = "tldb_owner";
+    private static final java.util.Set<String> PERSONAL = java.util.Set.of(LembasBag.ID);
 
     private UniqueLoot() {}
 
     /** Из CommonHooks.modifyLoot: уже выпавшие уникальные — убрать, новые — отметить. */
-    public static void filter(ObjectArrayList<ItemStack> loot, MinecraftServer server) {
+    public static void filter(ObjectArrayList<ItemStack> loot, MinecraftServer server, net.minecraft.world.entity.Entity opener) {
         if (server == null) return;
         for (int i = loot.size() - 1; i >= 0; i--) {
             ItemStack s = loot.get(i);
@@ -33,15 +38,31 @@ public final class UniqueLoot {
             if (data == null || !data.contains(KEY)) continue;
             String id = data.copyTag().getString(KEY);
             if (id.isEmpty()) continue;
+            boolean personal = PERSONAL.contains(id);
+            if (personal && !(opener instanceof net.minecraft.world.entity.player.Player)) {
+                loot.remove(i); // личная — только игроку
+                continue;
+            }
+            String key = personal ? id + "@" + opener.getUUID() : id;
             Scoreboard sb = server.getScoreboard();
             Objective obj = objective(sb);
-            ScoreHolder holder = ScoreHolder.forNameOnly(id);
+            ScoreHolder holder = ScoreHolder.forNameOnly(key);
             var info = sb.getPlayerScoreInfo(holder, obj);
             if (info != null && info.value() > 0) {
                 loot.remove(i);
             } else {
+                if (personal) {
+                    int others = 0; // сколько игроков уже нашли свою — чтобы у второго был другой вид
+                    for (ScoreHolder h : sb.getTrackedPlayers()) {
+                        var hi = sb.getPlayerScoreInfo(h, obj);
+                        if (h.getScoreboardName().startsWith(id + "@") && hi != null && hi.value() > 0) others++;
+                    }
+                    CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, s,
+                            t -> t.putString(OWNER, opener.getUUID().toString()));
+                    if (LembasBag.ID.equals(id)) LembasBag.dress(s, (int) Math.floorMod(server.overworld().getSeed(), 97L) + others);
+                }
                 sb.getOrCreatePlayerScore(holder, obj).set(1);
-                com.mojang.logging.LogUtils.getLogger().info("[tldb] уникальная находка выпала: {}", id);
+                com.mojang.logging.LogUtils.getLogger().info("[tldb] уникальная находка выпала: {}", key);
             }
         }
     }
@@ -55,7 +76,15 @@ public final class UniqueLoot {
         return id.isEmpty() ? null : id;
     }
 
-    /** Вещь утеряна — снова может выпасть. */
+    /** Ключ отметки: id, для личных — id@хозяин. null — не уникальная. */
+    public static String keyOf(ItemStack s) {
+        String id = idOf(s);
+        if (id == null || !PERSONAL.contains(id)) return id;
+        String owner = s.get(DataComponents.CUSTOM_DATA).copyTag().getString(OWNER);
+        return owner.isEmpty() ? id : id + "@" + owner;
+    }
+
+    /** Вещь утеряна — снова может выпасть (key — из {@link #keyOf}). */
     public static void release(String id, MinecraftServer server) {
         if (id == null || server == null) return;
         Scoreboard sb = server.getScoreboard();
