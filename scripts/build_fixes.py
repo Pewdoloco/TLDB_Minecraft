@@ -57,6 +57,11 @@ def main():
             (tmp / "mixinextras.jar").write_bytes(z.read(name))
         # + jar модов сборки: миксины обращаются к классам Cave Dweller, Attract to Sound и т. п.
         cp = [str(p) for p in libs.rglob("*.jar")] + [str(tmp / "mixinextras.jar")] + [str(p) for p in (ROOT / "mods").glob("*.jar")]
+        # Клиентские классы (миксины в списке "client", например ItemRenderer) — из клиентского jar NeoForge CurseForge,
+        # в конце пути: общие классы берутся из серверных библиотек.
+        client_libs = Path(PACK["paths"].get("client_libraries", "D:/Games/curseforge/Install/libraries")) / "net" / "neoforged" / "neoforge"
+        cp += [str(p) for p in client_libs.rglob(f"neoforge-{neo.name.split('-')[1]}-client.jar")]
+        cp += [str(p) for p in (client_libs.parent.parent / "minecraft" / "client").rglob("client-1.21.1-*-srg.jar")]
         cp_file = tmp / "cp.txt"
         cp_file.write_text("-cp\n\"" + ";".join(cp).replace("\\", "/") + "\"\n", encoding="utf-8")
         for project in (sys.argv[1:] or PROJECTS):

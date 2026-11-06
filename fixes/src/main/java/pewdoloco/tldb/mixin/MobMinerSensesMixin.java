@@ -86,6 +86,7 @@ public abstract class MobMinerSensesMixin implements MinerFlag {
                 .getCompound("enhancedai").getCompound("miner_mobs");
         if (!d.getBoolean("miner")) return;
         goalSelector.addGoal(1, new insane96mcp.enhancedai.module.mobs.miner.MineTowardsTargetGoal(self));
+        pewdoloco.tldb.MinerTool.ensurePickaxe(self); // шахтёры, сохранённые до 1.30.1 без кирки
     }
 
     @Override
