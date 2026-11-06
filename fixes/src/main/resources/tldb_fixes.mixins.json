@@ -53,6 +53,7 @@
     "defaultRequire": 1
   },
   "client": [
-    "client.SpyglassGuiModelMixin"
+    "client.SpyglassGuiModelMixin",
+    "client.DeepEarHushMixin"
   ]
 }

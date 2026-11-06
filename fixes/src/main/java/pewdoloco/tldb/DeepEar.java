@@ -20,8 +20,9 @@ import java.util.WeakHashMap;
  * В руке (любой): удары кирки копающего шахтёра (цель Enhanced AI «копать к цели», в том числе Cave Dweller) в 6–32
  * блоках слышны владельцу сквозь камень — звук удара по тому самому блоку, с направлением, тише издалека.
  * Звук шлёт сервер только владельцу; ближе 6 блоков шахтёра и так слышно. Вдобавок (в шуме звук теряется):
- * Ухо светится, пока слышит (custom_model_data 2, гаснет через 1,5 с после последнего удара), и от блока к владельцу
- * летит вибрация, как у скалк-сенсора, — видно направление.
+ * Ухо светится, пока слышит (custom_model_data 2, гаснет через 1,5 с после последнего удара), а из ближней к тебе
+ * стены в сторону копающего сыплется пыль — видно направление.
+ * Удары идут в канал «Голос»: в основной руке Ухо приглушает всё остальное (клиент, client.DeepEarHushMixin).
  * Проверка (dev): /function tldb_testkit:ear_test — шахтёр в 12 блоках копает к тебе; удары — в строку над хотбаром.
  */
 public final class DeepEar {
@@ -45,6 +46,21 @@ public final class DeepEar {
 
     private DeepEar() {}
 
+    /** Пыль сыплется из ближней к владельцу стены на линии к копающему (видна только ему). */
+    private static void dust(ServerLevel level, ServerPlayer p, BlockPos block) {
+        net.minecraft.world.phys.Vec3 eye = p.getEyePosition();
+        net.minecraft.world.phys.Vec3 to = net.minecraft.world.phys.Vec3.atCenterOf(block);
+        net.minecraft.world.phys.Vec3 dir = to.subtract(eye).normalize();
+        net.minecraft.world.phys.Vec3 end = eye.add(dir.scale(Math.min(8, eye.distanceTo(to))));
+        var hit = level.clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
+        BlockState wall = level.getBlockState(hit.getBlockPos());
+        net.minecraft.world.phys.Vec3 at = hit.getLocation().subtract(dir.scale(0.1));
+        level.sendParticles(p, new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.FALLING_DUST, wall),
+                true, at.x, at.y, at.z, 5, 0.25, 0.25, 0.25, 0);
+    }
+
     public static boolean is(ItemStack s) {
         return ID.equals(UniqueLoot.idOf(s));
     }
@@ -67,14 +83,11 @@ public final class DeepEar {
             double d = Math.sqrt(p.blockPosition().distSqr(block));
             if (d < MIN || d > MAX) continue;
             // Громкость 2.0 — звук слышен до 32 блоков, затихая с расстоянием; тон ниже — глухо, «сквозь камень».
-            p.connection.send(new ClientboundSoundPacket(Holder.direct(state.getSoundType().getHitSound()), SoundSource.BLOCKS,
+            p.connection.send(new ClientboundSoundPacket(Holder.direct(state.getSoundType().getHitSound()), SoundSource.VOICE,
                     block.getX() + 0.5, block.getY() + 0.5, block.getZ() + 0.5, 2.0F, 0.6F, level.random.nextLong()));
             HEARD.put(p.getUUID(), now + 30);
             for (InteractionHand h : InteractionHand.values()) if (is(p.getItemInHand(h))) updateLook(p, p.getItemInHand(h), now);
-            // Вибрация от блока к владельцу (видна только ему), долетает за ~1 с.
-            level.sendParticles(p, new net.minecraft.core.particles.VibrationParticleOption(
-                            new net.minecraft.world.level.gameevent.EntityPositionSource(p, p.getEyeHeight()), 20),
-                    true, block.getX() + 0.5, block.getY() + 0.5, block.getZ() + 0.5, 1, 0, 0, 0, 0);
+            dust(level, p, block);
             if (p.getTags().contains(DEBUG_TAG))
                 p.displayClientMessage(Component.literal("[отладка] ухо: удар кирки в " + (int) d + " бл. ("
                         + state.getBlock().getName().getString() + ")").withStyle(net.minecraft.ChatFormatting.GOLD), true);
