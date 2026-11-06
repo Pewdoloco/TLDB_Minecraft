@@ -467,6 +467,12 @@
         "custom_model_data": 1
       },
       "model": "tldb:item/deep_ear_in_hand"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "tldb:item/deep_ear_active_in_hand"
     }
   ]
 }

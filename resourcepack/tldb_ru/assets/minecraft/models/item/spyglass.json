@@ -9,6 +9,12 @@
         "custom_model_data": 1
       },
       "model": "tldb:item/deep_ear"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "tldb:item/deep_ear_active"
     }
   ]
 }

@@ -150,20 +150,25 @@ def spyglass_models(z, three_d):
     (он выше ванили в списке паков, и наш файл её заменяет), иначе — ванильную."""
     import json as _json
     icon = _json.loads(z.read("assets/minecraft/models/item/spyglass.json"))
-    icon["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/deep_ear"}]
+    icon["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/deep_ear"},
+                         {"predicate": {"custom_model_data": 2}, "model": "tldb:item/deep_ear_active"}]
     hand = _json.loads(z.read("assets/minecraft/models/item/spyglass_in_hand.json"))
     if os.path.exists(three_d):
         tz = zipfile.ZipFile(three_d)
         n = "assets/minecraft/models/item/spyglass_in_hand.json"
         if n in tz.namelist():
             hand = _json.loads(tz.read(n))
-    hand["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/deep_ear_in_hand"}]
+    hand["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/deep_ear_in_hand"},
+                         {"predicate": {"custom_model_data": 2}, "model": "tldb:item/deep_ear_active_in_hand"}]
     out = {
         "minecraft/models/item/spyglass.json": icon,
         "minecraft/models/item/spyglass_in_hand.json": hand,
         "tldb/models/item/deep_ear.json": {"parent": "minecraft:item/generated", "textures": {"layer0": "tldb:item/deep_ear"}},
         "tldb/models/item/deep_ear_in_hand.json": {"parent": "minecraft:item/spyglass_in_hand",
                                                     "textures": {"spyglass": "tldb:item/deep_ear_model"}},
+        "tldb/models/item/deep_ear_active.json": {"parent": "minecraft:item/generated", "textures": {"layer0": "tldb:item/deep_ear_active"}},
+        "tldb/models/item/deep_ear_active_in_hand.json": {"parent": "minecraft:item/spyglass_in_hand",
+                                                           "textures": {"spyglass": "tldb:item/deep_ear_model_active"}},
     }
     for rel, obj in out.items():
         q = os.path.join(MODELS, rel)
@@ -171,8 +176,9 @@ def spyglass_models(z, three_d):
         open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def deep_ear(src):
-    """Медь → потемневшая бронза с зелёной патиной; аметист (линза) → тёмное железо."""
+def deep_ear(src, active=False):
+    """Медь → потемневшая бронза с зелёной патиной; линза → тёмное горло. active — «слышит»: патина светится
+    бледно-зелёным, в горле — светлая искра."""
     im = src.copy()
     for y in range(im.height):
         for x in range(im.width):
@@ -182,9 +188,12 @@ def deep_ear(src):
             lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
             if (b > g and r > g) or (b > r and g > r):  # линза (бирюзовое стекло) → тёмное горло рожка
                 c = (int(40 + 70 * lum), int(42 + 70 * lum), int(48 + 74 * lum))
+                if active and lum > 0.7:
+                    c = (200, 255, 225)
             elif r > b + 30:  # медь
                 patina = (x * 7 + y * 13) % 5 == 0
-                c = (int(60 + 80 * lum), int(95 + 90 * lum), int(80 + 70 * lum)) if patina else \
+                c = ((int(120 + 90 * lum), int(220 + 35 * lum), int(170 + 60 * lum)) if active else
+                     (int(60 + 80 * lum), int(95 + 90 * lum), int(80 + 70 * lum))) if patina else \
                     (int(90 + 120 * lum), int(70 + 85 * lum), int(40 + 45 * lum))
             else:
                 c = (r, g, b)
@@ -207,6 +216,7 @@ def main(jar):
     mountain_heart(sea, False, True).save(os.path.join(OUT, "mountain_heart_tired.png"))
     mountain_heart(sea, True, True).save(os.path.join(OUT, "mountain_heart_awake_tired.png"))
     deep_ear(load(z, "spyglass")).save(os.path.join(OUT, "deep_ear.png"))
+    deep_ear(load(z, "spyglass"), True).save(os.path.join(OUT, "deep_ear_active.png"))
     model_src = load(z, "spyglass_model")
     three_d = os.path.join(ROOT_PACKS, "3D Default 1.20+ v1.16.0.zip")
     if os.path.exists(three_d):
@@ -214,6 +224,7 @@ def main(jar):
         if "assets/minecraft/textures/item/spyglass_model.png" in tz.namelist():
             model_src = Image.open(io.BytesIO(tz.read("assets/minecraft/textures/item/spyglass_model.png"))).convert("RGBA")
     deep_ear(model_src).save(os.path.join(OUT, "deep_ear_model.png"))
+    deep_ear(model_src, True).save(os.path.join(OUT, "deep_ear_model_active.png"))
     spyglass_models(z, three_d)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
