@@ -10,8 +10,8 @@
   и раскалённое, как угли (у хозяина последнее сердце); *_tired — то же, когда гора устала (недавно спасала);
 - deep_ear.png / deep_ear_model.png — «Ухо глубин»: подзорная труба → старая бронза с патиной, линза — тёмное железо
   (иконка и текстура объёмной модели в руке; модель в руке — из «3D Default», если он есть);
-- lembas_bag.png / lembas_bag_empty.png — «Эльфийская сума»: мешочек (bundle) в серо-зелёном сукне с серебряной
-  застёжкой-листом; полная и пустая;
+- lembas_bag.png / lembas_bag_empty.png — «Эльфийская сума»: свёрток лембаса в зелёных листьях, перевязанный
+  бечёвкой; пустая — развёрнутый лист и развязанная бечёвка (нарисованы по клеткам);
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -178,20 +178,56 @@ def spyglass_models(z, three_d):
         open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def lembas_bag(src):
-    """Кожа мешочка → серо-зелёное эльфийское сукно; шнурок — серебро."""
-    im = src.copy()
-    for y in range(im.height):
-        for x in range(im.width):
-            r, g, b, a = im.getpixel((x, y))
-            if not a:
-                continue
-            lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
-            if r > g + 25 and r > b + 25:  # кожа
-                c = (int(55 + 95 * lum), int(75 + 105 * lum), int(55 + 80 * lum))
-            else:  # шнурок и тени
-                c = (int(90 + 140 * lum), int(95 + 140 * lum), int(105 + 140 * lum))
-            im.putpixel((x, y), c + (a,))
+# «Эльфийская сума» — свёрток лембаса: лепёшки в зелёных листьях, крест-накрест бечёвка (рисунок 16×16, по клеткам).
+LEMBAS_FULL = [
+    "................",
+    ".......tT.......",
+    "......t..t......",
+    "..oooooTtooooo..",
+    ".oLLLLLtTLLLLLo.",
+    ".oMMMMMtTMMMMMo.",
+    ".oCcMMMtTMMMcCo.",
+    ".oCcDDDtTDDDcCo.",
+    ".ottttttTttttto.",
+    ".oLLLLLtTLLLLLo.",
+    ".oMMMMMtTMMMMMo.",
+    ".oCcMMMtTMMMcCo.",
+    ".oCcDDDtTDDDcCo.",
+    ".oDDDDDtTDDDDDo.",
+    "..oooooooooooo..",
+    "................",
+]
+LEMBAS_EMPTY = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "...ooooooooo....",
+    "..oLLLLLLLLLo...",
+    ".oLMMMMMMMMMLo..",
+    ".oMMMMDMMMMMMo..",
+    ".oDDDDDDDDDDDo..",
+    "..ooooooooooo.t.",
+    "............tt..",
+    "..........tt....",
+    "................",
+]
+LEMBAS_COLORS = {
+    "o": (28, 58, 24), "L": (118, 192, 82), "M": (74, 150, 56), "D": (46, 108, 38),
+    "C": (214, 166, 104), "c": (168, 120, 70), "t": (206, 190, 146), "T": (150, 134, 96),
+}
+
+
+def lembas_bag(rows):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        assert len(row) == 16, (y, row)
+        for x, ch in enumerate(row):
+            if ch in LEMBAS_COLORS:
+                im.putpixel((x, y), LEMBAS_COLORS[ch] + (255,))
     return im
 
 
@@ -259,8 +295,8 @@ def main(jar):
     deep_ear(model_src).save(os.path.join(OUT, "deep_ear_model.png"))
     deep_ear(model_src, True).save(os.path.join(OUT, "deep_ear_model_active.png"))
     spyglass_models(z, three_d)
-    lembas_bag(load(z, "bundle_filled")).save(os.path.join(OUT, "lembas_bag.png"))
-    lembas_bag(load(z, "bundle")).save(os.path.join(OUT, "lembas_bag_empty.png"))
+    lembas_bag(LEMBAS_FULL).save(os.path.join(OUT, "lembas_bag.png"))
+    lembas_bag(LEMBAS_EMPTY).save(os.path.join(OUT, "lembas_bag_empty.png"))
     leather_models(z)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
