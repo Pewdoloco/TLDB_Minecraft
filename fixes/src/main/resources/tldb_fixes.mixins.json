@@ -45,7 +45,9 @@
     "MountainHeartDeathMixin",
     "MountainHeartPickupMixin",
     "HeartBlastProofMixin",
-    "DeepEarMinerMixin"
+    "DeepEarMinerMixin",
+    "DeepEarNoZoomMixin",
+    "MinerDepthChanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

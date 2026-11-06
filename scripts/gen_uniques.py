@@ -120,6 +120,7 @@ UNIQUE["deep_ear"] = item_table("minecraft:spyglass", {
     "minecraft:custom_name": txt("Ухо глубин", "gold"),
     "minecraft:lore": lore("Медь помнит голоса камня.", "Приложи — и камень расскажет, кто в нём роет."),
     "minecraft:rarity": "epic",
+    "minecraft:custom_model_data": 1,
     "minecraft:custom_data": {"tldb_unique": "deep_ear"},
 })
 

@@ -8,6 +8,8 @@
 - guard_horn_pale.png / guard_horn_red.png — рог стража: бледный (протрубил недавно) и красный (следующий раз — ярость);
 - mountain_heart.png / mountain_heart_awake.png — сердце горы: тёплый тёмный камень с янтарной жилкой (спит)
   и раскалённое, как угли (у хозяина последнее сердце); *_tired — то же, когда гора устала (недавно спасала);
+- deep_ear.png / deep_ear_model.png — «Ухо глубин»: подзорная труба → старая бронза с патиной, линза — тёмное железо
+  (иконка и текстура объёмной модели в руке; модель в руке — из «3D Default», если он есть);
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -139,6 +141,57 @@ def mountain_heart(src, awake, tired=False):
     return im
 
 
+ROOT_PACKS = r"D:\Games\curseforge\Instances\The Long Dark Below\resourcepacks"
+MODELS = os.path.join(ROOT, "resourcepack", "tldb_ru", "assets")
+
+
+def spyglass_models(z, three_d):
+    """Подзорная труба: custom_model_data 1 → «Ухо глубин» (иконка и модель в руке). Модель в руке берём из «3D Default»
+    (он выше ванили в списке паков, и наш файл её заменяет), иначе — ванильную."""
+    import json as _json
+    icon = _json.loads(z.read("assets/minecraft/models/item/spyglass.json"))
+    icon["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/deep_ear"}]
+    hand = _json.loads(z.read("assets/minecraft/models/item/spyglass_in_hand.json"))
+    if os.path.exists(three_d):
+        tz = zipfile.ZipFile(three_d)
+        n = "assets/minecraft/models/item/spyglass_in_hand.json"
+        if n in tz.namelist():
+            hand = _json.loads(tz.read(n))
+    hand["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/deep_ear_in_hand"}]
+    out = {
+        "minecraft/models/item/spyglass.json": icon,
+        "minecraft/models/item/spyglass_in_hand.json": hand,
+        "tldb/models/item/deep_ear.json": {"parent": "minecraft:item/generated", "textures": {"layer0": "tldb:item/deep_ear"}},
+        "tldb/models/item/deep_ear_in_hand.json": {"parent": "minecraft:item/spyglass_in_hand",
+                                                    "textures": {"spyglass": "tldb:item/deep_ear_model"}},
+    }
+    for rel, obj in out.items():
+        q = os.path.join(MODELS, rel)
+        os.makedirs(os.path.dirname(q), exist_ok=True)
+        open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+
+def deep_ear(src):
+    """Медь → потемневшая бронза с зелёной патиной; аметист (линза) → тёмное железо."""
+    im = src.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
+            if (b > g and r > g) or (b > r and g > r):  # линза (бирюзовое стекло) → тёмное горло рожка
+                c = (int(40 + 70 * lum), int(42 + 70 * lum), int(48 + 74 * lum))
+            elif r > b + 30:  # медь
+                patina = (x * 7 + y * 13) % 5 == 0
+                c = (int(60 + 80 * lum), int(95 + 90 * lum), int(80 + 70 * lum)) if patina else \
+                    (int(90 + 120 * lum), int(70 + 85 * lum), int(40 + 45 * lum))
+            else:
+                c = (r, g, b)
+            im.putpixel((x, y), c + (a,))
+    return im
+
+
 def main(jar):
     z = zipfile.ZipFile(jar)
     os.makedirs(OUT, exist_ok=True)
@@ -153,6 +206,15 @@ def main(jar):
     mountain_heart(sea, True).save(os.path.join(OUT, "mountain_heart_awake.png"))
     mountain_heart(sea, False, True).save(os.path.join(OUT, "mountain_heart_tired.png"))
     mountain_heart(sea, True, True).save(os.path.join(OUT, "mountain_heart_awake_tired.png"))
+    deep_ear(load(z, "spyglass")).save(os.path.join(OUT, "deep_ear.png"))
+    model_src = load(z, "spyglass_model")
+    three_d = os.path.join(ROOT_PACKS, "3D Default 1.20+ v1.16.0.zip")
+    if os.path.exists(three_d):
+        tz = zipfile.ZipFile(three_d)
+        if "assets/minecraft/textures/item/spyglass_model.png" in tz.namelist():
+            model_src = Image.open(io.BytesIO(tz.read("assets/minecraft/textures/item/spyglass_model.png"))).convert("RGBA")
+    deep_ear(model_src).save(os.path.join(OUT, "deep_ear_model.png"))
+    spyglass_models(z, three_d)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))

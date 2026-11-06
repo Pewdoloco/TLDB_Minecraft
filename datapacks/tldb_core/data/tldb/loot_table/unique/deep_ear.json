@@ -17,6 +17,7 @@
                   "{\"text\": \"Приложи — и камень расскажет, кто в нём роет.\", \"italic\": true, \"color\": \"gray\"}"
                 ],
                 "minecraft:rarity": "epic",
+                "minecraft:custom_model_data": 1,
                 "minecraft:custom_data": {
                   "tldb_unique": "deep_ear"
                 }

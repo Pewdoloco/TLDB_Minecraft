@@ -33,7 +33,7 @@ public final class DwellerBlade {
                 String id = UniqueLoot.idOf(s);
                 if (ID.equals(id)) blade = s;
                 else if (GuardHorn.ID.equals(id)) GuardHorn.updateLook(p, s, t);
-                else if (Phial.ID.equals(id) && s.get(DataComponents.CUSTOM_MODEL_DATA) == null)
+                else if ((Phial.ID.equals(id) || DeepEar.ID.equals(id)) && s.get(DataComponents.CUSTOM_MODEL_DATA) == null)
                     s.set(DataComponents.CUSTOM_MODEL_DATA, IDLE);
             }
             // Рог в открытом сундуке/бочке — показывает готовность того, кто смотрит.
