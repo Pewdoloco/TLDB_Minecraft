@@ -27,6 +27,7 @@ public final class DwellerBlade {
         if (t % 10 != 3) return;
         for (ServerPlayer p : level.players()) {
             MithrilSet.tick(p);
+            LembasBag.debugFood(p);
             Inventory inv = p.getInventory();
             ItemStack blade = null;
             for (int i = 0; i < inv.getContainerSize(); i++) {

@@ -91,6 +91,23 @@ public final class LembasBag {
         }
     }
 
+    /**
+     * Проверка (dev, tldb_testkit:hunger): счёт tldb.dbg_food игрока ≥ 0 — поставить такую сытость (0–20) и обнулить
+     * насыщение, затем счёт сбрасывается. Так видно, сколько свёрток добавит сытости и насыщения (AppleSkin на шкале).
+     */
+    public static void debugFood(net.minecraft.server.level.ServerPlayer p) {
+        var sb = p.getScoreboard();
+        var obj = sb.getObjective("tldb.dbg_food");
+        if (obj == null) return;
+        var info = sb.getPlayerScoreInfo(p, obj);
+        if (info == null) return;
+        int v = Math.max(0, Math.min(20, info.value()));
+        sb.resetSinglePlayerScore(p, obj);
+        p.getFoodData().setFoodLevel(v);
+        p.getFoodData().setSaturation(0);
+        p.displayClientMessage(Component.literal("Сытость " + v + " из 20, насыщение 0"), true);
+    }
+
     private static boolean spoiled(ItemStack bag) {
         CustomData d = bag.get(DataComponents.CUSTOM_DATA);
         return d != null && d.copyTag().getBoolean("tldb_spoiled");
