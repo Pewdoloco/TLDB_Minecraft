@@ -76,12 +76,12 @@ public final class LembasBag {
     }
 
     /**
-     * Свёрток выглядит для игры как еда на «один приём»: сытость = запас (не больше полной шкалы), насыщение — как при
-     * еде из свёртка. Так подсказка (AppleSkin) и предпросмотр на шкале голода показывают, что он даст. Пустой — не еда.
-     * Само поедание — наше (ПКМ, сразу), ванильное «есть» не начинается.
+     * Свёрток выглядит для игры как еда: сытость = весь запас (полный — {@value #CAP}, две шкалы), насыщение — как при
+     * еде из свёртка. Так подсказка (AppleSkin) показывает, сколько осталось, а полоска — насколько он полон.
+     * Пустой — не еда. Само поедание — наше (ПКМ, сразу, не больше, чем не хватает до полной шкалы).
      */
     public static void syncFood(ItemStack bag) {
-        int n = Math.min(stored(bag), 20);
+        int n = stored(bag);
         FoodProperties want = n <= 0 ? null : new FoodProperties(n, n * SATURATION * 2.0F, false, 1.6F, java.util.Optional.empty(), java.util.List.of());
         FoodProperties cur = bag.get(DataComponents.FOOD);
         if (want == null) {
