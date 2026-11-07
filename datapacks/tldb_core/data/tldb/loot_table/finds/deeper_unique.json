@@ -11,6 +11,10 @@
         {
           "type": "minecraft:loot_table",
           "value": "tldb:unique/phial"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/bard_bow"
         }
       ]
     }

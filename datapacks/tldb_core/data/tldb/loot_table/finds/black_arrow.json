@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Чёрная стрела\", \"italic\": false, \"color\": \"#8C8C99\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Она не подводила ни разу —\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"и почти всегда возвращалась.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "rare",
+                "minecraft:max_stack_size": 16,
+                "minecraft:custom_model_data": 1,
+                "minecraft:custom_data": {
+                  "tldb_black_arrow": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

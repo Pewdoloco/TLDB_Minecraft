@@ -14,6 +14,8 @@
   бечёвкой; пустая — развёрнутый лист и развязанная бечёвка (нарисованы по клеткам);
 - ithil_*.png — иконки кольчуги «лунного серебра»; надетая — отделка tldb:ithil (trims/models/armor/ithil*.png,
   палитра trims/color_palettes/ithil.png, атлас minecraft/atlases/armor_trims.json);
+- bard_bow*.png — «Лук Барда» (обычный и натянутый; *_ready — тёмная тетива: готов к чёрной стреле);
+  black_arrow.png — «Чёрная стрела»;
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -321,6 +323,71 @@ def ithil_armor(z):
             open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
+# «Лук Барда»: чёрный тис, бронзовая обмотка; тетива светлая жильная, а когда готов к чёрной стреле — тёмная.
+BARD_WOOD = {(73, 54, 21): (48, 30, 28), (137, 103, 39): (92, 58, 46), (104, 78, 30): (70, 44, 36), (40, 30, 11): (26, 16, 16)}
+BARD_GRIP = {(107, 107, 107): (138, 104, 52), (150, 150, 150): (196, 160, 84)}
+BOW_STRING = (68, 68, 68)
+
+
+def bard_bow(src, ready):
+    im = src.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            c = (r, g, b)
+            if c == BOW_STRING:
+                c = (24, 20, 28) if ready else (150, 142, 124)
+            else:
+                c = BARD_WOOD.get(c, BARD_GRIP.get(c, c))
+            im.putpixel((x, y), c + (a,))
+    return im
+
+
+def black_arrow(src):
+    """Наконечник — тёмное железо, древко — чёрное, оперение — тёмно-серое."""
+    im = src.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = im.getpixel((x, y))
+            if not a:
+                continue
+            l = (r * 0.3 + g * 0.59 + b * 0.11) / 255.0
+            if r == g == b:
+                c = (int(28 + 70 * l), int(28 + 70 * l), int(34 + 80 * l)) if x >= 9 else                     (int(22 + 60 * l), int(22 + 60 * l), int(26 + 66 * l))
+            else:
+                c = (int(14 + 40 * l), int(11 + 32 * l), int(11 + 30 * l))
+            im.putpixel((x, y), c + (a,))
+    return im
+
+
+def bard_models(z):
+    import json as _json
+    out = {}
+    bow = _json.loads(z.read("assets/minecraft/models/item/bow.json"))
+    over = bow["overrides"]
+    states = [({}, ""), ({"pulling": 1}, "_pulling_0"), ({"pulling": 1, "pull": 0.65}, "_pulling_1"),
+              ({"pulling": 1, "pull": 0.9}, "_pulling_2")]
+    for cmd, suffix in ((1, ""), (2, "_ready")):
+        for pred, st in states:
+            name = f"bard_bow{st}{suffix}"
+            over.append({"predicate": {"custom_model_data": cmd, **pred}, "model": f"tldb:item/{name}"})
+            out[f"tldb/models/item/{name}.json"] = {"parent": "minecraft:item/bow", "textures": {"layer0": f"tldb:item/{name}"}}
+            src = load(z, "bow" + st)
+            bard_bow(src, cmd == 2).save(os.path.join(OUT, name + ".png"))
+    out["minecraft/models/item/bow.json"] = bow
+    arrow = _json.loads(z.read("assets/minecraft/models/item/arrow.json"))
+    arrow["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/black_arrow"}]
+    out["minecraft/models/item/arrow.json"] = arrow
+    out["tldb/models/item/black_arrow.json"] = {"parent": "minecraft:item/generated", "textures": {"layer0": "tldb:item/black_arrow"}}
+    black_arrow(load(z, "arrow")).save(os.path.join(OUT, "black_arrow.png"))
+    for rel, obj in out.items():
+        q = os.path.join(MODELS, rel)
+        os.makedirs(os.path.dirname(q), exist_ok=True)
+        open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+
 def deep_ear(src, active=False):
     """Медь → потемневшая бронза с зелёной патиной; линза → тёмное горло. active — «слышит»: патина светится
     бледно-зелёным, в горле — светлая искра."""
@@ -375,6 +442,7 @@ def main(jar):
     lembas_bag(LEMBAS_EMPTY).save(os.path.join(OUT, "lembas_bag_empty.png"))
     leather_models(z)
     ithil_armor(z)
+    bard_models(z)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))

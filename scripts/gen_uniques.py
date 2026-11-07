@@ -133,6 +133,29 @@ UNIQUE_DEEPER = {"dweller_blade": item_table("minecraft:iron_sword", {
         "minecraft:custom_data": {"tldb_unique": "phial"},
     })}
 
+# Лук Барда (BardBow в моде): один готов раз в 30 с выстрелить чёрной стрелой (урон ×2.5, сквозь щит).
+UNIQUE_DEEPER["bard_bow"] = item_table("minecraft:bow", {
+    "minecraft:custom_name": txt("Лук Барда", "gold"),
+    "minecraft:lore": lore("Чёрный тис с берегов Долгого озера.", "Тетива помнит одну-единственную стрелу."),
+    "minecraft:rarity": "epic",
+    "minecraft:max_damage": 1200,
+    "minecraft:custom_model_data": 1,
+    "minecraft:custom_data": {"tldb_unique": "bard_bow"},
+})
+
+# Чёрная стрела — не уникальная, только находка (1–2 шт.), глубже −32. Летит только из готового Лука Барда.
+BLACK_ARROW = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+    "type": "minecraft:item", "name": "minecraft:arrow",
+    "functions": [
+        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}},
+        {"function": "minecraft:set_components", "components": {
+            "minecraft:custom_name": txt("Чёрная стрела", "#8C8C99"),
+            "minecraft:lore": lore("Она не подводила ни разу —", "и почти всегда возвращалась."),
+            "minecraft:rarity": "rare",
+            "minecraft:max_stack_size": 16,
+            "minecraft:custom_model_data": 1,
+            "minecraft:custom_data": {"tldb_black_arrow": True}}}]}]}]}
+
 # Рог стража (GuardHorn в моде): мобы рядом в страхе 7 с, зато звук слышен на 100 блоков; перезарядка 60 с.
 UNIQUE["guard_horn"] = item_table("minecraft:goat_horn", {
     "minecraft:custom_name": txt("Рог стража", "gold"),
@@ -217,6 +240,7 @@ FINDS = {
     "deeper_unique": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
         {"type": "minecraft:loot_table", "value": f"tldb:unique/{uid}"} for uid in UNIQUE_DEEPER]}]},
     "gate_map": GATE_MAP,
+    "black_arrow": BLACK_ARROW,
     "chronicle": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": list(CHRONICLE.values())}]},
 }
 
@@ -249,6 +273,9 @@ MODIFIERS = {
     # Глубже −32: сундуки 3%, богатые останки 2%.
     "deeper_unique_chests": ("deeper_unique", [tables(*DEEP_CHESTS), below(-32), {"condition": "minecraft:random_chance", "chance": 0.03}]),
     "deeper_unique_corpses": ("deeper_unique", [tables(*RICH_CORPSES), below(-32), {"condition": "minecraft:random_chance", "chance": 0.02}]),
+    # Чёрная стрела: глубже −32, сундуки 5%, богатые останки 3%.
+    "black_arrow_chests": ("black_arrow", [tables(*DEEP_CHESTS), below(-32), {"condition": "minecraft:random_chance", "chance": 0.05}]),
+    "black_arrow_corpses": ("black_arrow", [tables(*RICH_CORPSES), below(-32), {"condition": "minecraft:random_chance", "chance": 0.03}]),
     # Карта к древнему городу: шахты и данжи 6%, останки исследователя 4% (Верхний мир, любая глубина).
     "gate_map_chests": ("gate_map", [tables(*MINE_CHESTS), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.06}]),
     "gate_map_corpses": ("gate_map", [tables("realmrpg_skeletons:blocks/explorer_skeleton"), OVERWORLD,

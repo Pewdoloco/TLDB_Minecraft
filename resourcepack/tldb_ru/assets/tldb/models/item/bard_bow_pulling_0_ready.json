@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "tldb:item/bard_bow_pulling_0_ready"
+  }
+}

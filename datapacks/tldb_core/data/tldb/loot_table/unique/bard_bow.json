@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Лук Барда\", \"italic\": false, \"color\": \"gold\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Чёрный тис с берегов Долгого озера.\", \"italic\": true, \"color\": \"gray\"}",
+                  "{\"text\": \"Тетива помнит одну-единственную стрелу.\", \"italic\": true, \"color\": \"gray\"}"
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:max_damage": 1200,
+                "minecraft:custom_model_data": 1,
+                "minecraft:custom_data": {
+                  "tldb_unique": "bard_bow"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

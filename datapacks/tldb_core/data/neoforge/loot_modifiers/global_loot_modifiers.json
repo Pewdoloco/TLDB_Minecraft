@@ -5,6 +5,8 @@
     "tldb:unique_corpses",
     "tldb:deeper_unique_chests",
     "tldb:deeper_unique_corpses",
+    "tldb:black_arrow_chests",
+    "tldb:black_arrow_corpses",
     "tldb:gate_map_chests",
     "tldb:gate_map_corpses",
     "tldb:chronicle_chests",
