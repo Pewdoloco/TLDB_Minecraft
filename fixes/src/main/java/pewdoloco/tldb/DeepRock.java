@@ -77,13 +77,31 @@ public final class DeepRock {
         return 1.0 - h * (1.0 - PICK_SURFACE);
     }
 
+    /** Глубинный сланец (сам, булыжный, руды в нём): всем кирками, кроме алмазной и кирки мастера, ещё ×SLATE. */
+    public static final double SLATE = 0.6;
+
+    public static boolean isSlate(BlockState s) {
+        return isRock(s) && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("deepslate");
+    }
+
+    /** Алмазная ступень (ваниль или инструмент мода со скоростью 8–9). */
+    private static boolean diamond(ItemStack tool) {
+        if (!(tool.getItem() instanceof TieredItem ti)) return false;
+        Tier t = ti.getTier();
+        if (t instanceof Tiers) return t == Tiers.DIAMOND;
+        return t.getSpeed() >= 8 && t.getSpeed() < 9;
+    }
+
     public static double factor(Player p, BlockState state, BlockPos pos) {
         int y = pos != null ? pos.getY() : p.getBlockY();
-        if (PICK.equals(UniqueLoot.idOf(p.getMainHandItem()))) return pickFactor(p, y, state);
+        ItemStack tool = p.getMainHandItem();
+        if (PICK.equals(UniqueLoot.idOf(tool))) return pickFactor(p, y, state);
         if (!isRock(state) || !overworld(p)) return 1.0;
-        double d = depth(y);
-        if (d <= 0) return 1.0;
-        return 1.0 - d * (1.0 - floor(p.getMainHandItem()));
+        boolean slate = isSlate(state) && !diamond(tool);
+        // В сланце незерит считается как железо.
+        double fl = slate ? Math.min(floor(tool), 0.7) : floor(tool);
+        double f = 1.0 - depth(y) * (1.0 - fl);
+        return slate ? f * SLATE : f;
     }
 
     /** Player.getDigSpeed RETURN: замедлить; на сервере — изредка смутная подсказка. */
@@ -125,7 +143,7 @@ public final class DeepRock {
         BlockState s = p.level().getBlockState(bh.getBlockPos());
         double f = factor(p, s, bh.getBlockPos());
         p.displayClientMessage(Component.literal(String.format(java.util.Locale.ROOT,
-                "Y %d | %s | порода: %s | скорость ×%.2f (на дне ×%.2f)", bh.getBlockPos().getY(),
-                s.getBlock().getName().getString(), isRock(s) ? "да" : "нет", f, floor(p.getMainHandItem()))), true);
+                "Y %d | %s | порода: %s%s | скорость ×%.2f (на дне ×%.2f)", bh.getBlockPos().getY(),
+                s.getBlock().getName().getString(), isRock(s) ? "да" : "нет", isSlate(s) ? " (сланец)" : "", f, floor(p.getMainHandItem()))), true);
     }
 }
