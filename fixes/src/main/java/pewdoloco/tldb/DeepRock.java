@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * «Глубже — крепче порода»: игрок копает камень, глубинную породу и руду медленнее ниже Y {@value #TOP}, линейно
  * до Y {@value #BOTTOM}. На дне множитель зависит от кирки: деревянная/каменная/золотая ×0.5, железная ×0.7,
- * алмазная ×0.85, незеритовая ×0.9. Мобов не трогает (только Player.getDigSpeed, DeepRockDigMixin).
+ * алмазная ×0.85, незеритовая ×0.7 (как железная, WorldTier). Мобов не трогает (только Player.getDigSpeed, DeepRockDigMixin).
  * <p>
  * «Кирка мастера глубин» (уникальная, tldb_unique:"depth_pick") — ниже Y TOP породу копает быстрее, до ×{@value #PICK_DEEP}
  * на дне, и разбитый ею камень звенит (DeepRockBreakMixin); выше Y TOP — медленнее по любому блоку, до
@@ -54,7 +54,7 @@ public final class DeepRock {
         if (PICK.equals(UniqueLoot.idOf(tool))) return PICK_DEEP;
         if (!(tool.getItem() instanceof TieredItem ti)) return 0.5;
         Tier t = ti.getTier();
-        if (t == Tiers.NETHERITE) return 0.9;
+        if (t == Tiers.NETHERITE) return 0.7; // вне Незера незерит как железо (WorldTier)
         if (t == Tiers.DIAMOND) return 0.85;
         if (t == Tiers.IRON) return 0.7;
         if (t instanceof Tiers) return 0.5; // дерево, камень, золото

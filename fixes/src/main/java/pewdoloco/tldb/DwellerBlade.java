@@ -24,6 +24,7 @@ public final class DwellerBlade {
     /** Из ServerLevel.tick. */
     public static void tick(ServerLevel level) {
         long t = level.getGameTime();
+        for (ServerPlayer p : level.players()) WorldTier.tick(p);
         if (t % 10 != 3) return;
         for (ServerPlayer p : level.players()) {
             MithrilSet.tick(p);

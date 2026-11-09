@@ -58,7 +58,8 @@
     "LembasBagMixin",
     "DeepRockDigMixin",
     "DeepRockBreakMixin",
-    "ImprovedMobsTrimMixin"
+    "ImprovedMobsTrimMixin",
+    "WorldTierTooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1
