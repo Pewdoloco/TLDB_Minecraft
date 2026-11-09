@@ -9,6 +9,8 @@
     "tldb:black_arrow_corpses",
     "tldb:gate_map_chests",
     "tldb:gate_map_corpses",
+    "tldb:codex_chests",
+    "tldb:codex_corpses",
     "tldb:chronicle_chests",
     "tldb:chronicle_corpses"
   ]

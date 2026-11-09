@@ -21,6 +21,8 @@
     "BardBowShotMixin",
     "BlackArrowMixin",
     "BlackArrowShieldMixin",
+    "EnchantCapTableMixin",
+    "EnchantCapAnvilMixin",
     "CaveDwellerWatchMixin",
     "CaveDwellerSpawnGuardMixin",
     "CaveDwellerSpawnReportMixin",
@@ -60,6 +62,7 @@
   },
   "client": [
     "client.SpyglassGuiModelMixin",
-    "client.DeepEarHushMixin"
+    "client.DeepEarHushMixin",
+    "client.EnchantCapAnvilScreenMixin"
   ]
 }

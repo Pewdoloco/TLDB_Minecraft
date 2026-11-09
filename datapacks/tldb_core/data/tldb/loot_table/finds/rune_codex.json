@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:codex/codex_weapons"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:codex/codex_armor"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:codex/codex_tools"
+        }
+      ]
+    }
+  ]
+}

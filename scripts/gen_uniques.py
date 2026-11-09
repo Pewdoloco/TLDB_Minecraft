@@ -233,6 +233,24 @@ for bid, (title, author, pages) in BOOKS.items():
                                                "resolved": True},
             "minecraft:lore": lore("Страницы в пятнах и копоти.")}}]}
 
+# --- «Свод рун» (не уникальные): три тома о зачарованиях, тексты — scripts/rune_codex.py ---
+def _load_codex():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rune_codex", os.path.join(os.path.dirname(os.path.abspath(__file__)), "rune_codex.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+_codex = _load_codex()
+CODEX = {}
+for cid, (title, entries) in _codex.VOLUMES.items():
+    CODEX[cid] = {"type": "minecraft:item", "name": "minecraft:written_book", "functions": [{
+        "function": "minecraft:set_components", "components": {
+            "minecraft:written_book_content": {"title": title, "author": "Хранитель рун", "generation": 3,
+                                               "pages": _codex.pages(entries), "resolved": True},
+            "minecraft:lore": lore("Переплёт истёрт, но руны на полях ещё читаются.")}}]}
+
 # --- Наборы находок ---
 FINDS = {
     "deep_unique": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
@@ -242,6 +260,8 @@ FINDS = {
     "gate_map": GATE_MAP,
     "black_arrow": BLACK_ARROW,
     "chronicle": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": list(CHRONICLE.values())}]},
+    "rune_codex": {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
+        {"type": "minecraft:loot_table", "value": f"tldb:codex/{cid}"} for cid in CODEX]}]},
 }
 
 # --- Куда подмешиваем ---
@@ -280,6 +300,9 @@ MODIFIERS = {
     "gate_map_chests": ("gate_map", [tables(*MINE_CHESTS), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.06}]),
     "gate_map_corpses": ("gate_map", [tables("realmrpg_skeletons:blocks/explorer_skeleton"), OVERWORLD,
                                       {"condition": "minecraft:random_chance", "chance": 0.04}]),
+    # «Свод рун»: шахты и данжи 5%, пещерные останки 2% (Верхний мир, любая глубина).
+    "codex_chests": ("rune_codex", [tables(*MINE_CHESTS), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.05}]),
+    "codex_corpses": ("rune_codex", [tables(*CAVE_CORPSES), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.02}]),
     # Летописи: шахты и данжи 8%, пещерные останки 4%.
     "chronicle_chests": ("chronicle", [tables(*MINE_CHESTS), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.08}]),
     "chronicle_corpses": ("chronicle", [tables(*CAVE_CORPSES), OVERWORLD, {"condition": "minecraft:random_chance", "chance": 0.04}]),
@@ -289,6 +312,8 @@ MODIFIERS = {
 def main():
     for uid, t in {**UNIQUE, **UNIQUE_DEEPER}.items():
         write(f"tldb/loot_table/unique/{uid}.json", t)
+    for cid, entry in CODEX.items():
+        write(f"tldb/loot_table/codex/{cid}.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [entry]}]})
     for fid, t in FINDS.items():
         write(f"tldb/loot_table/finds/{fid}.json", t)
     write("tldb/tags/worldgen/structure/on_gate_maps.json", {"values": ["minecraft:ancient_city"]})
