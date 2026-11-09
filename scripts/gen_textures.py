@@ -16,6 +16,7 @@
   палитра trims/color_palettes/ithil.png, атлас minecraft/atlases/armor_trims.json);
 - bard_bow*.png — «Лук Барда» (обычный и натянутый; *_ready — тёмная тетива: готов к чёрной стреле);
   black_arrow.png — «Чёрная стрела»;
+- depth_pick.png — «Кирка мастера глубин»: тёмная гномья сталь с золотыми бликами;
 - phial.png / phial_half.png / phial_empty.png — хрустальная склянка с серебряной крышкой: полная звёздного света,
   наполовину, пустая (по заряду).
 """
@@ -388,6 +389,30 @@ def bard_models(z):
         open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
+# Кирка мастера глубин: алмазная голова → тёмная гномья сталь, самые светлые блики — золото.
+DEPTH_PICK = {(8, 37, 32): (24, 24, 30), (14, 63, 54): (50, 50, 58), (39, 178, 154): (112, 114, 126),
+              (43, 199, 172): (146, 148, 160), (51, 235, 203): (224, 184, 96)}
+
+
+def depth_pick(z):
+    import json as _json
+    im = load(z, "diamond_pickaxe")
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = im.getpixel((x, y))
+            if a:
+                im.putpixel((x, y), DEPTH_PICK.get((r, g, b), (r, g, b)) + (a,))
+    im.save(os.path.join(OUT, "depth_pick.png"))
+    model = _json.loads(z.read("assets/minecraft/models/item/diamond_pickaxe.json"))
+    model["overrides"] = [{"predicate": {"custom_model_data": 1}, "model": "tldb:item/depth_pick"}]
+    out = {"minecraft/models/item/diamond_pickaxe.json": model,
+           "tldb/models/item/depth_pick.json": {"parent": "minecraft:item/handheld", "textures": {"layer0": "tldb:item/depth_pick"}}}
+    for rel, obj in out.items():
+        q = os.path.join(MODELS, rel)
+        os.makedirs(os.path.dirname(q), exist_ok=True)
+        open(q, "w", encoding="utf-8").write(_json.dumps(obj, indent=2, ensure_ascii=False) + chr(10))
+
+
 def deep_ear(src, active=False):
     """Медь → потемневшая бронза с зелёной патиной; линза → тёмное горло. active — «слышит»: патина светится
     бледно-зелёным, в горле — светлая искра."""
@@ -443,6 +468,7 @@ def main(jar):
     leather_models(z)
     ithil_armor(z)
     bard_models(z)
+    depth_pick(z)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))

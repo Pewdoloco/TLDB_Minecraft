@@ -15,6 +15,10 @@
         {
           "type": "minecraft:loot_table",
           "value": "tldb:unique/bard_bow"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "tldb:unique/depth_pick"
         }
       ]
     }

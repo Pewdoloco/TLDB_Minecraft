@@ -55,7 +55,9 @@
     "DeepEarMinerMixin",
     "DeepEarNoZoomMixin",
     "MinerDepthChanceMixin",
-    "LembasBagMixin"
+    "LembasBagMixin",
+    "DeepRockDigMixin",
+    "DeepRockBreakMixin"
   ],
   "injectors": {
     "defaultRequire": 1

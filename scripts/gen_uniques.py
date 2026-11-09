@@ -143,6 +143,17 @@ UNIQUE_DEEPER["bard_bow"] = item_table("minecraft:bow", {
     "minecraft:custom_data": {"tldb_unique": "bard_bow"},
 })
 
+# Кирка мастера глубин (DeepRock в моде): алмазная по силе, в глубине без штрафа «крепкой породы»; разбитый ею
+# камень там звенит.
+UNIQUE_DEEPER["depth_pick"] = item_table("minecraft:diamond_pickaxe", {
+    "minecraft:custom_name": txt("Кирка мастера глубин", "gold"),
+    "minecraft:lore": lore("Гномья работа, старше любой из здешних шахт.", "Камень у корней гор узнаёт её голос."),
+    "minecraft:rarity": "epic",
+    "minecraft:max_damage": 2500,
+    "minecraft:custom_model_data": 1,
+    "minecraft:custom_data": {"tldb_unique": "depth_pick"},
+})
+
 # Чёрная стрела — не уникальная, только находка (1–2 шт.), глубже −32. Летит только из готового Лука Барда.
 BLACK_ARROW = {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
     "type": "minecraft:item", "name": "minecraft:arrow",
