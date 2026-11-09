@@ -18,16 +18,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * «Глубже — крепче порода»: игрок копает камень, глубинную породу и руду медленнее ниже Y {@value #TOP}, линейно
  * до Y {@value #BOTTOM}. На дне множитель зависит от кирки: деревянная/каменная/золотая ×0.5, железная ×0.7,
- * алмазная ×0.85, незеритовая — без штрафа. Мобов не трогает (только Player.getDigSpeed, DeepRockDigMixin).
+ * алмазная ×0.85, незеритовая ×0.9. Мобов не трогает (только Player.getDigSpeed, DeepRockDigMixin).
  * <p>
- * «Кирка мастера глубин» (уникальная, tldb_unique:"depth_pick") — без штрафа; там, где порода крепка, под ней
- * разбитый камень звенит (DeepRockBreakMixin).
+ * «Кирка мастера глубин» (уникальная, tldb_unique:"depth_pick") — ниже Y 0 без штрафа, и там разбитый ею камень
+ * звенит (DeepRockBreakMixin); выше Y 0 — медленнее по любому блоку, вне Верхнего мира — сразу ×{@value #PICK_SURFACE}.
  */
 public final class DeepRock {
     public static final String PICK = "depth_pick";
@@ -36,7 +35,7 @@ public final class DeepRock {
     private static final TagKey<Block> COBBLE = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:cobblestones"));
     /** Подсказка «камень неподатлив» — не чаще раза в 10 минут на игрока. */
     private static final long HINT_GAP = 20L * 60 * 10;
-    private static final Map<UUID, Long> HINTED = new ConcurrentHashMap<>();
+    private static final Map<String, Long> HINTED = new ConcurrentHashMap<>();
 
     private DeepRock() {}
 
@@ -54,17 +53,33 @@ public final class DeepRock {
         if (PICK.equals(UniqueLoot.idOf(tool))) return 1.0;
         if (!(tool.getItem() instanceof TieredItem ti)) return 0.5;
         Tier t = ti.getTier();
-        if (t == Tiers.NETHERITE) return 1.0;
+        if (t == Tiers.NETHERITE) return 0.9;
         if (t == Tiers.DIAMOND) return 0.85;
         if (t == Tiers.IRON) return 0.7;
         if (t instanceof Tiers) return 0.5; // дерево, камень, золото
         float sp = t.getSpeed(); // инструменты модов — по скорости ступени
-        return sp >= 9 ? 1.0 : sp >= 8 ? 0.85 : sp >= 6 ? 0.7 : 0.5;
+        return sp >= 9 ? 0.9 : sp >= 8 ? 0.85 : sp >= 6 ? 0.7 : 0.5;
+    }
+
+    /** Кирка мастера вне глубин: над Y 0 медленнее (любой блок), линейно до ×{@value #PICK_SURFACE} на Y {@value #PICK_HIGH}; вне Верхнего мира — сразу. */
+    public static final double PICK_SURFACE = 0.4;
+    public static final int PICK_HIGH = 64;
+
+    private static boolean overworld(Player p) {
+        return p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD;
+    }
+
+    private static double pickFactor(Player p, int y) {
+        if (!overworld(p)) return PICK_SURFACE;
+        double h = Math.max(0.0, Math.min(1.0, (y - TOP) / (double) (PICK_HIGH - TOP)));
+        return 1.0 - h * (1.0 - PICK_SURFACE);
     }
 
     public static double factor(Player p, BlockState state, BlockPos pos) {
-        if (!isRock(state) || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) return 1.0;
-        double d = depth(pos != null ? pos.getY() : p.getBlockY());
+        int y = pos != null ? pos.getY() : p.getBlockY();
+        if (PICK.equals(UniqueLoot.idOf(p.getMainHandItem()))) return pickFactor(p, y);
+        if (!isRock(state) || !overworld(p)) return 1.0;
+        double d = depth(y);
         if (d <= 0) return 1.0;
         return 1.0 - d * (1.0 - floor(p.getMainHandItem()));
     }
@@ -75,10 +90,13 @@ public final class DeepRock {
         if (f >= 1.0) return speed;
         if (f <= 0.85 && p instanceof ServerPlayer sp) {
             long now = sp.level().getGameTime();
-            Long last = HINTED.get(sp.getUUID());
+            boolean pick = PICK.equals(UniqueLoot.idOf(sp.getMainHandItem()));
+            String key = sp.getUUID() + (pick ? "/pick" : "/rock");
+            Long last = HINTED.get(key);
             if (last == null || now - last > HINT_GAP || now < last) {
-                HINTED.put(sp.getUUID(), now);
-                sp.displayClientMessage(Component.literal("Камень здесь неподатлив.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
+                HINTED.put(key, now);
+                String text = pick ? "Кирка тяжелеет в руке — ей здесь не место." : "Камень здесь неподатлив.";
+                sp.displayClientMessage(Component.literal(text).withStyle(net.minecraft.ChatFormatting.GRAY), true);
             }
         }
         return (float) (speed * f);
