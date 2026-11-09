@@ -25,12 +25,13 @@ import java.util.concurrent.ConcurrentHashMap;
  * до Y {@value #BOTTOM}. На дне множитель зависит от кирки: деревянная/каменная/золотая ×0.5, железная ×0.7,
  * алмазная ×0.85, незеритовая ×0.9. Мобов не трогает (только Player.getDigSpeed, DeepRockDigMixin).
  * <p>
- * «Кирка мастера глубин» (уникальная, tldb_unique:"depth_pick") — ниже Y 0 без штрафа, и там разбитый ею камень
- * звенит (DeepRockBreakMixin); выше Y 0 — медленнее по любому блоку, вне Верхнего мира — сразу ×{@value #PICK_SURFACE}.
+ * «Кирка мастера глубин» (уникальная, tldb_unique:"depth_pick") — ниже Y TOP породу копает быстрее, до ×{@value #PICK_DEEP}
+ * на дне, и разбитый ею камень звенит (DeepRockBreakMixin); выше Y TOP — медленнее по любому блоку, до
+ * ×{@value #PICK_SURFACE} на Y {@value #PICK_HIGH}; вне Верхнего мира — сразу ×{@value #PICK_SURFACE}.
  */
 public final class DeepRock {
     public static final String PICK = "depth_pick";
-    public static final int TOP = 0, BOTTOM = -64;
+    public static final int TOP = 40, BOTTOM = -64;
     private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores"));
     private static final TagKey<Block> COBBLE = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:cobblestones"));
     /** Подсказка «камень неподатлив» — не чаще раза в 10 минут на игрока. */
@@ -50,7 +51,7 @@ public final class DeepRock {
 
     /** Множитель скорости на дне для инструмента в руке. */
     public static double floor(ItemStack tool) {
-        if (PICK.equals(UniqueLoot.idOf(tool))) return 1.0;
+        if (PICK.equals(UniqueLoot.idOf(tool))) return PICK_DEEP;
         if (!(tool.getItem() instanceof TieredItem ti)) return 0.5;
         Tier t = ti.getTier();
         if (t == Tiers.NETHERITE) return 0.9;
@@ -61,23 +62,24 @@ public final class DeepRock {
         return sp >= 9 ? 0.9 : sp >= 8 ? 0.85 : sp >= 6 ? 0.7 : 0.5;
     }
 
-    /** Кирка мастера вне глубин: над Y 0 медленнее (любой блок), линейно до ×{@value #PICK_SURFACE} на Y {@value #PICK_HIGH}; вне Верхнего мира — сразу. */
-    public static final double PICK_SURFACE = 0.4;
-    public static final int PICK_HIGH = 64;
+    /** Кирка мастера: на дне порода ×PICK_DEEP; над TOP медленнее, до ×PICK_SURFACE на Y PICK_HIGH. */
+    public static final double PICK_DEEP = 1.25, PICK_SURFACE = 0.4;
+    public static final int PICK_HIGH = TOP + 64;
 
     private static boolean overworld(Player p) {
         return p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD;
     }
 
-    private static double pickFactor(Player p, int y) {
+    private static double pickFactor(Player p, int y, BlockState state) {
         if (!overworld(p)) return PICK_SURFACE;
+        if (y < TOP) return isRock(state) ? 1.0 + depth(y) * (PICK_DEEP - 1.0) : 1.0;
         double h = Math.max(0.0, Math.min(1.0, (y - TOP) / (double) (PICK_HIGH - TOP)));
         return 1.0 - h * (1.0 - PICK_SURFACE);
     }
 
     public static double factor(Player p, BlockState state, BlockPos pos) {
         int y = pos != null ? pos.getY() : p.getBlockY();
-        if (PICK.equals(UniqueLoot.idOf(p.getMainHandItem()))) return pickFactor(p, y);
+        if (PICK.equals(UniqueLoot.idOf(p.getMainHandItem()))) return pickFactor(p, y, state);
         if (!isRock(state) || !overworld(p)) return 1.0;
         double d = depth(y);
         if (d <= 0) return 1.0;
@@ -87,7 +89,7 @@ public final class DeepRock {
     /** Player.getDigSpeed RETURN: замедлить; на сервере — изредка смутная подсказка. */
     public static float apply(Player p, BlockState state, BlockPos pos, float speed) {
         double f = factor(p, state, pos);
-        if (f >= 1.0) return speed;
+        if (f == 1.0) return speed;
         if (f <= 0.85 && p instanceof ServerPlayer sp) {
             long now = sp.level().getGameTime();
             boolean pick = PICK.equals(UniqueLoot.idOf(sp.getMainHandItem()));
