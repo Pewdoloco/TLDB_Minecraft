@@ -57,7 +57,8 @@
     "MinerDepthChanceMixin",
     "LembasBagMixin",
     "DeepRockDigMixin",
-    "DeepRockBreakMixin"
+    "DeepRockBreakMixin",
+    "ImprovedMobsTrimMixin"
   ],
   "injectors": {
     "defaultRequire": 1
