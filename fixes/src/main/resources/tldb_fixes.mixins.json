@@ -59,7 +59,8 @@
     "DeepRockDigMixin",
     "DeepRockBreakMixin",
     "ImprovedMobsTrimMixin",
-    "WorldTierTooltipMixin"
+    "WorldTierTooltipMixin",
+    "WorldTierAttrTooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1

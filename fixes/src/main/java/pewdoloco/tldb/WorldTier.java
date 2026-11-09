@@ -20,6 +20,19 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.google.common.collect.Multimap;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.Tiers;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,11 +41,13 @@ import java.util.concurrent.ConcurrentHashMap;
  * «Незерит по мирам»: вещь сильна только в своём мире. Незеритовые инструменты, оружие и броня вне Незера
  * (Верхний мир, Энд) — как железные; алмазные в Незере — как железные. Огнестойкость и прочность не трогаем.
  * <ul>
- *   <li>Скорость копания — отношение скорости железного двойника к своей (DeepRockDigMixin).</li>
+ *   <li>Скорость копания вне Незера — отношение скорости железного двойника к своей; в Незере — по ступени
+ *       (netherDig: алмаз ×0.5, железо ×0.4, камень/дерево ×0.3), деревянный в руке сгорает за 3 с (DeepRockDigMixin).</li>
  *   <li>Урон в руке, защита, стойкость, сопротивление отбрасыванию — разница с железным двойником,
  *       временными модификаторами на игроке, каждый тик.</li>
- *   <li>Отклик: штраф включился — строка над хотбаром; в подсказке ослабленной вещи — серая строка
- *       (WorldTierTooltipMixin). Цифры атрибутов в подсказке остаются ванильными.</li>
+ *   <li>Отклик: при смене мира, если в инвентаре есть то, что здесь слабеет, — одна строка над хотбаром;
+ *       в подсказке ослабленной вещи — серая строка (WorldTierTooltipMixin), цифры атрибутов — как у железа
+ *       (WorldTierAttrTooltipMixin).</li>
  * </ul>
  * Уникальные находки (tldb_unique) не затрагиваются — у них свои правила.
  */
@@ -40,9 +55,9 @@ public final class WorldTier {
     private static final ResourceLocation DAMAGE = id("tier_damage"), ARMOR = id("tier_armor"),
             TOUGH = id("tier_toughness"), KNOCK = id("tier_knockback");
     private static final EquipmentSlot[] WORN = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-    private static final Map<UUID, Boolean> ACTIVE = new ConcurrentHashMap<>();
-    /** Строка над хотбаром — не чаще раза в минуту (иначе мигает при прокрутке хотбара). */
-    private static final Map<UUID, Long> HINTED = new ConcurrentHashMap<>();
+    private static final Map<UUID, ResourceKey<Level>> LAST_DIM = new ConcurrentHashMap<>();
+    private static final Map<UUID, Integer> BURN = new ConcurrentHashMap<>();
+    private static final int WOOD_BURN = 60;
 
     private WorldTier() {}
 
@@ -83,11 +98,33 @@ public final class WorldTier {
     /** Множитель скорости копания (Player.getDigSpeed): ослабленный инструмент копает как железный. */
     public static float dig(Player p, BlockState state, float speed) {
         ItemStack tool = p.getMainHandItem();
-        Item iron = weakAs(tool, p.level());
-        if (iron == null) return speed;
         float own = tool.getDestroySpeed(state);
         if (own <= 1.0F) return speed;
+        if (p.level().dimension() == Level.NETHER) return (float) (speed * netherDig(tool));
+        Item iron = weakAs(tool, p.level());
+        if (iron == null) return speed;
         return speed * Math.min(1.0F, new ItemStack(iron).getDestroySpeed(state) / own);
+    }
+
+    /** Инструменты в Незере: незерит и золото в полную силу, алмаз x0.5, железо x0.4, камень и дерево x0.3
+     *  (деревянный в руке к тому же сгорает — burnWood). Уникальные и инструменты модов — без изменений. */
+    public static double netherDig(ItemStack tool) {
+        if (UniqueLoot.idOf(tool) != null || !(tool.getItem() instanceof TieredItem ti)) return 1.0;
+        Tier t = ti.getTier();
+        if (t == Tiers.DIAMOND) return 0.5;
+        if (t == Tiers.IRON) return 0.4;
+        if (t == Tiers.STONE || t == Tiers.WOOD) return 0.3;
+        return 1.0;
+    }
+
+    public static boolean isWood(ItemStack s) {
+        return UniqueLoot.idOf(s) == null && s.getItem() instanceof TieredItem ti && ti.getTier() == Tiers.WOOD;
+    }
+
+    /** Ослаблена ли вещь в этом мире (подсказка, строка при смене мира). */
+    public static boolean weak(ItemStack s, Level level) {
+        if (weakAs(s, level) != null) return true;
+        return level.dimension() == Level.NETHER && netherDig(s) < 1.0;
     }
 
     /** Каждый тик для каждого игрока (DwellerBlade.tick). */
@@ -114,15 +151,44 @@ public final class WorldTier {
         set(p, Attributes.ARMOR, ARMOR, -armor);
         set(p, Attributes.ARMOR_TOUGHNESS, TOUGH, -tough);
         set(p, Attributes.KNOCKBACK_RESISTANCE, KNOCK, -knock);
-        Boolean was = ACTIVE.put(p.getUUID(), any);
-        long now = lv.getGameTime();
-        Long last = HINTED.get(p.getUUID());
-        if (any && !Boolean.TRUE.equals(was) && (last == null || now - last > 1200 || now < last)) {
-            HINTED.put(p.getUUID(), now);
-            String text = lv.dimension() == Level.NETHER ? "Алмаз тускнеет в здешнем жару." : "Незерит тускнеет вдали от пламени.";
-            p.displayClientMessage(Component.literal(text).withStyle(ChatFormatting.GRAY), true);
-        }
+        ResourceKey<Level> dim = lv.dimension();
+        ResourceKey<Level> before = LAST_DIM.put(p.getUUID(), dim);
+        if (before != null && before != dim) hintOnArrival(p);
+        burnWood(p);
         debug(p, dmg, armor, tough, knock);
+    }
+
+    /** Сменил мир: если в инвентаре есть то, что здесь слабеет, — одна строка над хотбаром. */
+    private static void hintOnArrival(ServerPlayer p) {
+        Inventory inv = p.getInventory();
+        boolean nether = p.level().dimension() == Level.NETHER, weak = false, wood = false;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (nether && isWood(s)) wood = true;
+            else if (weak(s, p.level())) weak = true;
+        }
+        String text = nether
+                ? (weak ? "Здешний жар не жалует вещей, кованых наверху." : wood ? "Здесь всё деревянное тлеет." : null)
+                : (weak ? "Незерит тускнеет вдали от пламени." : null);
+        if (text != null) p.displayClientMessage(Component.literal(text).withStyle(ChatFormatting.GRAY), true);
+    }
+
+    /** Деревянный инструмент в руке в Незере тлеет (дымок) и через WOOD_BURN тиков сгорает. */
+    private static void burnWood(ServerPlayer p) {
+        ItemStack hand = p.getMainHandItem();
+        if (p.level().dimension() != Level.NETHER || !isWood(hand) || p.getAbilities().instabuild) {
+            BURN.remove(p.getUUID());
+            return;
+        }
+        int t = BURN.merge(p.getUUID(), 1, Integer::sum);
+        ServerLevel sl = p.serverLevel();
+        if (t % 10 == 0)
+            sl.sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.2, 0.2, 0.2, 0.01);
+        if (t < WOOD_BURN) return;
+        BURN.remove(p.getUUID());
+        sl.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 8, 0.2, 0.2, 0.2, 0.02);
+        sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8F, 1.2F);
+        hand.shrink(1);
     }
 
     private static void set(Player p, Holder<Attribute> attr, ResourceLocation id, double amount) {
@@ -139,9 +205,37 @@ public final class WorldTier {
 
     /** Строка подсказки для вещи, ослабленной в мире игрока (WorldTierTooltipMixin), иначе null. */
     public static Component tooltip(ItemStack s, Player p) {
-        if (p == null || weakAs(s, p.level()) == null) return null;
-        String text = p.level().dimension() == Level.NETHER ? "Тускнеет в чужом жару." : "Тускнеет вдали от родного пламени.";
+        if (p == null) return null;
+        boolean nether = p.level().dimension() == Level.NETHER;
+        String text;
+        if (nether && isWood(s)) text = "Тлеет в здешнем жару.";
+        else if (!weak(s, p.level())) return null;
+        else text = nether ? "Тускнеет в чужом жару." : "Тускнеет вдали от родного пламени.";
         return Component.literal(text).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
+    }
+
+    private static final List<Holder<Attribute>> SHOWN = List.of(
+            Attributes.ATTACK_DAMAGE, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.KNOCKBACK_RESISTANCE);
+
+    /** Цифры атрибутов в подсказке (AttributeUtil.applyTextFor, WorldTierAttrTooltipMixin): у ослабленной вещи —
+     *  как у железного двойника. Меняет переданную карту модификаторов одного слота. */
+    public static void fixTooltip(ItemStack s, Multimap<Holder<Attribute>, AttributeModifier> map, Player p) {
+        if (p == null || map.isEmpty()) return;
+        Item iron = weakAs(s, p.level());
+        if (iron == null) return;
+        ItemAttributeModifiers base = iron.components().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        for (Holder<Attribute> attr : SHOWN) {
+            List<AttributeModifier> own = new ArrayList<>();
+            for (AttributeModifier m : map.get(attr)) if (m.operation() == AttributeModifier.Operation.ADD_VALUE) own.add(m);
+            if (own.isEmpty()) continue;
+            double ironSum = 0, ownSum = 0;
+            for (ItemAttributeModifiers.Entry e : base.modifiers())
+                if (e.attribute().equals(attr) && e.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) ironSum += e.modifier().amount();
+            for (AttributeModifier m : own) ownSum += m.amount();
+            if (ownSum <= ironSum) continue;
+            for (AttributeModifier m : own) map.remove(attr, m);
+            if (ironSum > 0) map.put(attr, new AttributeModifier(own.get(0).id(), ironSum, AttributeModifier.Operation.ADD_VALUE));
+        }
     }
 
     /** Отладка (тег tldb.dbg_tier): над хотбаром — итог штрафа и атрибуты игрока. Раз в 10 тиков. */
