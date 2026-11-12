@@ -119,7 +119,7 @@ public final class Phial {
             }
             result = (ok ? "отогнал" : "не хватило света") + " (заряд " + ch + "%)";
         }
-        com.mojang.logging.LogUtils.getLogger().info("[tldb] фиал: {}", result);
+        Dev.log(sl.getServer(), "[tldb] фиал: {}", result);
         return true;
     }
 

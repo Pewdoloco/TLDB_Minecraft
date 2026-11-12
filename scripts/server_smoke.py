@@ -27,8 +27,11 @@ ap.add_argument("--timeout", type=int, default=600)
 ap.add_argument("--no-watchdog", action="store_true")
 ap.add_argument("--seed", help="level-seed для нового тестового мира")
 ap.add_argument("--level", help="временный level-name (отдельный тестовый мир, основной не трогаем)")
+ap.add_argument("--server", help="папка сервера (по умолчанию рабочий, paths.server)")
 ap.add_argument("--log", default=str(ROOT / "scratch" / "smoke_last.log"))
 args = ap.parse_args()
+if args.server:
+    SERVER = Path(args.server)
 
 props = SERVER / "server.properties"
 props_backup = props.read_text(encoding="utf-8") if props.exists() else None

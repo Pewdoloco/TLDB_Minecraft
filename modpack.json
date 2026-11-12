@@ -3,11 +3,14 @@
   "loader": "neoforge",
   "loader_version": "21.1.259",
   "java": "C:/Program Files/Java/jdk-21.0.12/bin/java.exe",
+  "version": "1.0",
+  "_version": "версия сборки для друга (имя архива, scripts/release.py)",
   "dev": true,
   "_dev": "true = раскладывать datapacks/dev/* (тестовый полигон). Для релиза — false",
   "paths": {
     "client": "D:/Games/curseforge/Instances/The Long Dark Below",
-    "server": "D:/Modding/Servers/NeoForge/The Long Dark Below"
+    "server": "D:/Modding/Servers/NeoForge/The Long Dark Below",
+    "release": "D:/Modding/Releases/The Long Dark Below"
   },
   "_side": "client = только клиент (в ServerExcludeMods), server = только сервер, both = обе стороны",
   "mods": [

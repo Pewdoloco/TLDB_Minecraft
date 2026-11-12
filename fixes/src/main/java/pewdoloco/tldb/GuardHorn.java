@@ -95,7 +95,7 @@ public final class GuardHorn {
         } catch (RuntimeException | LinkageError ignored) {
         }
         player.getCooldowns().addCooldown(horn.getItem(), COOLDOWN);
-        com.mojang.logging.LogUtils.getLogger().info("[tldb] рог стража: {}-й за 10 мин, в страхе {}, в ярости {}", n, scared, enraged);
+        Dev.log(level.getServer(), "[tldb] рог стража: {}-й за 10 мин, в страхе {}, в ярости {}", n, scared, enraged);
     }
 
     /** Сколько раз игрок трубил за последние 10 минут. */
