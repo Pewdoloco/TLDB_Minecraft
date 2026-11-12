@@ -60,7 +60,8 @@
     "DeepRockBreakMixin",
     "ImprovedMobsTrimMixin",
     "WorldTierTooltipMixin",
-    "WorldTierAttrTooltipMixin"
+    "WorldTierAttrTooltipMixin",
+    "NativeGoldWearMixin"
   ],
   "injectors": {
     "defaultRequire": 1

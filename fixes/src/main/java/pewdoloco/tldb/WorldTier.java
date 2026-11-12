@@ -50,6 +50,8 @@ import java.util.concurrent.ConcurrentHashMap;
  *       (netherDig: алмаз ×0.5, железо ×0.4, камень/дерево ×0.3), деревянный в руке сгорает за 3 с (DeepRockDigMixin).
  *       «Незерская порода» (незерак, нилий, базальт, чернокамень, руды в незераке; не древние обломки) — всем,
  *       кроме незеритовых, ещё ×{@value #NETHER_ROCK}: незерак мягкий, без этого разница ступеней не чувствуется.</li>
+ *   <li>«Родной металл»: золотые инструменты в Незере изнашиваются в {@value #GOLD_WEAR} раза медленнее
+ *       (NativeGoldWearMixin), в подсказке — «В здешнем жару ему привычно.».</li>
  *   <li>Урон в руке, защита, стойкость, сопротивление отбрасыванию — разница с железным двойником,
  *       временными модификаторами на игроке, каждый тик.</li>
  *   <li>Отклик: при смене мира, если в инвентаре есть то, что здесь слабеет, — одна строка над хотбаром;
@@ -172,6 +174,21 @@ public final class WorldTier {
         return 1.0;
     }
 
+    /** «Родной металл»: золотой инструмент в Незере теряет единицу прочности лишь в 1 случае из GOLD_WEAR. */
+    public static final int GOLD_WEAR = 3;
+
+    public static boolean isGold(ItemStack s) {
+        return UniqueLoot.idOf(s) == null && s.getItem() instanceof TieredItem ti && ti.getTier() == Tiers.GOLD;
+    }
+
+    /** EnchantmentHelper.processDurabilityChange RETURN (NativeGoldWearMixin): износ после «Прочности». */
+    public static int goldWear(ServerLevel level, ItemStack s, int amount) {
+        if (level.dimension() != Level.NETHER || !isGold(s)) return amount;
+        int left = 0;
+        for (int i = 0; i < amount; i++) if (level.random.nextInt(GOLD_WEAR) == 0) left++;
+        return left;
+    }
+
     public static boolean isWood(ItemStack s) {
         return UniqueLoot.idOf(s) == null && s.getItem() instanceof TieredItem ti && ti.getTier() == Tiers.WOOD;
     }
@@ -280,6 +297,7 @@ public final class WorldTier {
         boolean nether = p.level().dimension() == Level.NETHER;
         String text;
         if (nether && isWood(s)) text = "Тлеет в здешнем жару.";
+        else if (nether && isGold(s)) text = "В здешнем жару ему привычно.";
         else if (!weak(s, p.level())) return null;
         else text = nether ? "Тускнеет в чужом жару." : "Тускнеет вдали от родного пламени.";
         return Component.literal(text).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
