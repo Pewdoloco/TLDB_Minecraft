@@ -61,7 +61,8 @@
     "ImprovedMobsTrimMixin",
     "WorldTierTooltipMixin",
     "WorldTierAttrTooltipMixin",
-    "NativeGoldWearMixin"
+    "NativeGoldWearMixin",
+    "NativeGoldPiglinMixin"
   ],
   "injectors": {
     "defaultRequire": 1

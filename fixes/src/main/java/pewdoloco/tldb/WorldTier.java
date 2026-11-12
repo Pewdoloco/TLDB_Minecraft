@@ -51,7 +51,8 @@ import java.util.concurrent.ConcurrentHashMap;
  *       «Незерская порода» (незерак, нилий, базальт, чернокамень, руды в незераке; не древние обломки) — всем,
  *       кроме незеритовых, ещё ×{@value #NETHER_ROCK}: незерак мягкий, без этого разница ступеней не чувствуется.</li>
  *   <li>«Родной металл»: золотые инструменты в Незере изнашиваются в {@value #GOLD_WEAR} раза медленнее
- *       (NativeGoldWearMixin), в подсказке — «В здешнем жару ему привычно.».</li>
+ *       (NativeGoldWearMixin), в подсказке — «В здешнем жару ему привычно.». «Своё не трогают»: золотая руда
+ *       и позолоченный чернокамень, разбитые золотой киркой, не злят пиглинов (NativeGoldPiglinMixin, ownGold).</li>
  *   <li>Урон в руке, защита, стойкость, сопротивление отбрасыванию — разница с железным двойником,
  *       временными модификаторами на игроке, каждый тик.</li>
  *   <li>Отклик: при смене мира, если в инвентаре есть то, что здесь слабеет, — одна строка над хотбаром;
@@ -187,6 +188,27 @@ public final class WorldTier {
         int left = 0;
         for (int i = 0; i < amount; i++) if (level.random.nextInt(GOLD_WEAR) == 0) left++;
         return left;
+    }
+
+    /** «Своё не трогают» (NativeGoldPiglinMixin): золотая руда / позолоченный чернокамень, разбитые золотой киркой,
+     *  не злят пиглинов. Отклик — ближайший пиглин в 16 бл. довольно хрюкает, как над золотом. */
+    public static boolean ownGold(Player p, BlockState state) {
+        if (!(state.is(BlockTags.GOLD_ORES) || state.is(Blocks.GILDED_BLACKSTONE))) return false;
+        ItemStack hand = p.getMainHandItem();
+        if (!(hand.getItem() instanceof net.minecraft.world.item.PickaxeItem) || !isGold(hand)) return false;
+        if (p.level() instanceof ServerLevel sl) {
+            net.minecraft.world.entity.monster.piglin.Piglin near = null;
+            double best = Double.MAX_VALUE;
+            for (net.minecraft.world.entity.monster.piglin.Piglin pg : sl.getEntitiesOfClass(
+                    net.minecraft.world.entity.monster.piglin.Piglin.class, p.getBoundingBox().inflate(16.0))) {
+                if (pg.isAggressive()) continue;
+                double d = pg.distanceToSqr(p);
+                if (d < best) { best = d; near = pg; }
+            }
+            if (near != null)
+                sl.playSound(null, near.getX(), near.getY(), near.getZ(), SoundEvents.PIGLIN_ADMIRING_ITEM, SoundSource.HOSTILE, 1.0F, 1.0F);
+        }
+        return true;
     }
 
     public static boolean isWood(ItemStack s) {
