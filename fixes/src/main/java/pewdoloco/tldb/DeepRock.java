@@ -108,7 +108,7 @@ public final class DeepRock {
     public static float apply(Player p, BlockState state, BlockPos pos, float speed) {
         double f = factor(p, state, pos);
         if (f == 1.0) return speed;
-        if (f <= 0.85 && p instanceof ServerPlayer sp) {
+        if (f <= 0.85 && p instanceof ServerPlayer sp && !WorldTier.arrivalShowing(sp)) {
             long now = sp.level().getGameTime();
             boolean pick = PICK.equals(UniqueLoot.idOf(sp.getMainHandItem()));
             String key = sp.getUUID() + (pick ? "/pick" : "/rock");
@@ -141,9 +141,12 @@ public final class DeepRock {
             return;
         }
         BlockState s = p.level().getBlockState(bh.getBlockPos());
-        double f = factor(p, s, bh.getBlockPos());
+        // Итог от своей скорости инструмента: глубина и сланец (factor) × мир (WorldTier.digFactor).
+        double f = factor(p, s, bh.getBlockPos()) * WorldTier.digFactor(p, s);
+        boolean nr = WorldTier.isNetherRock(s);
         p.displayClientMessage(Component.literal(String.format(java.util.Locale.ROOT,
                 "[rock_test] Y %d | %s | порода: %s%s | скорость ×%.2f (на дне ×%.2f)", bh.getBlockPos().getY(),
-                s.getBlock().getName().getString(), isRock(s) ? "да" : "нет", isSlate(s) ? " (сланец)" : "", f, floor(p.getMainHandItem()))), true);
+                s.getBlock().getName().getString(), isRock(s) || nr ? "да" : "нет",
+                isSlate(s) ? " (сланец)" : nr ? " (незерская)" : "", f, floor(p.getMainHandItem()))), true);
     }
 }

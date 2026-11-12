@@ -18,7 +18,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 
 import com.google.common.collect.Multimap;
 import net.minecraft.core.particles.ParticleTypes;
@@ -42,7 +47,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * (Верхний мир, Энд) — как железные; алмазные в Незере — как железные. Огнестойкость и прочность не трогаем.
  * <ul>
  *   <li>Скорость копания вне Незера — отношение скорости железного двойника к своей; в Незере — по ступени
- *       (netherDig: алмаз ×0.5, железо ×0.4, камень/дерево ×0.3), деревянный в руке сгорает за 3 с (DeepRockDigMixin).</li>
+ *       (netherDig: алмаз ×0.5, железо ×0.4, камень/дерево ×0.3), деревянный в руке сгорает за 3 с (DeepRockDigMixin).
+ *       «Незерская порода» (незерак, нилий, базальт, чернокамень, руды в незераке; не древние обломки) — всем,
+ *       кроме незеритовых, ещё ×{@value #NETHER_ROCK}: незерак мягкий, без этого разница ступеней не чувствуется.</li>
  *   <li>Урон в руке, защита, стойкость, сопротивление отбрасыванию — разница с железным двойником,
  *       временными модификаторами на игроке, каждый тик.</li>
  *   <li>Отклик: при смене мира, если в инвентаре есть то, что здесь слабеет, — одна строка над хотбаром;
@@ -58,6 +65,16 @@ public final class WorldTier {
     private static final Map<UUID, ResourceKey<Level>> LAST_DIM = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> BURN = new ConcurrentHashMap<>();
     private static final int WOOD_BURN = 60;
+    /** Строка о смене мира: показать через ARRIVAL_SHOW тиков (экран загрузки уже закрыт) и повторить через
+     *  ARRIVAL_REPEAT — висит ~4.5 с вместо 3. До ARRIVAL_END её не перебивают другие подсказки. */
+    private record Arrival(String text, long at, int stage) {}
+    private static final Map<UUID, Arrival> ARRIVAL = new ConcurrentHashMap<>();
+    private static final int ARRIVAL_SHOW = 20, ARRIVAL_REPEAT = 50, ARRIVAL_END = 110;
+    public static final double NETHER_ROCK = 0.4;
+    private static final TagKey<Block> ORES_NETHERRACK = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores_in_ground/netherrack"));
+    /** Подсказка «порода спеклась» — не чаще раза в 10 минут на игрока. */
+    private static final long ROCK_HINT_GAP = 20L * 60 * 10;
+    private static final Map<UUID, Long> ROCK_HINTED = new ConcurrentHashMap<>();
 
     private WorldTier() {}
 
@@ -96,15 +113,52 @@ public final class WorldTier {
         return Math.max(0, sum(own, attr, slot) - sum(base, attr, slot));
     }
 
-    /** Множитель скорости копания (Player.getDigSpeed): ослабленный инструмент копает как железный. */
-    public static float dig(Player p, BlockState state, float speed) {
+    /** Множитель скорости копания от мира: вне Незера ослабленный инструмент копает как железный; в Незере —
+     *  netherDig, а по незерской породе ещё ×NETHER_ROCK всем, кроме незерита. */
+    public static double digFactor(Player p, BlockState state) {
         ItemStack tool = p.getMainHandItem();
         float own = tool.getDestroySpeed(state);
-        if (own <= 1.0F) return speed;
-        if (p.level().dimension() == Level.NETHER) return (float) (speed * netherDig(tool));
+        if (own <= 1.0F) return 1.0;
+        if (p.level().dimension() == Level.NETHER)
+            return netherDig(tool) * (isNetherRock(state) && !netherProof(tool) ? NETHER_ROCK : 1.0);
         Item iron = weakAs(tool, p.level());
-        if (iron == null) return speed;
-        return speed * Math.min(1.0F, new ItemStack(iron).getDestroySpeed(state) / own);
+        if (iron == null) return 1.0;
+        return Math.min(1.0, new ItemStack(iron).getDestroySpeed(state) / own);
+    }
+
+    /** Player.getDigSpeed (DeepRockDigMixin); на сервере — изредка смутная подсказка о незерской породе. */
+    public static float dig(Player p, BlockState state, float speed) {
+        double f = digFactor(p, state);
+        if (f == 1.0) return speed;
+        if (p instanceof ServerPlayer sp && sp.level().dimension() == Level.NETHER && isNetherRock(state)
+                && !netherProof(sp.getMainHandItem())) rockHint(sp);
+        return (float) (speed * f);
+    }
+
+    public static boolean isNetherRock(BlockState s) {
+        return s.is(BlockTags.BASE_STONE_NETHER) || s.is(BlockTags.NYLIUM) || s.is(ORES_NETHERRACK) || s.is(Blocks.GILDED_BLACKSTONE);
+    }
+
+    /** Не вязнет в незерской породе: незеритовые, уникальные, инструменты модов незеритовой ступени (скорость ≥ 9). */
+    private static boolean netherProof(ItemStack tool) {
+        if (UniqueLoot.idOf(tool) != null || !(tool.getItem() instanceof TieredItem ti)) return true;
+        Tier t = ti.getTier();
+        if (t instanceof Tiers) return t == Tiers.NETHERITE;
+        return t.getSpeed() >= 9;
+    }
+
+    private static void rockHint(ServerPlayer p) {
+        if (arrivalShowing(p)) return;
+        long now = p.level().getGameTime();
+        Long last = ROCK_HINTED.get(p.getUUID());
+        if (last != null && now - last <= ROCK_HINT_GAP && now >= last) return;
+        ROCK_HINTED.put(p.getUUID(), now);
+        p.displayClientMessage(Component.literal("Порода здесь спеклась от жара.").withStyle(ChatFormatting.GRAY), true);
+    }
+
+    /** Висит строка о смене мира — другие подсказки над хотбаром её не перебивают. */
+    public static boolean arrivalShowing(ServerPlayer p) {
+        return ARRIVAL.containsKey(p.getUUID());
     }
 
     /** Инструменты в Незере: незерит и золото в полную силу, алмаз x0.5, железо x0.4, камень и дерево x0.3
@@ -155,6 +209,7 @@ public final class WorldTier {
         ResourceKey<Level> dim = lv.dimension();
         ResourceKey<Level> before = LAST_DIM.put(p.getUUID(), dim);
         if (before != null && before != dim) hintOnArrival(p);
+        arrivalTick(p);
         burnWood(p);
         debug(p, dmg, armor, tough, knock);
     }
@@ -171,7 +226,22 @@ public final class WorldTier {
         String text = nether
                 ? (weak ? "Здешний жар не жалует вещей, кованых наверху." : wood ? "Здесь всё деревянное тлеет." : null)
                 : (weak ? "Незерит тускнеет вдали от пламени." : null);
-        if (text != null) p.displayClientMessage(Component.literal(text).withStyle(ChatFormatting.GRAY), true);
+        if (text != null) ARRIVAL.put(p.getUUID(), new Arrival(text, p.level().getGameTime(), 0));
+        else ARRIVAL.remove(p.getUUID());
+    }
+
+    private static void arrivalTick(ServerPlayer p) {
+        Arrival a = ARRIVAL.get(p.getUUID());
+        if (a == null) return;
+        long age = p.level().getGameTime() - a.at();
+        if (age < 0 || age >= ARRIVAL_END) {
+            ARRIVAL.remove(p.getUUID());
+            return;
+        }
+        int need = age >= ARRIVAL_REPEAT ? 2 : age >= ARRIVAL_SHOW ? 1 : 0;
+        if (need <= a.stage()) return;
+        ARRIVAL.put(p.getUUID(), new Arrival(a.text(), a.at(), need));
+        p.displayClientMessage(Component.literal(a.text()).withStyle(ChatFormatting.GRAY), true);
     }
 
     /** Деревянный инструмент в руке в Незере тлеет (дымок) и через WOOD_BURN тиков сгорает. */
