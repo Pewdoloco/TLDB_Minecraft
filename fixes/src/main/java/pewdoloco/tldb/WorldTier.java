@@ -90,8 +90,9 @@ public final class WorldTier {
 
     /** Насколько вещь в слоте сильнее железного двойника по атрибуту (≤ 0 — штрафа нет). */
     private static double excess(ItemStack s, Item iron, Holder<Attribute> attr, EquipmentSlot slot) {
-        ItemAttributeModifiers own = s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-        ItemAttributeModifiers base = iron.components().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        // Полные характеристики (NeoForge): у брони они не лежат в предмете, а достраиваются из типа предмета.
+        ItemAttributeModifiers own = s.getAttributeModifiers();
+        ItemAttributeModifiers base = new ItemStack(iron).getAttributeModifiers();
         return Math.max(0, sum(own, attr, slot) - sum(base, attr, slot));
     }
 
@@ -223,7 +224,7 @@ public final class WorldTier {
         if (p == null || map.isEmpty()) return;
         Item iron = weakAs(s, p.level());
         if (iron == null) return;
-        ItemAttributeModifiers base = iron.components().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        ItemAttributeModifiers base = new ItemStack(iron).getAttributeModifiers();
         for (Holder<Attribute> attr : SHOWN) {
             List<AttributeModifier> own = new ArrayList<>();
             for (AttributeModifier m : map.get(attr)) if (m.operation() == AttributeModifier.Operation.ADD_VALUE) own.add(m);
@@ -242,7 +243,7 @@ public final class WorldTier {
     private static void debug(ServerPlayer p, double dmg, double armor, double tough, double knock) {
         if (!p.getTags().contains("tldb.dbg_tier") || p.level().getGameTime() % 10 != 3) return;
         p.displayClientMessage(Component.literal(String.format(java.util.Locale.ROOT,
-                "%s | урон %.1f (−%.1f) | защита %.0f (−%.0f) | стойкость %.0f (−%.0f) | отбрасывание −%.1f",
+                "[tier_test] %s | урон %.1f (−%.1f) | защита %.0f (−%.0f) | стойкость %.0f (−%.0f) | отбрасывание −%.1f",
                 p.level().dimension().location().getPath(), p.getAttributeValue(Attributes.ATTACK_DAMAGE), dmg,
                 p.getAttributeValue(Attributes.ARMOR), armor, p.getAttributeValue(Attributes.ARMOR_TOUGHNESS), tough, knock)), true);
     }

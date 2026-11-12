@@ -62,7 +62,7 @@ public final class MithrilSet {
         int n = worn(p);
         boolean on = n >= NEED;
         p.displayClientMessage(net.minecraft.network.chat.Component.literal(String.format(java.util.Locale.ROOT,
-                "Частей серебра: %d | заметит с %.1f бл.%s | до моба %.1f", n, r,
+                "[stealth_test] Частей серебра: %d | заметит с %.1f бл.%s | до моба %.1f", n, r,
                 on ? String.format(java.util.Locale.ROOT, " (без сета %.1f)", r / FACTOR) : "", best)), true);
     }
 

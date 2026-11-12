@@ -137,13 +137,13 @@ public final class DeepRock {
         if (!p.getTags().contains("tldb.dbg_rock")) return;
         net.minecraft.world.phys.HitResult hit = p.pick(6.0, 0f, false);
         if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
-            p.displayClientMessage(Component.literal("Порода: смотри на блок"), true);
+            p.displayClientMessage(Component.literal("[rock_test] смотри на блок"), true);
             return;
         }
         BlockState s = p.level().getBlockState(bh.getBlockPos());
         double f = factor(p, s, bh.getBlockPos());
         p.displayClientMessage(Component.literal(String.format(java.util.Locale.ROOT,
-                "Y %d | %s | порода: %s%s | скорость ×%.2f (на дне ×%.2f)", bh.getBlockPos().getY(),
+                "[rock_test] Y %d | %s | порода: %s%s | скорость ×%.2f (на дне ×%.2f)", bh.getBlockPos().getY(),
                 s.getBlock().getName().getString(), isRock(s) ? "да" : "нет", isSlate(s) ? " (сланец)" : "", f, floor(p.getMainHandItem()))), true);
     }
 }
