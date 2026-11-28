@@ -2,3 +2,11 @@
 /scratch/
 /mods/
 /resourcepacks_dl/
+/server/*
+!/server/run.bat
+!/server/server.properties
+!/server/user_jvm_args.txt
+__pycache__/
+*.pyc
+/.venv/
+/backups/
