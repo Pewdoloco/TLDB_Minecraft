@@ -9,5 +9,16 @@
     "dimx": 36,
     "dimy": 20,
     "dimz": 36
+  },
+  {
+    "name": "tldb_v11_range",
+    "dimension": "minecraft:overworld",
+    "type": "box",
+    "x": 1250,
+    "y": 244,
+    "z": 1216,
+    "dimx": 52,
+    "dimy": 18,
+    "dimz": 18
   }
 ]

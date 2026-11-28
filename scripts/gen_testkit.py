@@ -128,7 +128,8 @@ reset += [f"fill {a(0, -3, 0)} {a(SIZE - 1, -1, SIZE - 1)} minecraft:air",
 write("reset", reset)
 write("build_houses", build_houses())
 write("goto", [f"tp @s {OX + 32} {OY + 1} {OZ + 1} 0 0",
-               'tellraw @s {"text":"Полигон: пульт перед тобой, постройки в конце платформы. Вернуться: /spawnpoint не меняется — /kill или /tp.","color":"gray"}'])
+               'tellraw @s {"text":"Полигон: пульт перед тобой, постройки в конце платформы. Вернуться: /spawnpoint не меняется — /kill или /tp.","color":"gray"}',
+               'tellraw @s {"text":"[Тесты 1.1]","color":"aqua","clickEvent":{"action":"run_command","value":"/function tldb_testkit:v11/menu"}}'])
 # Телепорты к найденным постройкам (координаты из /locate в мире сервера, 18 окт 2026)
 TELEPORTS = {
     "gk_glacierfall_keep": (-7360, 3568), "gk_frostbloom_bastion": (-1456, -9872),

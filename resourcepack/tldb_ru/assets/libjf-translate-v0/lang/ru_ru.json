@@ -1,0 +1,10 @@
+{
+  "libjf_translate_v1.jfconfig.title": "Переводчик LibJF v1",
+  "libjf_translate_v1.jfconfig.translationService": "Служба перевода",
+  "libjf_translate_v1.jfconfig.translationService.tooltip": "Служба перевода по умолчанию. Другие моды также могут обращаться к службам напрямую.",
+  "libjf_translate_v1.jfconfig.libreTranslateHost": "Адрес LibreTranslate",
+  "libjf_translate_v1.jfconfig.libreTranslateHost.tooltip": "Адрес сервера при выборе LibreTranslate",
+  "libjf_translate_v1.jfconfig.translationService.Google": "Google",
+  "libjf_translate_v1.jfconfig.translationService.LibreTranslate": "LibreTranslate",
+  "libjf_translate_v1.jfconfig.translationService.Noop": "Без перевода"
+}

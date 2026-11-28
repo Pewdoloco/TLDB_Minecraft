@@ -7,6 +7,7 @@ import io
 import json
 import sys
 import zipfile
+import argparse
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -36,8 +37,18 @@ def walk(z, en, ru):
 
 def missing():
     en, ru = {}, {}
-    for j in sorted((ROOT / "mods").glob("*.jar")):
+    for j in sorted(list((ROOT / "mods").glob("*.jar")) + list((ROOT / "mods_local").rglob("*.jar"))):
         walk(zipfile.ZipFile(j), en, ru)
+    # Minecraft's language files are stored in the launcher's asset store.
+    pack = json.loads((ROOT / "modpack.json").read_text(encoding="utf-8"))
+    install = Path(pack["paths"]["client"]).parent.parent / "Install"
+    index = install / "assets/indexes/17.json"
+    if index.exists():
+        language = json.loads(index.read_text(encoding="utf-8")).get("objects", {}).get("minecraft/lang/ru_ru.json")
+        if language:
+            asset = install / "assets/objects" / language["hash"][:2] / language["hash"]
+            if asset.exists():
+                ru.setdefault("minecraft", {}).update(load(asset.read_bytes()))
     out = {}
     for ns, keys in en.items():
         f = RP / ns / "lang/ru_ru.json"
@@ -49,9 +60,16 @@ def missing():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dump", metavar="NS")
+    parser.add_argument("--json", type=Path, help="записать непереведённые строки для i18n_merge")
+    args = parser.parse_args()
     m = missing()
-    if len(sys.argv) > 2 and sys.argv[1] == "--dump":
-        for k, v in m.get(sys.argv[2], {}).items():
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.dump:
+        for k, v in m.get(args.dump, {}).items():
             print(f"{k} = {json.dumps(v, ensure_ascii=False)}")
     else:
         for ns, keys in sorted(m.items(), key=lambda x: -len(x[1])):

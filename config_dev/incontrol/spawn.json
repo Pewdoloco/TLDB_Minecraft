@@ -5,6 +5,11 @@
     "result": "deny"
   },
   {
+    "area": "tldb_v11_range",
+    "spawntype": "natural",
+    "result": "deny"
+  },
+  {
     "mob": ["minecraft:zombie", "minecraft:skeleton"],
     "biome": ["minecraft:dripstone_caves", "minecraft:lush_caves"],
     "result": "deny"

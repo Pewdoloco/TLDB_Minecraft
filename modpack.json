@@ -3,16 +3,16 @@
   "loader": "neoforge",
   "loader_version": "21.1.259",
   "java": "C:/Program Files/Java/jdk-21.0.12/bin/java.exe",
-  "version": "1.0",
-  "_version": "версия сборки для друга (имя архива, scripts/release.py)",
+  "version": "1.1",
+  "_version": "РІРµСЂСЃРёСЏ СЃР±РѕСЂРєРё РґР»СЏ РґСЂСѓРіР° (РёРјСЏ Р°СЂС…РёРІР°, scripts/release.py)",
   "dev": true,
-  "_dev": "true = раскладывать datapacks/dev/* (тестовый полигон). Для релиза — false",
+  "_dev": "true = СЂР°СЃРєР»Р°РґС‹РІР°С‚СЊ datapacks/dev/* (С‚РµСЃС‚РѕРІС‹Р№ РїРѕР»РёРіРѕРЅ). Р”Р»СЏ СЂРµР»РёР·Р° вЂ” false",
   "paths": {
     "client": "D:/Games/curseforge/Instances/The Long Dark Below",
-    "server": "D:/Modding/Servers/NeoForge/The Long Dark Below",
-    "release": "D:/Modding/Releases/The Long Dark Below"
+    "server": "../Server/NeoForge/The Long Dark Below",
+    "release": "../Realease"
   },
-  "_side": "client = только клиент (в ServerExcludeMods), server = только сервер, both = обе стороны",
+  "_side": "client = С‚РѕР»СЊРєРѕ РєР»РёРµРЅС‚ (РІ ServerExcludeMods), server = С‚РѕР»СЊРєРѕ СЃРµСЂРІРµСЂ, both = РѕР±Рµ СЃС‚РѕСЂРѕРЅС‹",
   "mods": [
     {
       "slug": "sodium",
@@ -119,14 +119,14 @@
       "side": "both",
       "batch": 2,
       "version_id": "MXU49bpN",
-      "note": "последний 1.21.x-билд; 26.x-билды помечены 1.21.1, но не грузятся"
+      "note": "РїРѕСЃР»РµРґРЅРёР№ 1.21.x-Р±РёР»Рґ; 26.x-Р±РёР»РґС‹ РїРѕРјРµС‡РµРЅС‹ 1.21.1, РЅРѕ РЅРµ РіСЂСѓР·СЏС‚СЃСЏ"
     },
     {
       "slug": "structory-towers",
       "side": "both",
       "batch": 2,
       "version_id": "lefqbuOP",
-      "note": "последний 1.21.x-билд; 1.0.17 (26.2) падает: Missing ModLoader"
+      "note": "РїРѕСЃР»РµРґРЅРёР№ 1.21.x-Р±РёР»Рґ; 1.0.17 (26.2) РїР°РґР°РµС‚: Missing ModLoader"
     },
     {
       "slug": "mmr-moogs-mineshafts-reimagined",
@@ -314,9 +314,12 @@
       "batch": "4b"
     },
     {
-      "slug": "tools-on-my-back",
-      "side": "client",
-      "batch": "4b"
+      "slug": "enhanced-equipment-display",
+      "side": "both",
+      "cf": true,
+      "cf_file_id": 8773281,
+      "batch": "4b",
+      "note": "Replaces Tools On My Back; client visuals and LAN inventory/profile sync. TLDB restrained profile; game playtest pending."
     },
     {
       "slug": "itemphysic-lite",
@@ -519,21 +522,48 @@
       "side": "both",
       "batch": "7",
       "cf": true,
-      "note": "проба 25 окт: только морские змеи и пиглины-палачи (остальные выключены конфигом и датапаком)"
+      "note": "РїСЂРѕР±Р° 25 РѕРєС‚: С‚РѕР»СЊРєРѕ РјРѕСЂСЃРєРёРµ Р·РјРµРё Рё РїРёРіР»РёРЅС‹-РїР°Р»Р°С‡Рё (РѕСЃС‚Р°Р»СЊРЅС‹Рµ РІС‹РєР»СЋС‡РµРЅС‹ РєРѕРЅС„РёРіРѕРј Рё РґР°С‚Р°РїР°РєРѕРј)"
     },
     {
       "slug": "lively-interactions",
       "side": "client",
       "batch": "7",
       "cf": true,
-      "note": "проба 25 окт: анимации блоков, только клиент"
+      "note": "РїСЂРѕР±Р° 25 РѕРєС‚: Р°РЅРёРјР°С†РёРё Р±Р»РѕРєРѕРІ, С‚РѕР»СЊРєРѕ РєР»РёРµРЅС‚"
     },
     {
       "slug": "forgified-fabric-api",
       "side": "client",
       "batch": "7",
       "version_id": "V9WdDUTx",
-      "note": "для Lively Interactions; 2.3.5 — последняя под NeoForge 21.1.259 (2.3.6 требует 262)"
+      "note": "РґР»СЏ Lively Interactions; 2.3.5 вЂ” РїРѕСЃР»РµРґРЅСЏСЏ РїРѕРґ NeoForge 21.1.259 (2.3.6 С‚СЂРµР±СѓРµС‚ 262)"
+    },
+    {
+      "slug": "libjf",
+      "side": "both",
+      "version_id": "V5JCqigQ",
+      "batch": "graphics",
+      "note": "LibJF 3.17.5: official class-loading concurrency fix; both sides retained for network agreement."
+    },
+    {
+      "slug": "respackopts",
+      "side": "client",
+      "version_id": "78FBNXT8",
+      "batch": "graphics",
+      "note": "РўРѕС‡РЅС‹Рµ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё, Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё СѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹Рµ CurseForge. LibJF РЅСѓР¶РµРЅ РЅР° СЃРµСЂРІРµСЂРµ РґР»СЏ СЃРµС‚РµРІРѕРіРѕ СЃРѕРіР»Р°СЃРѕРІР°РЅРёСЏ."
+    },
+    {
+      "slug": "crash-assistant",
+      "side": "client",
+      "batch": 13,
+      "cf": true
+    },
+    {
+      "slug": "simple-diving-gear",
+      "side": "both",
+      "batch": "aquatic",
+      "source": "curseforge",
+      "file_id": 6067684
     }
   ],
   "resourcepacks": [

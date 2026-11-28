@@ -1,0 +1,6 @@
+{
+  "libjf-config-ui-tiny.entry.json.read.fail.title": "Не удалось прочитать",
+  "libjf-config-ui-tiny.entry.json.read.fail.description": "Не удалось прочитать параметр из строки. Отредактируй файл настроек вручную.",
+  "libjf-config-ui-tiny.entry.json.write.fail.title": "Не удалось записать",
+  "libjf-config-ui-tiny.entry.json.write.fail.description": "Не удалось представить параметр строкой. Отредактируй файл настроек вручную."
+}

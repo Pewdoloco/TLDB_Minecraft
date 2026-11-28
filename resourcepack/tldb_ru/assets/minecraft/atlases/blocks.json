@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "simpledivegear:models/armor/divegear_layer_1"
+    }
+  ]
+}

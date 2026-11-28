@@ -1,0 +1,15 @@
+{
+  "key.categories.tldb_fixes": "The Long Dark Below",
+  "key.tldb_fixes.railway_control": "Управление локомотивом из вагонетки",
+  "key.tldb_fixes.railway_control.unavailable": "Этот сервер не поддерживает управление локомотивом из вагонетки.",
+  "tldb.config.efficiency_divisor": "Делитель бонуса «Эффективности»",
+  "tldb.config.efficiency_divisor.tooltip": "Делит бонус «Эффективности» у инструментов, ослабленных в текущем измерении. Значение 1 возвращает прежний бонус.",
+  "tldb.config.hide_mob_armor_glint": "Скрывать сияние брони мобов",
+  "tldb.config.hide_mob_armor_glint.tooltip": "Убирает только переливы зачарования на надетой броне мобов. Зачарования, защита и лут сохраняются.",
+  "tldb.config.hide_mob_held_item_glint": "Скрывать сияние предметов в руках мобов",
+  "tldb.config.hide_mob_held_item_glint.tooltip": "Убирает переливы зачарования на оружии и других предметах в руках мобов. Зачарования, урон и лут сохраняются.",
+  "tldb.config.fast_iris_held_item_vertices": "Быстрая геометрия оружия мобов с Iris",
+  "tldb.config.fast_iris_held_item_vertices.tooltip": "Использует существующий преобразователь Iris совместно с Sodium только для предметов в руках мобов. Работает на проверенной паре версий. Выключение возвращает обычную отрисовку.",
+  "tldb.config.cache_iris_held_item_serializer": "Кэшировать преобразователь оружия мобов с Iris",
+  "tldb.config.cache_iris_held_item_serializer.tooltip": "Убирает повторные поиски одного преобразователя геометрии. При регистрации нового кэш обновляется. Проверенная пара Iris/Sodium; только отрисовка."
+}

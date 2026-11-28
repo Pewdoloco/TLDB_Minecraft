@@ -1,0 +1,3 @@
+execute at @e[tag=tldb.test11.potion_target,distance=..4,sort=nearest,limit=1] run summon minecraft:potion ~ ~1.3 ~ {Tags:["tldb.test11","tldb.test11.control_bottle","tldb.test11.potion_probe"],Motion:[0.0d,-0.3d,0.0d],Item:{id:"minecraft:splash_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:strong_harming"}}}}
+data modify entity @e[type=minecraft:potion,tag=tldb.test11.control_bottle,sort=nearest,limit=1,distance=..6] Owner set from entity @s UUID
+tag @e[type=minecraft:potion,tag=tldb.test11.control_bottle,sort=nearest,limit=1,distance=..6] remove tldb.test11.control_bottle

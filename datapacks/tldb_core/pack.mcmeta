@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 48,
     "description": "The Long Dark Below — core tweaks"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "blueprint",
+        "path": "data_maps/dimension/modded_biome_slice_sizes\\.json"
+      }
+    ]
   }
 }

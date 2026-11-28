@@ -1,0 +1,1 @@
+execute if entity @s[type=minecraft:player] in minecraft:overworld positioned 1200 236 1200 if entity @s[dx=26,dy=5,dz=26] if entity @e[tag=tldb.test11.witch,limit=1,distance=..30] at @s run function tldb_testkit:v11/scene/witch_splash

@@ -1,0 +1,3 @@
+summon minecraft:husk ~ ~ ~ {NoAI:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",attributes:[{id:"minecraft:generic.max_health",base:450d}],Health:450f,Tags:["tldb.test11","tldb.test11.railway_mob","tldb.test11.railway_crowd"]}
+summon minecraft:husk ~0.62 ~ ~ {NoAI:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",attributes:[{id:"minecraft:generic.max_health",base:450d}],Health:450f,Tags:["tldb.test11","tldb.test11.railway_mob","tldb.test11.railway_crowd"]}
+summon minecraft:husk ~1.24 ~ ~ {NoAI:1b,Silent:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",attributes:[{id:"minecraft:generic.max_health",base:450d}],Health:450f,Tags:["tldb.test11","tldb.test11.railway_mob","tldb.test11.railway_crowd"]}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/soul_torch",
+  "textures": {
+    "torch": "hardcore_torches:block/unlit_soul_torch",
+    "particle": "hardcore_torches:block/unlit_soul_torch"
+  }
+}

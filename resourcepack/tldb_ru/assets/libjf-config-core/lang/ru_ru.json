@@ -1,0 +1,16 @@
+{
+  "libjf_config_core_v2.jfconfig.title": "Настройки LibJF",
+  "libjf_config_core_v2.jfconfig.watchForChanges": "Следить за изменениями",
+  "libjf_config_core_v2.jfconfig.watchForChanges.tooltip": "Автоматически перечитывать изменённые настройки",
+  "libjf_config_core_v2.errored_entry": "Не удалось отобразить параметр: %s",
+  "libjf_config_core_v2.presets": "Готовые наборы настроек",
+  "libjf_config_core_v2.default": "По умолчанию",
+  "libjf_config_core_v2.see-also": "См. также: %s",
+  "libjf_config_core_v2.reset": "Сбросить",
+  "libjf_config_core_v2.no-screen": "Экран настроек отсутствует",
+  "libjf_config_core_v2.no-screen.description": "Мод для отображения настроек не найден. Установи LibJF.",
+  "libjf_config_core_v2.edit": "Изменить",
+  "libjf_config_core_v2.true": "§aДа",
+  "libjf_config_core_v2.false": "§cНет",
+  "libjf_config_core_v2.null": "§dНе задано"
+}

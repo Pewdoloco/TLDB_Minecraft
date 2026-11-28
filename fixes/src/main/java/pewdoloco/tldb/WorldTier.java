@@ -81,6 +81,21 @@ public final class WorldTier {
 
     private WorldTier() {}
 
+    /** Halve only Efficiency's standard bonus, before Haste and the existing depth/world factors. */
+    public static double efficiency(Player player, double value) {
+        ItemStack tool = player.getMainHandItem();
+        if (UniqueLoot.idOf(tool) != null) return value;
+        boolean weakened = player.level().dimension() == Level.NETHER ? netherDig(tool) < 1.0
+                : player.level().dimension() == Level.OVERWORLD && tool.getItem() instanceof TieredItem ti
+                && ti.getTier() == Tiers.NETHERITE;
+        if (!weakened) return value;
+        var enchantment = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.EFFICIENCY);
+        int rank = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool);
+        double bonus = rank > 0 ? Math.min(value, (double) rank * rank + 1) : 0;
+        return value - bonus + bonus / TldbSettings.efficiencyDivisor();
+    }
+
     private static ResourceLocation id(String p) {
         return ResourceLocation.fromNamespaceAndPath("tldb", p);
     }

@@ -1,0 +1,13 @@
+{
+  "munch.options.title": "Анимации еды и питья",
+  "munch.options.enabled": "Анимации еды и питья",
+  "munch.options.enabled.tooltip": "Включить или выключить все анимации еды и питья.",
+  "munch.options.others": "Другие игроки и мобы",
+  "munch.options.others.tooltip": "Показывать откусывание еды и опустошение сосудов у других игроков и мобов.",
+  "munch.options.eating": "Откусывание еды",
+  "munch.options.eating.tooltip": "С каждым укусом еда уменьшается, пока не останется маленький кусочек.",
+  "munch.options.drinking": "Опустошение сосудов",
+  "munch.options.drinking.tooltip": "Уровень зелий, молока, мёда и похлёбок уменьшается по мере употребления.",
+  "munch.options.reset": "Вернуть исходные настройки",
+  "munch.options.reset.tooltip": "Вернуть все настройки анимаций еды и питья к исходным значениям."
+}

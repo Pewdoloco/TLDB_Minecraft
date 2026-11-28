@@ -1,0 +1,13 @@
+{
+  "libjf_web_v1.jfconfig.title": "Веб-служба LibJF v0",
+  "libjf_web_v1.jfconfig.serverIp": "Адрес сервера",
+  "libjf_web_v1.jfconfig.serverIp.tooltip": "Внешний IP-адрес или имя узла, передаваемое клиентам",
+  "libjf_web_v1.jfconfig.port": "Порт",
+  "libjf_web_v1.jfconfig.port.tooltip": "Порт размещения содержимого. 0 — случайный порт, −1 — порт Minecraft на сервере. Требуется перезапуск.",
+  "libjf_web_v1.jfconfig.portOverride": "Внешний порт",
+  "libjf_web_v1.jfconfig.portOverride.tooltip": "Порт, передаваемый клиентам для обратного прокси. Значение −1 выключает переопределение.",
+  "libjf_web_v1.jfconfig.maxConnections": "Предельное число подключений",
+  "libjf_web_v1.jfconfig.maxConnections.tooltip": "Максимальное число одновременных подключений к серверу",
+  "libjf_web_v1.jfconfig.enableFileHost": "Раздавать файлы",
+  "libjf_web_v1.jfconfig.enableFileHost.tooltip": "Размещать файлы из config/wwwroot как статические ресурсы"
+}

@@ -22,6 +22,8 @@ public final class EnchantCap {
     public static final int MAX = 3;
     /** Стоимость-метка в наковальне: результат убран из-за предела (экран показывает свой текст). */
     public static final int SENTINEL = 777;
+    /** Separate anvil feedback; do not confuse a forbidden rune with the three-rune limit. */
+    public static final int BARD_INFINITY_SENTINEL = 778;
 
     private EnchantCap() {}
 

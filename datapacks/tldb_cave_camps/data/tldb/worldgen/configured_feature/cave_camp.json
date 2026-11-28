@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:fossil",
+  "config": {
+    "fossil_structures": ["tldb:cave_camp"],
+    "overlay_structures": ["tldb:cave_camp"],
+    "fossil_processors": "minecraft:empty",
+    "overlay_processors": "minecraft:empty",
+    "max_empty_corners_allowed": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "key.categories.tldb_fixes": "The Long Dark Below",
+  "key.tldb_fixes.railway_control": "Operate locomotive from a minecart",
+  "key.tldb_fixes.railway_control.unavailable": "This server does not support locomotive controls from a minecart.",
+  "tldb.config.efficiency_divisor": "Efficiency bonus divisor",
+  "tldb.config.efficiency_divisor.tooltip": "Divides the Efficiency bonus of tools weakened by their dimension. 1 restores the former bonus.",
+  "tldb.config.hide_mob_armor_glint": "Hide mob armor enchantment glint",
+  "tldb.config.hide_mob_armor_glint.tooltip": "Hides only the overlay on worn mob armor. Enchantments, protection and drops are preserved.",
+  "tldb.config.hide_mob_held_item_glint": "Hide mob held-item enchantment glint",
+  "tldb.config.hide_mob_held_item_glint.tooltip": "Hides only the overlay on items held by mobs. Enchantments, damage and drops are preserved.",
+  "tldb.config.fast_iris_held_item_vertices": "Fast Iris mob held-item vertices",
+  "tldb.config.fast_iris_held_item_vertices.tooltip": "Uses the existing Iris serializer with Sodium only for mob-held items on the verified version pair. Disable to restore the reference rendering path.",
+  "tldb.config.cache_iris_held_item_serializer": "Cache Iris mob held-item serializer",
+  "tldb.config.cache_iris_held_item_serializer.tooltip": "Avoids repeated serializer lookups on the verified Iris/Sodium pair. Registration invalidates the cache. Rendering only."
+}

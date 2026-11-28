@@ -1,0 +1,1 @@
+execute if entity @s[type=minecraft:player] in minecraft:overworld positioned 1208 237 1208 if entity @e[type=minecraft:minecart,tag=tldb.test11.passenger,distance=..2,limit=1] run fill 1208 236 1208 1214 236 1208 minecraft:redstone_block

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/lantern",
+  "textures": {
+    "lantern": "hardcore_torches:block/unlit_lantern",
+    "particle": "hardcore_torches:block/unlit_lantern"
+  }
+}

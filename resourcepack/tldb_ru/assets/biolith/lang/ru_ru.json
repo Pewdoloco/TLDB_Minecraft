@@ -1,0 +1,21 @@
+{
+  "modmenu.descriptionTranslation.biolith": "Инструменты генерации мира от Terraformers",
+  "biolith.command.describe.header": "Параметры биома",
+  "biolith.command.describe.biome.vanilla": "Ванильный биом или биом датапака: ",
+  "biolith.command.describe.biome.terrablender": "Биом TerraBlender: ",
+  "biolith.command.describe.biome.moderner_beta": "Биом Moderner Beta: ",
+  "biolith.command.describe.biome.replacement": "Заменяющий биом: ",
+  "biolith.command.describe.biome.sub": "Выбранный подбиом: ",
+  "biolith.command.describe.biome.nearest": "Ближайший: ",
+  "biolith.command.describe.biome.none": "(нет)",
+  "biolith.command.describe.biome.scale": "Масштаб",
+  "biolith.command.describe.nonPlayer": "Команда вызвана вне игрока. Укажи сущность или координаты.",
+  "biolith.command.describe.notOurs": "Biolith не изменяет указанное измерение.",
+  "biolith.command.help": "Команды:\n  §9/biolith help§r — справка по командам Biolith\n  §9/biolith describe§r — сведения о биоме и шуме генерации",
+  "biolith.command.help.missing": "§eДля указанной команды нет справки.",
+  "biolith.command.help.describe": "§9/biolith describe [at (<entity>|<position>)]§r — сведения о шуме генерации и выборе биома",
+  "biolith.command.hint": "§6(Введи §9/biolith help§6 для справки по командам…)",
+  "biolith.world.minecraft.the_end": "Энд",
+  "biolith.world.minecraft.the_nether": "Незер",
+  "biolith.world.minecraft.overworld": "Верхний мир"
+}

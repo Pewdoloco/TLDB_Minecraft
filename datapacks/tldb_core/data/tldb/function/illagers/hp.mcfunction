@@ -1,2 +1,2 @@
 $attribute @s minecraft:generic.max_health base set $(hp)
-$data modify entity @s Health set value $(hp).0f
+execute store result entity @s Health float 0.001 run attribute @s minecraft:generic.max_health get 1000

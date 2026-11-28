@@ -1,0 +1,1 @@
+execute if entity @s[type=minecraft:player] in minecraft:overworld positioned 1228.5 237.0 1216.5 if block ~ ~ ~ minecraft:rail if block ~ ~ ~-1 minecraft:deepslate_bricks if block ~ ~ ~1 minecraft:deepslate_bricks unless entity @e[tag=tldb.test11.railway_crowd,distance=..135] run function tldb_testkit:v11/scene/railway_tunnel_group

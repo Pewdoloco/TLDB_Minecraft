@@ -1,10 +1,10 @@
-modLoader = "lowcodefml"
+modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "MIT"
 
 [[mods]]
 modId = "tldb_fixes"
-version = "1.41.1"
+version = "1.43.17"
 displayName = "The Long Dark Below: Fixes"
 authors = "Pewdoloco"
 description = '''Заплатки сборки The Long Dark Below: Hardcore Torches на выделенном сервере, Door Knocker не открывает укреплённые двери, мобы не бьют сквозь закрытые люки и стены, копание к звуку уважает чёрный список шахтёров.'''

@@ -469,6 +469,7 @@ def main(jar):
     ithil_armor(z)
     bard_models(z)
     depth_pick(z)
+    diving_textures(z)
     potion, overlay = load(z, "potion"), load(z, "potion_overlay")
     phial(potion, overlay, 1).save(os.path.join(OUT, "phial.png"))
     phial(potion, overlay, 0.5).save(os.path.join(OUT, "phial_half.png"))
@@ -476,5 +477,118 @@ def main(jar):
     print("ok:", sorted(os.listdir(OUT)))
 
 
+def diving_textures(z):
+    """Vanilla leather/barrel materials on the original 64x32 armour UVs.
+
+    Only Simple Diving Gear resources are emitted. The helmet UVs and item are
+    retained verbatim; no mod JAR, attributes or model geometry are modified.
+    Run with <client-1.21.1.jar> --diving-only for a surgical rebuild.
+    """
+    import json
+    from pathlib import Path
+
+    dest = Path(ROOT) / "resourcepack/tldb_ru/assets/simpledivegear"
+    textures = dest / "textures/models/armor"
+    textures.mkdir(parents=True, exist_ok=True)
+
+    def vanilla(path):
+        return Image.open(io.BytesIO(z.read("assets/minecraft/textures/" + path + ".png"))).convert("RGBA")
+
+    def leather(image):
+        # The mod has no vanilla leather tint provider, so bake the default dye colour.
+        image = image.copy()
+        for y in range(image.height):
+            for x in range(image.width):
+                r, g, b, a = image.getpixel((x, y))
+                if a:
+                    image.putpixel((x, y), (r * 160 // 255, g * 101 // 255, b * 64 // 255, a))
+        return image
+
+    iron = vanilla("models/armor/iron_layer_1")
+
+    def trim(image, box):
+        for y in range(box[1], box[3]):
+            for x in range(box[0], box[2]):
+                if image.getpixel((x, y))[3]:
+                    image.putpixel((x, y), iron.getpixel((x, y)))
+
+    with zipfile.ZipFile(Path(ROOT) / "mods/simpledivegear-10.0.0.jar") as mod:
+        original = Image.open(io.BytesIO(mod.read(
+            "assets/simpledivegear/textures/models/armor/divegear_layer_1.png"))).convert("RGBA")
+    outer = original.copy()
+    boots = leather(vanilla("models/armor/leather_layer_1"))
+    boots.alpha_composite(vanilla("models/armor/leather_layer_1_overlay"))
+    trim(boots, (0, 26, 16, 28))
+    trim(boots, (4, 30, 8, 32))
+    outer.paste(boots.crop((0, 16, 16, 32)), (0, 16))
+
+    # Each box is one standard humanoid body face. Wood remains at vanilla density.
+    side, top = vanilla("block/barrel_side"), vanilla("block/barrel_top")
+    for box in [(16, 20, 20, 32), (20, 20, 28, 32), (28, 20, 32, 32), (32, 20, 40, 32)]:
+        outer.paste(side.resize((box[2] - box[0], 12), Image.Resampling.NEAREST), box[:2])
+    for box in [(20, 16, 28, 20), (28, 16, 36, 20)]:
+        outer.paste(top.resize((8, 4), Image.Resampling.NEAREST), box[:2])
+
+    legs = leather(vanilla("models/armor/leather_layer_2"))
+    legs.alpha_composite(vanilla("models/armor/leather_layer_2_overlay"))
+    trim(legs, (16, 20, 40, 21))
+    # Small reinforced knee edges, rather than an iron suit.
+    for x in (4, 7):
+        trim(legs, (x, 25, x + 1, 28))
+    assert outer.size == legs.size == (64, 32)
+    assert outer.crop((0, 0, 32, 16)).tobytes() == original.crop((0, 0, 32, 16)).tobytes(), "helmet UV changed"
+    outer.save(textures / "divegear_layer_1.png")
+    legs.save(textures / "divegear_layer_2.png")
+
+    icons = dest / "textures/item"
+    icons.mkdir(parents=True, exist_ok=True)
+    for native, target in [("leather_leggings", "divelegs"), ("leather_boots", "diveboots")]:
+        icon = leather(vanilla("item/" + native))
+        icon.alpha_composite(vanilla("item/" + native + "_overlay"))
+        # Preserve the vanilla item silhouette; reinforce the waist/cuffs and toes.
+        bands = (4, 10) if target == "diveboots" else (2, 7)
+        for y in bands:
+            for x in range(16):
+                if icon.getpixel((x, y))[3]:
+                    shade = 150 + ((x + y) % 3) * 22
+                    icon.putpixel((x, y), (shade, shade, shade, 255))
+        icon.save(icons / (target + ".png"))
+    models = dest / "models/item"
+    models.mkdir(parents=True, exist_ok=True)
+    # Match the worn armour body (8x12x4), not the 16x16x16 barrel block.
+    # Minecraft model UVs use 0..16 independently on each axis of the 64x32 atlas.
+    tank_model = {
+        "parent": "minecraft:block/block",
+        "textures": {"tank": "simpledivegear:models/armor/divegear_layer_1",
+                     "particle": "minecraft:block/barrel_side"},
+        "elements": [{"from": [4, 2, 6], "to": [12, 14, 10], "faces": {
+            "north": {"uv": [5, 10, 7, 16], "texture": "#tank"},
+            "south": {"uv": [8, 10, 10, 16], "texture": "#tank"},
+            "west": {"uv": [4, 10, 5, 16], "texture": "#tank"},
+            "east": {"uv": [7, 10, 8, 16], "texture": "#tank"},
+            "up": {"uv": [5, 8, 7, 10], "texture": "#tank"},
+            "down": {"uv": [7, 8, 9, 10], "texture": "#tank"}}}],
+        "display": {
+            "gui": {"rotation": [15, 25, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+            "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
+            "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}}
+    }
+    (models / "divechest.json").write_text(json.dumps(tank_model, indent=2) + "\n", encoding="utf-8")
+    # Armour textures live outside block/ and item/ and are not automatically stitched.
+    # Register the existing atlas sprite rather than duplicating its PNG for the item.
+    atlas_path = Path(ROOT) / "resourcepack/tldb_ru/assets/minecraft/atlases/blocks.json"
+    atlas_path.parent.mkdir(parents=True, exist_ok=True)
+    atlas = json.loads(atlas_path.read_text(encoding="utf-8")) if atlas_path.exists() else {"sources": []}
+    entry = {"type": "minecraft:single", "resource": "simpledivegear:models/armor/divegear_layer_1"}
+    if entry not in atlas["sources"]:
+        atlas["sources"].append(entry)
+    atlas_path.write_text(json.dumps(atlas, indent=2) + "\n", encoding="utf-8")
+    print("ok: Simple Diving Gear vanilla materials; original helmet retained")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if "--diving-only" in sys.argv[2:]:
+        with zipfile.ZipFile(sys.argv[1]) as vanilla_jar:
+            diving_textures(vanilla_jar)
+    else:
+        main(sys.argv[1])

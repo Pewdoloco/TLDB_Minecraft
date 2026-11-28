@@ -1,0 +1,9 @@
+{
+  "feature": "tldb:cave_camp",
+  "placement": [
+    {"type": "minecraft:rarity_filter", "chance": 8},
+    {"type": "minecraft:random_offset", "xz_spread": {"type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 9}, "y_spread": 0},
+    {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"above_bottom": 6}, "max_inclusive": {"absolute": 130}}},
+    {"type": "minecraft:biome"}
+  ]
+}

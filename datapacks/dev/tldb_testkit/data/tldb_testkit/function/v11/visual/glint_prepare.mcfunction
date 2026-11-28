@@ -1,0 +1,13 @@
+# Real enchantments; toggling the overlay never writes these stacks.
+execute in minecraft:overworld run item replace entity @e[tag=tk.visual_busy] armor.head with minecraft:iron_helmet[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.glint_control] armor.head with minecraft:iron_helmet[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.visual_busy] armor.chest with minecraft:iron_chestplate[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.glint_control] armor.chest with minecraft:iron_chestplate[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.visual_busy] armor.legs with minecraft:iron_leggings[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.glint_control] armor.legs with minecraft:iron_leggings[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.visual_busy] armor.feet with minecraft:iron_boots[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.glint_control] armor.feet with minecraft:iron_boots[minecraft:enchantments={levels:{"minecraft:protection":4,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.visual_busy] weapon.mainhand with minecraft:iron_sword[minecraft:enchantments={levels:{"minecraft:sharpness":5,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.glint_control] weapon.mainhand with minecraft:iron_sword[minecraft:enchantments={levels:{"minecraft:sharpness":5,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.visual_busy] weapon.offhand with minecraft:bow[minecraft:enchantments={levels:{"minecraft:power":5,"minecraft:unbreaking":3}}]
+execute in minecraft:overworld run item replace entity @e[tag=tk.glint_control] weapon.offhand with minecraft:bow[minecraft:enchantments={levels:{"minecraft:power":5,"minecraft:unbreaking":3}}]

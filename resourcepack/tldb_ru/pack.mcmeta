@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 34,
     "description": "§6The Long Dark Below§r — перевод и ресурсы сборки"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "minecraft",
+        "path": "optifine/cem/(chest|chest_large|trapped_chest|trapped_chest_large|ender_chest)\\.jem"
+      }
+    ]
   }
 }

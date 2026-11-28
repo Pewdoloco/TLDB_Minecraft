@@ -1,0 +1,2 @@
+execute if entity @s[type=minecraft:player] at @s if dimension minecraft:overworld if entity @e[tag=tldb.test11.potion_target,distance=..4,limit=1] run function tldb_testkit:v11/scene/potions_hit
+execute if entity @s[type=minecraft:player] at @s unless entity @e[tag=tldb.test11.potion_target,distance=..4,limit=1] run tellraw @s {"text":"Подойди ближе чем на 4 блока к одной из целей сцены зелий.","color":"yellow"}

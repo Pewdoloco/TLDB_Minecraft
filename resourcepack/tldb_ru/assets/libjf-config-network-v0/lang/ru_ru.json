@@ -1,0 +1,7 @@
+{
+  "libjf-config-network-v0.modmenu.unavailable.title": "Недоступно",
+  "libjf-config-network-v0.modmenu.unavailable.description": "Служба настроек LibJF на сервере недоступна",
+  "libjf-config-network-v0.modmenu.denied.title": "Доступ запрещён",
+  "libjf-config-network-v0.modmenu.denied.description": "У тебя нет прав на изменение настроек этого сервера",
+  "overview.jfconfig.title": "Обзор серверных модов"
+}

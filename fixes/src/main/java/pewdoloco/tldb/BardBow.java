@@ -1,6 +1,7 @@
 package pewdoloco.tldb;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -15,7 +16,14 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * «Лук Барда» (уникальная находка, лук с custom_data tldb_unique:"bard_bow") и «Чёрная стрела» (стрела с custom_data
@@ -30,6 +38,7 @@ import net.minecraft.world.level.Level;
  *       метка появилась — тихий звук тетивы владельцу.</li>
  * </ul>
  */
+@EventBusSubscriber(modid = TldbFixes.MOD_ID)
 public final class BardBow {
     public static final String ID = "bard_bow";
     public static final String ARROW_KEY = "tldb_black_arrow";
@@ -45,6 +54,27 @@ public final class BardBow {
 
     public static boolean isBow(ItemStack s) {
         return ID.equals(UniqueLoot.idOf(s));
+    }
+
+    public static boolean forbidsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return enchantment.is(Enchantments.INFINITY) && isBow(stack);
+    }
+
+    /** Legacy/command-created Infinity stays stored for rollback, but grants no free ammunition. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void activeEnchantments(GetEnchantmentLevelEvent event) {
+        if (!event.isTargetting(Enchantments.INFINITY) || !isBow(event.getStack())) return;
+        event.getHolder(Enchantments.INFINITY).ifPresent(holder -> event.getEnchantments().set(holder, 0));
+    }
+
+    @SubscribeEvent
+    public static void legacyTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (!isBow(stack)) return;
+        var stored = stack.get(DataComponents.ENCHANTMENTS);
+        if (stored != null && stored.keySet().stream().anyMatch(e -> e.is(Enchantments.INFINITY)))
+            event.getToolTip().add(net.minecraft.network.chat.Component.literal("Бесконечность на этом луке не действует")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 
     public static boolean isArrow(ItemStack s) {

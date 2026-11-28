@@ -118,5 +118,28 @@
       "maxhostile": 160,
       "maxthis": 30
     }
+  },
+  {
+    "mob": [
+      "minecraft:skeleton"
+    ],
+    "persecond": 0.015,
+    "attempts": 20,
+    "amount": {
+      "minimum": 2,
+      "maximum": 5,
+      "groupdistance": 3
+    },
+    "addscoreboardtags": ["tldb.skeleton_squad"],
+    "conditions": {
+      "dimension": "minecraft:overworld",
+      "mindist": 24,
+      "maxdist": 40,
+      "minverticaldist": 0,
+      "maxverticaldist": 14,
+      "validspawn": true,
+      "maxhostile": 160,
+      "and": {"seesky": true, "mintime": 13000, "maxtime": 22999}
+    }
   }
 ]

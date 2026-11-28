@@ -84,6 +84,30 @@
     {
       "id": "luminous_beasts:ultimate_bestiary",
       "required": false
+    },
+    {
+      "id": "simpledivegear:divehelmetlighted",
+      "required": false
+    },
+    {
+      "id": "simpledivegear:netherdivehelmet",
+      "required": false
+    },
+    {
+      "id": "simpledivegear:netherdivehelmetlighted",
+      "required": false
+    },
+    {
+      "id": "simpledivegear:netherdivechest",
+      "required": false
+    },
+    {
+      "id": "simpledivegear:netherdivelegs",
+      "required": false
+    },
+    {
+      "id": "simpledivegear:netherdiveboots",
+      "required": false
     }
   ]
 }

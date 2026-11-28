@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/torch",
+  "textures": {
+    "torch": "hardcore_torches:block/smoldering_torch",
+    "particle": "hardcore_torches:block/smoldering_torch"
+  }
+}

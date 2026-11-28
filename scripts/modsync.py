@@ -3,6 +3,8 @@
   python -I scripts/modsync.py fetch    — скачать недостающие моды из modpack.json в mods/ (Modrinth, проверка sha512),
                                          записать точные версии в mods.lock.json
   python -I scripts/modsync.py deploy   — разложить mods/ в клиент и сервер по полю side
+  python -I scripts/modsync.py server   — обновить только рабочий сервер
+  python -I scripts/modsync.py client   — обновить только рабочий клиент
   python -I scripts/modsync.py status   — показать расхождения клиента/сервера с lock-файлом
 
 deploy удаляет из клиента/сервера только jar-файлы, которые сам туда положил раньше
@@ -21,6 +23,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 PACK = json.loads((ROOT / "modpack.json").read_text(encoding="utf-8"))
+PACK["paths"] = {name: str(ROOT / path) for name, path in PACK["paths"].items()}
 LOCK_PATH = ROOT / "mods.lock.json"
 MODS = ROOT / "mods"
 UA = {"User-Agent": "the-long-dark-below-modsync"}
@@ -40,14 +43,16 @@ def api(url):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA)))
 
 
-def cf_latest(kind, slug):
+def cf_latest(kind, slug, file_id=None):
     """CurseForge через CFWidget: новейший файл под нашу версию (для модов — ещё и под загрузчик)."""
     d = api(f"https://api.cfwidget.com/minecraft/{kind}/{slug}")
     loader = {"neoforge": "NeoForge"}.get(PACK["loader"], PACK["loader"])
     files = [f for f in d.get("files", []) if PACK["minecraft"] in f.get("versions", [])
              and (kind != "mc-mods" or loader in f.get("versions", []))]
+    if file_id is not None:
+        files = [f for f in files if int(f["id"]) == int(file_id)]
     if not files:
-        sys.exit(f"!! CF {slug}: нет файла под {PACK['minecraft']}")
+        sys.exit(f"!! CF {slug}: нет файла под {PACK['minecraft']}" + (f" с ID {file_id}" if file_id is not None else ""))
     f = max(files, key=lambda x: x["uploaded_at"])
     fid = int(f["id"])
     url = f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{urllib.parse.quote(f['name'])}"
@@ -65,8 +70,10 @@ def fetch():
         if pinned and (MODS / pinned["file"]).exists():
             continue
         if m.get("cf"):
-            info = cf_latest("mc-mods", slug)
+            info = cf_latest("mc-mods", slug, m.get("cf_file_id"))
             data = urllib.request.urlopen(urllib.request.Request(info["url"], headers=UA)).read()
+            if pinned and info["file"] == pinned["file"] and hashlib.sha512(data).hexdigest() != pinned["sha512"]:
+                sys.exit(f"!! CF {slug}: sha512 не совпал с закреплённым файлом")
             jar = zipfile.ZipFile(io.BytesIO(data))
             if "META-INF/neoforge.mods.toml" not in jar.namelist() and "META-INF/mods.toml" not in jar.namelist():
                 sys.exit(f"!! CF {slug}: в jar нет метаданных NeoForge")
@@ -162,9 +169,9 @@ def local_mods(side=None):
     return found
 
 
-def deploy():
+def deploy(sides=("client", "server")):
     lock = load_lock()
-    for side in ("client", "server"):
+    for side in sides:
         target = Path(PACK["paths"][side]) / "mods"
         target.mkdir(parents=True, exist_ok=True)
         want = wanted(side)
@@ -183,9 +190,11 @@ def deploy():
                 print(f"+ {side}: {name}")
         lock["deployed"][side] = sorted(want)
     save_lock(lock)
-    deploy_configs()
-    deploy_datapacks()
-    deploy_resourcepacks(lock)
+    deploy_configs(sides)
+    if "server" in sides:
+        deploy_datapacks()
+    if "client" in sides:
+        deploy_resourcepacks(lock)
 
 
 def deploy_resourcepacks(lock):
@@ -217,14 +226,14 @@ def deploy_local_resourcepack(src, dst):
         print(f"+ client resourcepack: {dst.name}")
 
 
-def deploy_configs():
+def deploy_configs(sides):
     """config/** (+ config_dev/** в dev) поверх config/ клиента и сервера.
     Защита: если файл на месте изменился после нашей прошлой раскладки (игрок в настройках или сам мод
     переписал) — НЕ перезаписываем, а предупреждаем. Забрать изменения в мастер: modsync.py pull <side> <путь>."""
     lock = load_lock()
     deployed = lock.setdefault("deployed_configs", {})
     roots = [ROOT / "config"] + ([ROOT / "config_dev"] if PACK.get("dev") else [])
-    for side in ("client", "server"):
+    for side in sides:
         for src, f in sorted((r, p) for r in roots if r.exists() for p in r.rglob("*") if p.is_file()):
             rel = f.relative_to(src).as_posix()
             dst = Path(PACK["paths"][side]) / "config" / rel
@@ -307,5 +316,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "pull":
         pull(sys.argv[2], sys.argv[3])
+    elif cmd in ("client", "server"):
+        deploy((cmd,))
     else:
         {"fetch": fetch, "deploy": deploy, "status": status}[cmd]()

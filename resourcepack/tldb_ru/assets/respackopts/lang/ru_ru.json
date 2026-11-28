@@ -1,0 +1,20 @@
+{
+  "respackopts.loadFailed": "Не удалось загрузить ресурспаки",
+  "respackopts.loadError": "Ошибка в настройках ресурспаков. Подробности находятся в журнале игры.",
+  "respackopts.configure": "Настроить",
+  "respackopts.jfconfig.title": "Настройки ресурспаков",
+  "respackopts.jfconfig.debugCommands": "Отладочные команды",
+  "respackopts.jfconfig.debugLogs": "Отладочный журнал",
+  "respackopts.jfconfig.debugLogs.tooltip": "Записывать сведения для отладки паков и самого мода. Требуется перезапуск.",
+  "respackopts.jfconfig.ioLogs": "Журнал доступа к ресурсам",
+  "respackopts.jfconfig.ioLogs.tooltip": "Записывать каждое обращение к ресурсу. Внимание: создаёт очень большие журналы! Требуется перезапуск.",
+  "respackopts.invalid": "Недопустимое значение",
+  "respackopts.dumpSucceeded": "Ресурс сохранён в %s",
+  "respackopts.dumpFailed": "Не удалось сохранить ресурс. Подробности находятся в журнале.",
+  "respackopts.reloadSucceeded": "Ресурсы и данные перезагружены",
+  "respackopts.reloadFailed": "Не удалось перезагрузить все ресурсы. Подробности находятся в журнале.",
+  "respackopts.versionText": "Версия %s, версия метаданных Respackopts %s",
+  "respackopts.invalidId": "Недопустимый идентификатор",
+  "respackopts.snippet.success": "Фрагмент выполнен, результат: %s",
+  "respackopts.snippet.failed": "Не удалось выполнить фрагмент: %s"
+}

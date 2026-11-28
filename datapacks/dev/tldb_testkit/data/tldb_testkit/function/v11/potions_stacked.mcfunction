@@ -1,0 +1,1 @@
+execute if entity @s[type=minecraft:player] in minecraft:overworld positioned 1200 236 1200 if loaded ~ ~ ~ if loaded ~99 ~ ~31 if entity @s[dx=31,dy=5,dz=31] run give @s minecraft:splash_potion[minecraft:max_stack_size=4,minecraft:custom_data={tldb_test11:1b},minecraft:potion_contents={potion:"minecraft:strong_harming"}] 4
