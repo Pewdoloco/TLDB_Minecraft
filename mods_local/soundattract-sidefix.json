@@ -1,0 +1,32 @@
+{
+  "task": "TASK-0007",
+  "bug": "BUG-0005",
+  "version": "6.3.8d",
+  "file": "soundattract-6.3.8d.jar",
+  "original_sha512": "a4cff185d36cd4aa00ff507efe3b33b9bf7e5905592fd2189a280f736b7aba60ea2435393edb57d448a8cac4d37ec19353c4e524cd47713e39a1bdbd3f9ec9ec",
+  "patched_sha512": "6facd039b715c38cd2e53a542412fe6144d821e0544834534ffa09f5f43e3a74e9378a8e5e05165bff32e4a05722fff5a704c0ce281268fe035960d71e4a71a9",
+  "changed_entries": [
+    "soundattract.mixins.json"
+  ],
+  "preserved_entries": 368,
+  "common_mixins": [
+    "HurtByTargetGoalMixin",
+    "LivingEntityLosMixin",
+    "SensingMixin",
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "EntityMixin",
+    "SnowballMixin",
+    "ThrownPotionMixin",
+    "MobAccessor"
+  ],
+  "client_mixins": [
+    "ItemInHandLayerMixin",
+    "HumanoidArmorLayerMixin",
+    "SimpleTextureMixin",
+    "HttpTextureMixin",
+    "SimpleTextureTextureImageMixin",
+    "NativeImageAccessor"
+  ],
+  "client_effective_order_unchanged": true
+}
