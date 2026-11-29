@@ -18,17 +18,50 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check_project.ps
 
 Первая команда — тот же общий контроль, что и кнопка Check Project.cmd. Вторая запускает только полный валидатор документов. Третья дополнительно проверяет сами инструменты, защиту серверного запускателя на fixtures и настоящий hook во временных маленьких Git-репозиториях; исходный индекс проекта не изменяется. Полный тест hook требует установленного локального pre-commit и обычного Windows-окружения: ограниченная среда Codex может блокировать оболочку Git.
 
+Полный `-Tests` — **69 тестов**, включая интеграцию с двумя оригинальными JAR в игнорируемом `mods/`: `soundattract-6.3.8d.jar` и `spark-1.10.124-neoforge.jar`. Нужен существующий JDK21 по `java` в modpack.json. Soundattract брать из download cache, а не из `mods_local`: там другой, исправленный override. Скрипты проверяют закреплённые хеши; недостающие JAR не скачиваются автоматически. Minecraft не запускается, но Java выполняет маленький protobuf fixture/reader.
+
+Для приёмки нужны **69/69 и ноль skips/errors/failures**, отдельно от exit 0. `test_project_hook.py` пропускает два теста без Windows/pre_commit; такой запуск не подтверждает проверку hook. Fixtures hook подключают пакеты текущего интерпретатора через .pth и сами по себе не доказывают новую установку из lock.
+
 ## Локальная настройка после клонирования
 
-В этой рабочей папке `.venv` уже настроена. Для повторения на Windows x64 с Python 3.14:
+В основной рабочей папке `.venv` уже настроена; повторно создавать или устанавливать в неё зависимости ради bootstrap не нужно. Следующие команды выполнять в **отдельном новом checkout**, в отдельном процессе PowerShell, на Windows x64 с CPython 3.14.6. Меняются только файлы и Git config этого checkout. TEMP/TMP задаются до ensurepip: системный temp в ограниченной среде ранее давал отказ.
 
 ```powershell
+if (Test-Path -LiteralPath '.venv') { throw 'Use a new checkout with no .venv' }
+$qaTemp = Join-Path (Get-Location) 'scratch\qa-temp'
+[void][IO.Directory]::CreateDirectory($qaTemp)
+$env:TEMP = $qaTemp
+$env:TMP = $qaTemp
+$env:PRE_COMMIT_HOME = Join-Path (Get-Location) 'scratch\pre-commit-cache'
+$env:PIP_CONFIG_FILE = 'NUL'
+$qaWheels = Join-Path (Get-Location) 'scratch\qa-wheels'
 python -I -B -m venv .venv
-& '.\.venv\Scripts\python.exe' -I -m pip install --index-url https://pypi.org/simple --require-hashes -r requirements-dev.lock
+if ($LASTEXITCODE -ne 0) { throw 'venv failed' }
+& '.\.venv\Scripts\python.exe' -I -B -m pip --isolated --disable-pip-version-check download --index-url https://pypi.org/simple --no-cache-dir --require-hashes --only-binary=:all: --dest $qaWheels -r requirements-dev.lock
+if ($LASTEXITCODE -ne 0) { throw 'Download failed; see the verified offline option below' }
+& '.\.venv\Scripts\python.exe' -I -B -m pip --isolated --disable-pip-version-check install --no-index --find-links $qaWheels --no-cache-dir --require-hashes --only-binary=:all: -r requirements-dev.lock
+if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
+& '.\.venv\Scripts\python.exe' -I -B -m pip --isolated --disable-pip-version-check check
+if ($LASTEXITCODE -ne 0) { throw 'pip check failed' }
+& '.\.venv\Scripts\python.exe' -I -B -m pre_commit validate-config
+if ($LASTEXITCODE -ne 0) { throw 'pre-commit config failed' }
 git config core.hooksPath .githooks
 ```
 
 Все пакеты устанавливаются в проектную `.venv`, глобальные Python/Java/PATH не меняются. `requirements-dev.lock` фиксирует pre-commit и все его зависимости с SHA256 для проверенного Windows/Python 3.14. Другие версии Python/ОС не считать проверенными этим lock-файлом и не обновлять его автоматически. Прямые проверки документации не требуют установки framework.
+
+Каталог `$qaWheels` при проверке свежей загрузки должен быть новым и пустым. При недоступности PyPI разрешён заранее проверенный локальный wheelhouse: указать его в `$qaWheels` и выполнить установку с теми же `--no-index --require-hashes`. Результат offline не доказывает доступность свежей сетевой загрузки. Не обновлять lock или pip для устранения несовпадений без диагностики. В результат записать версии Python/pip/ОС, хеш lock и всех wheels, установленные версии, коды возврата и skips. Pip из ensurepip в lock не закреплён.
+
+После установки без игровых JAR можно выполнить **49 базовых тестов**:
+
+```powershell
+foreach ($qaTest in @('check_project', 'validate_docs', 'project_hook', 'server_smoke')) {
+    & '.\.venv\Scripts\python.exe' -I -B ("scripts/test_$qaTest.py")
+    if ($LASTEXITCODE -ne 0) { throw "Failed: $qaTest" }
+}
+```
+
+Ожидаются отдельные `Ran 4`, `Ran 22`, `Ran 2`, `Ran 21`, все `OK` без skips/errors/failures. Затем при наличии двух pinned JAR/JDK выполнить manual ниже — он сам вызывает полный `-Tests`, дублирующий запуск не нужен. Обычной правке документации все 69 тестов не требуются; [матрица выбора по типу задачи](QA_READINESS.md#предлагаемая-матрица-достаточных-проверок). При MSYS `NtCreateDirectoryObject` результаты не считать успешными: использовать разрешённое обычное Windows-окружение, не отключая проверки.
 
 Единственный существующий `.githooks/pre-commit` вызывает локальный runner. **Не выполнять `pre-commit install`**: в проекте уже настроен core.hooksPath. Отсутствие локального runner при коммите даёт понятную ошибку, проверки молча не пропускаются. Конфигурация содержит только local hooks над нашими скриптами; удалённых hook-репозиториев, форматирования и новых игровых зависимостей нет.
 
@@ -36,10 +69,10 @@ git config core.hooksPath .githooks
 
 ```powershell
 $env:PRE_COMMIT_HOME = Join-Path (Get-Location) 'scratch\pre-commit-cache'
-& '.\.venv\Scripts\python.exe' -I -B -m pre_commit run --all-files --hook-stage manual
+& '.\.venv\Scripts\python.exe' -I -B -m pre_commit run --all-files --hook-stage manual --verbose
 ```
 
-Этот режим проверяет рабочие файлы и тесты инструментов. Commit-стадия использует индекс. Кэши и временные fixtures остаются в существующем игнорируемом scratch; `.venv` уже исключена из Git. Установка инструментов не является результатом теста: фактические запуски записаны в [TESTING](TESTING.md), ограничения — в [ENVIRONMENT](ENVIRONMENT.md).
+Этот режим проверяет рабочие файлы и тесты инструментов. `--verbose` показывает отдельные количества/OK и возможные skips даже при Passed framework; для приёмки bootstrap сохранить этот вывод. Commit-стадия использует индекс. Кэши и временные fixtures остаются в существующем игнорируемом scratch; `.venv` уже исключена из Git. Установка инструментов не является результатом теста: фактические запуски записаны в [TESTING](TESTING.md), ограничения — в [ENVIRONMENT](ENVIRONMENT.md).
 
 Для расширенного аудита моделей: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_project.ps1 -Models`. Он использует существующий visual_audit.py и локально установленные ресурсы Minecraft. Проверка рендера всё равно требует игры. Сборку Java и server_smoke.py выполнять только для соответствующего изменения; серверный прогон требует остановленного игрового сервера.
 
