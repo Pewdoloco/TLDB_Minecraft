@@ -1,0 +1,107 @@
+# Совместимость инструментов и профилей
+
+Это проверенные границы QA, не полный повтор MODLIST. Прочие межмодовые связи сохраняются в истории и исходниках; неизвестное отмечается явно.
+
+
+### COMP-0001
+
+- Status: supported
+- Source: modpack.json, META-INF и первоначальный аудит OBS-0002/OBS-0003.
+- Components: инфраструктура QA
+- Related: none
+
+Исторические связи происхождения (не обязательные зависимости): TASK-0001.
+- Versions: Minecraft 1.21.1; NeoForge 21.1.259; JDK 21.0.12; tldb_fixes 1.43.17; telepoint 1.0.0
+- Constraint: В PATH Java 17; сборка использует явно выбранную 21. Игровой запуск в этом этапе не повторяется.
+
+
+
+### COMP-0002
+
+- Status: supported
+- Source: TASK-0003; официальная документация в ENVIRONMENT.
+- Components: инфраструктура QA
+- Related: none
+
+Исторические связи происхождения (не обязательные зависимости): TASK-0003.
+- Versions: Python 3.14.6; pre-commit 4.7.0; Git 2.55.0.windows.2
+- Constraint: Проверено на Windows x64/Python 3.14.6: .venv, lock с хешами, validate-config, pip check, ручная стадия и настоящий hook (TEST-0013). Core.hooksPath=.githooks сохранён, install не выполняется. Иные ОС/версии этим platform-specific lock не проверены.
+
+
+
+### COMP-0003
+
+- Status: limited
+- Source: OBS-0004; существующий серверный latest.log.
+- Components: инфраструктура QA
+- Related: none
+
+Исторические связи происхождения (не обязательные зависимости): TASK-0001.
+- Versions: Spark 1.10.124 NeoForge; Windows11/amd64; Java 21
+- Constraint: Серверный Java sampler подтверждён, async engine на Windows недоступен. Локальный экспорт/чтение и A/A трёх idle-профилей уже прошли; бой/FPS/настоящее изменение A/B этим не проверены. Точные команды версии и ограничения в modules/performance.md.
+
+
+
+### COMP-0004
+
+- Status: limited
+- Source: OBS-0004; проверенный bytecode GameTestHooks и официальные docs.
+- Components: инфраструктура QA
+- Related: none
+
+Исторические связи происхождения (не обязательные зависимости): TASK-0001.
+- Versions: NeoForge GameTest API 21.1.259; текущий production launch
+- Constraint: API присутствует, но production его отключает. JUnit и Gradle в минимальном этапе не внедряются.
+
+
+
+### COMP-0005
+
+- Status: limited
+- Source: Локальный byte-level аудит оригинала и runtime TEST-0014 после исправления.
+- Components: Attract to Sound physical sides
+- Related: BUG-0005, TEST-0017, TEST-0018
+
+Исторические связи происхождения (не обязательные зависимости): TASK-0007, BUG-0005, TEST-0017, TEST-0018.
+- Versions: Soundattract 6.3.8d + TLDB sidefix; NeoForge 21.1.259/Minecraft 1.21.1.
+- Constraint: Dedicated server проверен: ERROR/FATAL=0. Все class/resource payload прежние, на клиенте сохраняется прежний порядок 15 регистраций. Рабочий physical client через CurseForge дошёл до главного меню, все шесть target-классов загружены без ошибок Attract to Sound. Новая сцена звука/экипировки в игровом мире пока не пройдена; полный TEST-0018 остаётся planned.
+
+
+### COMP-0006
+
+- Status: limited
+- Source: Текущие mods.lock.json, исходники адаптеров и сохранённые результаты; TASK-0016, contracts-and-devkits.md.
+- Components: enhanced-ai, improved-mobs, attract-to-sound
+- Related: OBS-0010, TEST-0007, BUG-0007, BUG-0008
+- Versions: enhanced-ai 4.2.4.0; improved-mobs 1.21.1-1.16.0.b-neoforge; attract-to-sound 6.3.8d
+- Constraint: IM атрибуты/экипировка, EAI память/копка/лидерство, ATS слух/скрытность; MinerTool восстанавливает кирку вместо щита. Не менять один слой без остальных.
+
+
+### COMP-0007
+
+- Status: limited
+- Source: Текущие mods.lock.json, исходники адаптеров и сохранённые результаты; TASK-0016, contracts-and-devkits.md.
+- Components: simple-diving-gear, hardcore-torches, lambdynamiclights, iris
+- Related: INV-0003, INV-0008, INV-0009, TEST-0005, TEST-0006
+- Versions: simple-diving-gear 10.0.0; hardcore-torches 1.21.0-2.7; lambdynamiclights 4.8.11+1.21.1; iris 1.8.14-beta.1+1.21.1-neoforge
+- Constraint: Серверный dynlight и оба клиентских фильтра используют воду у глаз; максимум допустимого света двух рук, фонари 15/10. Нативные PASS не доказывают рендер.
+
+
+### COMP-0008
+
+- Status: limited
+- Source: Текущие mods.lock.json, исходники адаптеров и сохранённые результаты; TASK-0016, contracts-and-devkits.md.
+- Components: поезд; HUD; сеть
+- Related: INV-0009, INV-0006, TEST-0009
+- Versions: tldb_fixes 1.43.17; Minecraft 1.21.1 / NeoForge 21.1.259; обе стороны
+- Constraint: Сцепки/локомотив/таран/броня — сервер; J и HUD — клиент. Сервер выводит действие из руки и места игрока, ограничение 5 тиков. LAN и полный рейс не проверены новым прогоном.
+
+
+### COMP-0009
+
+- Status: limited
+- Source: Текущие mods.lock.json, исходники адаптеров и сохранённые результаты; TASK-0016, contracts-and-devkits.md.
+- Components: iris, sodium, more-darkness
+- Related: INV-0008, INV-0003, INV-0009, BUG-0004
+- Versions: iris 1.8.14-beta.1+1.21.1-neoforge; sodium mc1.21.1-0.8.13-neoforge; more-darkness 2.0.1+1.21.1+neoforge
+- Constraint: Мост/кэш ограничены точной парой Iris/Sodium в коде; флаг disableWithShaders не доказывает отключение расчёта More Darkness. Проверить поверхность, воду, луну, свет и frametime, не один кадр.

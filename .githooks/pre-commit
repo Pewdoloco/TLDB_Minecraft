@@ -1,4 +1,5 @@
 #!/bin/sh
 # Git for Windows executes this hook with its bundled sh.
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check_project.ps1 -Staged
+# TASK-0003: one local runner; index validation never relies on unstaged fixes.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check_project.ps1 -Hook
 exit $?

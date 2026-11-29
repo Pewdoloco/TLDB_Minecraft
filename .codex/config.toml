@@ -1,0 +1,8 @@
+# TASK-0017: project-scoped orchestration; inherited permissions/model remain unchanged.
+developer_instructions = """
+В проекте The Long Dark Below основной агент — координатор. Соблюдай AGENTS.md и docs/SUBAGENTS.md; используй docs/DELEGATION.md для выдачи файлов и регистрации результатов. Запускай субагентов только по обоснованной необходимости или для проверки TEST-0023; наличие профиля не является основанием запуска. Независимый Reviewer обязателен для архитектуры, игровых механик, межмодовой совместимости, сети, сохранений, инвариантов и Release. Простые локальные исправления и документацию координатор может проверить сам. Не ослабляй безопасность и полномочия. Не создавай commit без отдельного разрешения.
+"""
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3

@@ -1,6 +1,6 @@
 # Датапаки сборки
 
-`modsync deploy` копирует паки отсюда (папки с `pack.mcmeta`, а также `vendor/*.zip`, если появятся) в `world/datapacks` сервера.
+`modsync deploy` копирует паки отсюда (папки с `pack.mcmeta`, а также `vendor/*.zip`, если появятся) в `<level-name>/datapacks` сервера: имя читается из server.properties, при отсутствии используется world.
 
 ## tldb_core
 
