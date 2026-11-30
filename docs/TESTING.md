@@ -1,6 +1,42 @@
 # Проверки и результаты
 
-Текущий QA-этап не запускает Minecraft. Статический контроль, тест проверяющего инструмента, сборка и игровое подтверждение учитываются отдельно. Исторические pass привязаны к указанным версиям/условиям и не означают свежий прогон. Ручные игровые действия и очистка подробно сохранены в [PLAYTEST](PLAYTEST_1.1.md).
+### TEST-0029
+
+- Status: pass
+- Source: TASK-0021; принятые пользователем TASK-0020/TEST-0028, подготовка постоянного Development deploy.
+- Components: synchronized Development client/server fixes JAR; smoke_skel
+- Related: TASK-0021, TEST-0028, DEC-0011, INV-0001, INV-0006
+- Procedure: После утверждения: source/candidate/три JAR hashes, запуск обеих сторон с одним JAR, вход реального игрока, native verify_posture19 и free/crawl/iron_door_open по одной корректной попытке; existing server_smoke recovery/normal end/stop, проверка постоянных JAR/настроек/участка. Independent review результата перед commit.
+- Expected: Совпадение SHA256 всех трёх постоянных JAR с TEST-0028 кандидатом; успешный client startup/join без новых ошибок mixin/network,19 native checks и3 контроля PASS, штатная очистка. Это узкий integration smoke, не повтор всей30матрицы и не её замена.
+- Preconditions: Утверждение плана TASK-0021; остановленные Minecraft-клиент и сервер перед заменами, проверенный backup и исходные hashes, реальный игрок для smoke.
+- Cleanup: End/own entities/tickets, stop/server.properties restore; при неуспехе вернуть все три прежних JAR и не создавать успешный deployment-коммит. При успехе новые JAR остаются постоянно установленными; основные миры не запускать.
+- Result: Permanent Development JAR SHAce13a6cf…c77c4c1d во всех3путях; обновлённый клиент запущен заново/подключился. Session24c87ed3-0500-4764-aebb-e3f57f486518: native19/19, free19/crawl52/iron_door_open25 PASS, full bbox/дверь целы. End1368/player/own entities,2tickets удалены/исходные5 сохранены, server exit0/success=true/errors=[]/properties restored/primary metadata unchanged; pending отсутствует. Три client ERROR pride/GeckoLib calm_idle/fzzy Terralith присутствовали в baseline14:26 до rollout, новых startup/mixin/network ошибок не обнаружено; полной render-проверки нет. Receipt/raw/client baseline — scratch/qa/dweller-deploy. Natural/LAN/Release/crash/late entities/trace-I/O fault injection открыты. Independent review deployment/первичных результатов принято; замечание к устаревшему HANDOFF исправлено перед commit.
+
+### TEST-0028
+
+- Status: pass
+- Source: TASK-0020, запрос пользователя30ноября2026: причины BUG-0013/0015, согласовать исправления и затронутые регрессии без ослабления приёмки.
+- Components: Cave Dweller posture/navigation; собственный адаптер; dev-пилот; EAI/fortified
+- Related: TASK-0020, TEST-0027, BUG-0013, BUG-0015, BUG-0014, COMP-0006, DEC-0009, INV-0001, INV-0002, INV-0006
+- Procedure: После согласования: короткая причинная трасса прежней механики, узкие проверки/сборка/review патча, затем новая матрица10×3 и четыре контроля. [Конкретный порядок и критерии](modules/dweller-pilot.md#повторная-приёмка-test-0028).
+- Expected: Три корректных PASS на конфигурацию за≤600тиков, физически допустимые позы/движение, целые укрепления, законное преодоление обычных препятствий; старые FAIL/INCONCLUSIVE сохранены. Ни один guard/критерий не ослаблен ради PASS.
+- Preconditions: План/игровые правки согласованы пользователем; независимый Reviewer; точные JAR/геометрия/условия прежнего smoke_skel, реальный игрок Survival и существующие snapshot/lock/recovery.
+- Cleanup: Штатно вернуть участок/игрока/свои сущности и tickets; исходные server JAR/properties по SHA, свой сервер остановлен, pending отсутствует. Чужие ресурсы не удалять.
+- Result: Fixed session229fc881-1336-4516-892b-7b07a1013eb6:30/30 основных PASS +4/4 контроля,0 FAIL/INCONCLUSIVE; native19/19, reader12/12, сборка/QUICK успешны. Baseline6dde3170… отдельно подтвердил реальные gap0→STANDING и сохранил FAIL321/I17. Условия/600/full bbox/fortified guards сохранены. End1368/player/own entities/2tickets и original JAR/properties возвращены, свой сервер exit0, runner success=true/errors=[]/preservation=true; shutdown WARN Spark сохранён отдельно, не скрыт. Доказательства/ограничения/непроведённое — modules/dweller-pilot.md и scratch/qa/dweller-posture/final/receipt.json. TEST-0027 по-прежнему fail, полный TASK-0009/Release/LAN не закрыты; независимое финальное evidence-review принято без блокирующих расхождений.
+
+### TEST-0027
+
+- Status: fail
+- Source: TASK-0009; пользователь явно согласовал план пилота Cave Dweller 2026-11-29.
+- Components: Cave Dweller; Enhanced AI; fortified; dev/testkit; восстановление тестового участка
+- Related: OBS-0010, COMP-0006, DEC-0009, BUG-0009, BUG-0010, BUG-0011, BUG-0012, BUG-0013, BUG-0014, BUG-0015, INV-0001, INV-0002, INV-0006, INV-0007, INV-0009
+- Procedure: 10 конфигураций × 3 попытки и контрольные сцены, 600 игровых тиков; [план и исполнение](modules/dweller-pilot.md).
+- Expected: Раздельные PASS/FAIL/INCONCLUSIVE; укрепления сохранены, доступный путь работает, результаты и очистка подтверждены.
+- Preconditions: Только существующий smoke_skel с testkit; один реальный игрок Survival, остановленные конфликтующие процессы, снимок участка/игрока.
+- Cleanup: Восстановить ограниченный участок/игрока, удалить только свои сущности/дроп, сохранить recovery при ошибке; основной мир не использовать.
+- Result: 29–30ноября2026: серия выполнена, игровая приёмка не пройдена. Итоговая матрица10×3:15 PASS/3 FAIL/12 INCONCLUSIVE; один ранний диагностический INCONCLUSIVE калитки сохранён дополнительно, native step реально подтверждён после возобновления. BUG-0013 — 3/3 отказа открытой железной двери; BUG-0015 — 12 ранних остановов люков. Контроли, normal end/logout успешны. Runtime08 штатно завершён, 1368 блоков/игрок восстановлены, 14 добавленных tickets сняты с сохранением исходных пяти, исходные JAR/properties возвращены по SHA256, pending/порт/своя JVM отсутствуют, основной мир прежний по метаданным. Исходные логи/счётчики/границы — modules/dweller-pilot.md и scratch/qa/dweller-pilot/final/receipt.json. Компиляция/10 reader-тестов прежнего этапа не подменяют игру; 69/bootstrap/Subagents не повторялись. Аварийный restart/persisted late entities не проверены.
+
+Исторический инфраструктурный QA-этап не запускал Minecraft; игровой пилот учтён отдельно в TEST-0027. Статический контроль, тест проверяющего инструмента, сборка и игровое подтверждение различаются. Исторические pass привязаны к указанным версиям/условиям и не означают свежий прогон. Прежние ручные игровые процедуры — [PLAYTEST](PLAYTEST_1.1.md).
 
 ### TEST-0026
 

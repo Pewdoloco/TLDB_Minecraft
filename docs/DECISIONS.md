@@ -2,6 +2,15 @@
 
 История существенных решений, основания и область действия. Заменённые записи сохраняются с ReplacedBy и причиной.
 
+### DEC-0011
+
+- Status: accepted
+- Source: TASK-0020: пользователь30ноября2026 явно согласовал предложение исправлений и TEST-0028; exact upstream JAR/baseline trace и результаты фиксированного прогона.
+- Components: Cave Dweller posture; собственный адаптер; существующий synchronized movement state
+- Related: TASK-0020, TEST-0028, BUG-0013, BUG-0015, DEC-0009, COMP-0006
+- Decision: Исправлять физический выбор позы и небезопасное расширение только адаптером Cave Dweller; сохранить исходные размеры, synced field, SPOTTED, таймеры/EAI/fortified/баланс. Отложенный безопасный reset — transient-only, с заменой новым запросом и retry без path; детали/границы — [пилот](modules/dweller-pilot.md#предлагаемые-изменения-после-согласования).
+- Reason: Upstream partial-shape→gap0→STANDING подтверждён реальными причинными трассами; увеличение окна/FLEE или ослабление collision guard не исправляет причину. TEST-0028 подтвердил30+4/native19, исходный TEST-0027 и непроведённые сценарии не переоцениваются.
+
 ### DEC-0001
 
 - Status: accepted

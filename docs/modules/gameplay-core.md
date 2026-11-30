@@ -27,10 +27,12 @@ WorldTier: незерит вне родного мира ослабляется 
 
 ### OBS-0010
 
+TASK-0020 / TEST-0028: Cave-only physical posture selector/guard проверен в controlled fixture30+4 PASS/native19; gap0→STANDING подтверждён baseline. Первоначальные TEST-0027 FAIL/I сохранены. Точные причины/ограничения/source-only deployment — [пилот](dweller-pilot.md#исполнение-test-0028); естественный AI/LAN/Release этим не подтверждены.
+
 - Status: confirmed
 - Source: AI_FEATURES.md; конфиги EAI/IM/ATS, MinerSenses/TouchSense/PlacedBlocks, Dweller mixins; Claude USER 2139/2142/2172/2236; живые журналы в STATUS.
 - Components: AI, слух, укрепление, Cave Dweller, скелеты/наездники, урон
-- Related: OBS-0009, INV-0007, INV-0008, INV-0009, COMP-0006, BUG-0007, BUG-0008, TEST-0007, DEC-0009
+- Related: OBS-0009, INV-0007, INV-0008, INV-0009, COMP-0006, BUG-0007, BUG-0008, BUG-0013, BUG-0015, TEST-0007, TEST-0027, DEC-0009
 
 Исторические связи происхождения (не обязательные зависимости): TEST-0007, TEST-0009, TEST-0010, TEST-0016, BUG-0005, TASK-0008.
 - Fact: EAI/IM/ATS выполняют разные связанные функции; незаметно менять их настройки при исправлении другой системы нельзя. Наблюдавшееся отступление не доказывает отсутствие агро.

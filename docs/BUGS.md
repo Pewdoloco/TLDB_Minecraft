@@ -1,5 +1,82 @@
 # Ошибки и диагностика
 
+### BUG-0013
+
+- Status: verified
+- Source: TEST-0027 runtime07, JSONL9af84ce7-dbaf-486a-9ce2-2a5ece194d57, попытки11–13.
+- Components: Cave Dweller; открытые двери; crawling/navigation
+- Related: TEST-0027, TEST-0028, TASK-0020, OBS-0010, COMP-0006, DEC-0009
+- Symptom: Открытая железная дверь в контролируемом проходе не преодолевается: 3/3 раза моб стоит X1208.75 с bbox0.5×2.7×0.5, затем obstacle-triggered FLEE наtick321; дверь остаётся открытой/целой, changes=[].
+- Cause: TASK-0020 статически установил дефект upstream pose selector: любая непустая shape в ногах даёт gap0, который updateMovementPosture преобразует в STANDING вместо проверки доступного подпространства. Это объясняет высоту2.7 перед проёмом2 и последующий штатный obstacle-FLEE; материал железа сам не меняет vanilla DOOR_OPEN. Path nodes/gap старых попыток не записывались; согласованный TEST-0028 baseline6dde3170… попытка3 теперь подтвердил runtime: достижимый DOOR_OPEN node, gap0, повторный запрос STANDING из updateMovementPosture и FLEE321. Причина подтверждена; последующий fixed-прогон приведён в Regression. [Первичные методы, доказанность и границы](modules/dweller-pilot.md#диагностика-и-предложение-task-0020-30-ноября-2026).
+- Fix: DwellerPosture + CaveDwellerPostureMixin: физический выбор существующей позы только Cave Dweller, центральная защита расширения/transient reset. Код скомпилирован, статически принят независимым Reviewer; TEST-0028 в игре успешен. Критерии TEST-0027 не ослаблены; независимый Reviewer принял фактические данные/cleanup, verified в проверенном стенде. Постоянный deploy не выполнялся.
+- Regression: Первоначальные3 FAIL321 и baseline FAIL321 сохранены. Fixed TEST-0028:3 PASS23/25/23 через прежнюю открытую железную дверь без разрушения/FLEE/overlap, crouch1.7 и возврат роста; весь набор30+4 PASS. Обычная естественная подземная сцена/LAN/Release этим не проверены.
+
+### BUG-0014
+
+- Status: verified
+- Source: TEST-0027 runtime07, oak_gate_closed попытка14; javap закреплённого neoforge-21.1.259-server.jar и Cave Dweller STEP_HEIGHT1.6.
+- Components: DwellerPilot; step-up collision probe
+- Related: TEST-0027, BUG-0011
+- Symptom: Линейный sweep объявляет пересечение при переходе (1209.0809987,301)→(1209.3143723,302.5); полный конечный bbox0.5³ свободен над закрытой калиткой. Итог INCONCLUSIVE, не баг ИИ.
+- Cause: Minecraft разрешает движение по Y, затем X/Z в зависимости от горизонтальных величин, а не по диагональному отрезку. Подъём1.5 соответствует верху калитки и укладывается в шаг1.6; runtime08 подтвердил полный native replay этого типа шага.
+- Fix: Независимо принят и реально проверен nativeGateStep (SHA92DCBA16…B3C24C805): только закрытая дубовая калитка, previousOnGround, положительный фактический deltaY≤maxUpStep, совпадение с верхом калитки, горизонтальное ограничение и native Entity.collideBoundingBox(delta)==delta. Полный текущий bbox, endpoint и solid guards сохранены.
+- Regression: Runtime08 30ноября, сессия d70543fa-a330-497d-889f-13c8509e5fc8, B:2: native_axis_replay accepted=true, grounded=true, подъём1.5≤1.6, support_top302.5, resolved==delta; проход38тиков, gate/соседи целы. Два прежних прохода через разрушение129/129 и этот step дают три PASS конфигурации; старый диагностический INCONCLUSIVE сохранён дополнительно. Replay доказывает совместимость со штатным resolver, не перехват исходного move-запроса.
+
+### BUG-0015
+
+- Status: verified
+- Source: TEST-0027 runtime07, JSONL9af84ce7-dbaf-486a-9ce2-2a5ece194d57, четыре состояния люков ×3.
+- Components: Cave Dweller; поза/хитбокс; люки; низкий проход
+- Related: TEST-0027, TEST-0028, TASK-0020, OBS-0010, COMP-0006
+- Symptom: Во всех12 попытках перед люком bbox увеличивается0.5→2.7 блока по высоте под сплошной крышейY302 при ногахY301, X≈1208.42…1208.65. Полный текущий bbox пересекает блоки крыши, guard завершает наtick17…20, блоки/люки прежние. Взлом/проход люков не подтверждены.
+- Cause: TASK-0020 нашёл тот же ошибочный gap0→STANDING у частичной shape люка и отсутствие collision guard в setMovementState/refreshDimensions. Это объясняет реальный рост тела под крышей после успешного раннего уменьшения; конкретный вызов в старой серии не трассировался. TEST-0028 baseline6dde3170… попытка4 теперь подтвердил gap1→0 и запрос STANDING именно из updateMovementPosture при current_block_fits толькоcrawl. Дополнительный опасный writer ChaseGoal.stop тоже запрашивает STANDING, но не являлся источником этого раннего роста. Это не ретроспективный sweep BUG-0011; пустой matched crawl-control проходит. [Доказательства и предложение](modules/dweller-pilot.md#диагностика-и-предложение-task-0020-30-ноября-2026).
+- Fix: Shape-aware selector и центральный guard с transient pending reset реализованы; independent static review принят. TEST-0028:19 native checks и12/12 игровых попыток люков PASS без overlap; текущий observer не ослаблен. Независимый Reviewer принял фактический результат/cleanup, verified в проверенном стенде; постоянный deploy не выполнялся.
+- Regression: Первоначальные12 INCONCLUSIVE и baseline I17 сохранены. Fixed: oak closed55/55/48 —crawl/intact; oak open206/206/283 —обычное разрушение; iron closed73/54/73 —crawl/intact; iron open600/600/600 —intact/no crossing/FLEE. Native checks:actual stop/null-path safety, рост после освобождения, stale request replacement/SPOTTED сохранены. Все полные bbox/соседи проверены, естественные сцены не заявляются.
+
+### BUG-0011
+
+- Status: verified
+- Source: Runtime04/05 TEST-0027, JSONL af7c991d-7653-481e-bc57-b4a8bf97a828 и 161ed53f-378e-4eaf-ae48-393a53e7e7c3.
+- Components: DwellerPilot; swept collision probe; crawling pose
+- Related: TEST-0027
+- Symptom: Низкий свободный контроль получил INCONCLUSIVE51 при обратной проекции стоячего bbox на часть пути, пройденную ползком.
+- Cause: Старый probe применял текущую высоту к предыдущей позиции. Новая телеметрия подтвердила переход 2.7→0.5 перед входом (x1207.7932179979898) и 0.5→2.7 после выхода (x1211.4645617186184); полный текущий bbox уже не пересекает крышу с краем X1211.
+- Fix: Для прошлой траектории используется общий объём двух поз; полный CURRENT bbox дополнительно проверяется по всем block collisions. Реальное endpoint-пересечение даёт INCONCLUSIVE/problem и запрещает PASS; размеры/положение записываются. Геометрия и линия не менялись ради успеха.
+- Regression: После исправления и независимой приёмки EF5D2B04…F4C74AC7 crawl PASS52, changes=[], полный bbox/траектория чистые. Solid сохранил укрепление и FLEE, bypass прошёл без изменений двери. Игровой код позы/ИИ не менялся.
+
+### BUG-0012
+
+- Status: verified
+- Source: Runtime05 TEST-0027; первый oak_door_closed; javap установленного enhancedai-4.2.4.0.jar.
+- Components: DwellerPilot; Enhanced AI direct ItemEntity drops; точная очистка
+- Related: TEST-0027, COMP-0006
+- Symptom: После удаления обеих половин дубовой двери попытка остановлена как INCONCLUSIVE foreign entity: собственный oak_door count1 не получил session-tag.
+- Cause: Runtime07 подтвердил каскадный дроп нижнего блока двери с breaker=null; привязки только к мобу/маркеру было недостаточно. Первоначальное объяснение direct EAI было неполным: этот отдельный путь реально существует (onEntityDestroyBlock → destroyBlock(false) → getDrops → ItemEntity), но не описывает весь каскад двери. Точная последовательность прежних запусков без трассировки не восстановлена.
+- Fix: BlockDropsEvent учитывает владение по точным поставленным клеткам/типу деревянной преграды, включая null-breaker; явный чужой actor запрещает PASS. Отдельный direct EAI канал требует Living marker нашего моба, тот же тик/место/тип/count1/фактическое разрушение и собственный one-direct-drop бюджет; обычный BlockDropsEvent его не расходует. Общей радиусной очистки нет.
+- Regression: Runtime07: шесть деревянных дверей прошли без чужого дропа, обе половины корректно удаляются; логи закрытой калитки отдельно подтвердили causal EAI drop. Ранние INCONCLUSIVE и точечная очистка подтверждённых UUID a71641b9-a3f1-4e21-bf6e-64a53f4632f1 /174e7c62-bb6a-4f31-9e69-896d423a5700 сохранены. Normal end вернул1368блоков/игрока; логи — TEST-0027.
+
+### BUG-0010
+
+- Status: verified
+- Source: Runtime03 TEST-0027, JSONL 48adb0e7-f3f9-4466-a51d-af78ffb12d83 и server log.
+- Components: DwellerPilot; диагностический тег CaveDwellerBrainMixin
+- Related: TEST-0027
+- Symptom: Вторая свободная попытка оборвалась на session tick20 с target diagnostic absent; raw цель/CHASE прошли предшествующий guard. Итог INCONCLUSIVE, не игровой FAIL.
+- Cause: Runtime04 подтвердил разницу фаз: session tick20 соответствовал entity_tick19, Brain обновляет теги только при mob.tickCount %20==0. Точная фаза прежней записи без entity_tick не измерялась; новая запись подтверждает воспроизводимый механизм ложного отказа.
+- Fix: Проверка отложена до mob.tickCount>=20; entity_tick добавлен в sample/observed. Компиляция и узкое независимое review успешны.
+- Regression: Runtime04 free прошёл за23тика, включая session tick20/entity_tick19, с действующей целью/CHASE/киркой; guard дождался тика моба. Normal end и ранее logout восстановили1368блоков/игрока, pendingнет. Низкий контроль отдельно INCONCLUSIVE по коллизии/позе, не регрессия этой правки.
+
+### BUG-0009
+
+- Status: verified
+- Source: Первый runtime пилота 2026-11-29, scratch/qa/dweller-pilot/runtime/server.log/server.json.
+- Components: DwellerPilot; NeoForge event registration; dev fixture
+- Related: TEST-0027, INV-0006
+- Symptom: Dedicated server не дошёл до Done при регистрации нового тестового подписчика.
+- Cause: NeoForge 21.1.259 запрещает @SubscribeEvent на абстрактный PlayerInteractEvent (IllegalArgumentException); javac и статическое review этого не обнаружили.
+- Fix: Подписка заменена на конкретные RightClickBlock/RightClickItem/LeftClickBlock/EntityInteract/EntityInteractSpecific; независимая проверка по установленному JAR и компиляция успешны. Игровые mixins не менялись.
+- Regression: Первый отчёт success=false сохранён; properties_restored=true, primary_world_unchanged=true, серверный JAR тогда возвращён по исходному SHA256. Повторный runtime02 дошёл до Done, команда dweller_pilot зарегистрирована и вернула статус smoke_skel; ERROR/FATAL при старте не обнаружены. Это приёмка регистрации, не игровых сценариев/восстановления пилота.
+
 Начальный реестр релевантных регрессий. Fixed ниже означает исторически исправлено, а не новый игровой прогон. Полная прежняя история сохраняется в [STATUS](STATUS.md); не все старые эпизоды уже получили отдельные карточки.
 
 ### BUG-0001

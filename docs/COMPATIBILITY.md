@@ -72,9 +72,9 @@
 - Status: limited
 - Source: Текущие mods.lock.json, исходники адаптеров и сохранённые результаты; TASK-0016, contracts-and-devkits.md.
 - Components: enhanced-ai, improved-mobs, attract-to-sound
-- Related: OBS-0010, TEST-0007, BUG-0007, BUG-0008
+- Related: OBS-0010, TEST-0007, TEST-0027, BUG-0007, BUG-0008, BUG-0013, BUG-0015
 - Versions: enhanced-ai 4.2.4.0; improved-mobs 1.21.1-1.16.0.b-neoforge; attract-to-sound 6.3.8d
-- Constraint: IM атрибуты/экипировка, EAI память/копка/лидерство, ATS слух/скрытность; MinerTool восстанавливает кирку вместо щита. Не менять один слой без остальных.
+- Constraint: IM атрибуты/экипировка, EAI память/копка/лидерство, ATS слух/скрытность; MinerTool восстанавливает кирку вместо щита. Не менять один слой без остальных. TEST-0027 выявил BUG-0013/0015; TASK-0020 исправил pose только Cave Dweller, TEST-0028 дал30+4 PASS/native19 при неизменных Brain/Miner/Bypass/EAI/blacklist. Это не проверка всей связки в естественной игре/LAN/Release, статус limited сохранён.
 
 
 ### COMP-0007

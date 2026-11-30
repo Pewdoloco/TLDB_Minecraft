@@ -1,4 +1,32 @@
-# Передача работы 29 ноября 2026
+# Передача работы 30 ноября 2026
+
+TASK-0020/TEST-0028 приняты пользователем; TASK-0021 permanent Development rollout и локальный commit утверждены. Текущие mods_local/client/server tldb_fixes-1.43.17.jar постоянно установлены с одинаковым SHA256 ce13a6cf4f4219722526b55a8b0a43dd519decc0a7d97651f189ce99c77c4c1d. Это актуальное состояние: старый8b86 не возвращать после успешного smoke. Исходники не менялись после принятого TEST-0028, никаких новых конфигов/версий/общего modsync не было.
+
+TEST-0029 pass: новый запуск обновлённого CurseForge клиента/успешный join, session24c87ed3-0500-4764-aebb-e3f57f486518, native19/19 и free19/crawl52/iron_door_open25 PASS. Дверь/соседи целы, full bbox guards сохранены. End1368/player/own entities выполнен, два новых tickets сняты, исходные5 сохранены. Сервер exec22667/Python20668 штатно остановлен, runner success=true/errors=[]/exit0/properties_restored=true/primary_world_unchanged=true по метаданным, pending/recovery нет. Клиент может оставаться открытым в меню; его не завершать автоматически.
+
+Доказательства и rollback: scratch/qa/dweller-deploy/deployment.json (phase deployed, backup всех3 старых8b86 JAR), receipt.json, raw JSONL/restored.nbt/native JSON, runtime/server.log/server.json, client.log, client-baseline-errors.json. deploy.py rollback только при остановленных клиенте/сервере и hash guards. TEST-0028 full30+4/native19 — scratch/qa/dweller-posture/final/receipt.json. Старые TEST-0027 FAIL/I/baseline FAIL321/I17 сохранены. Никакой повтор69/bootstrap/Subagents/checkpoint/полной30матрицы без новых входов не требуется.
+
+Клиентский лог не полностью чист: pride accesstransformer.cfg, GeckoLib animation.cave_dweller.calm_idle, fzzy Terralith modproperties ERROR найдены также в baseline14:26 до rollout; новые startup/mixin/network ошибки в smoke не обнаружены. Визуальный эффект calm_idle остаётся открытым, полной render проверки нет. WARN Spark при shutdown прежнего TEST-0028 сохранён. Natural/бой/LAN/full Release/crash recovery/pending/late persisted entities/trace-I/O fault injection остаются открытыми, широкая TASK-0009 не завершена.
+
+Локальная фиксация этой передачи: fix(dweller): correct collision-aware posture (TASK-0020). Фактический SHA/результат hook проверять по git log -1 и итоговому ответу; самоссылку SHA/amend не создавать. Состав21путь: игровой patch, opt-in pilot/reader/tests/testkit, связанные12docs и tracked Development JAR; raw scratch/worlds/backups/AGENTS вне commit. Push запрещён. Следующее действие — выбрать следующую игровую задачу из BACKLOG; permanent deploy уже выполнен, не планировать его заново. До завершения локальной фиксации проверять фактический Git/index, не предполагать commit по этому тексту.
+
+## Результат TASK-0020 до permanent rollout — история
+
+На этом этапе штатные JAR были8b86, fixed кандидат тестировался временно и окружение возвращалось; это не текущее состояние после TASK-0021. Полные причины, решение DEC-0011, исходные и исправленные матрицы — modules/dweller-pilot.md. Текущий статус BUG-0013/0015 verified в проверенном стенде, TASK-0020 done, TEST-0028 pass, TEST-0027 остаётся fail.
+
+## Предыдущая передача до TASK-0020 — история
+
+Ниже сохранены результаты и рекомендации первоначального пилота/подготовки; актуальное состояние описано выше.
+
+TASK-0009 / TEST-0027: пилот исполнен, игровая приёмка FAIL. [Итоговая матрица и ограничения](modules/dweller-pilot.md):15 PASS/3 FAIL/12 INCONCLUSIVE; дополнительный ранний INCONCLUSIVE калитки сохранён, native step допроверен30ноября. Открыты игровые BUG-0013 (открытая железная дверь) и BUG-0015 (поза/люки); ИИ/баланс/игровые mixins не менялись. BUG-0014 измерителя исправлен и проверен на реальном шаге: B:2,38тиков, native replay accepted=true.
+
+После прерывания восстановлен живой runtime08 (Python32604/Java22112/exec2742), частичной замены файлов не было. Теперь он штатно завершён, порт25565 свободен, этих PID нет. End вернул1368блоков/игрока; свои сущности/дроп отсутствуют, pending scene/server recovery/tmp нет. Сняты только14 добавленных forceload tickets, исходные пять сохранены. Исходный server JAR8b86d126…e332b и properties e446a277…c1c возвращены побайтно, level-name=world, клиент/mods_local прежние, основной мир не изменён по метаданным. Исторические backup/логи/restore-receipts оставлены как пассивные доказательства; старый properties-before-recovery от28ноября не удалялся. Больше запущенных ресурсов пилота нет, повторный --recover не нужен.
+
+Последний исходник DwellerPilot SHA92dcba16…b3c24c805 и scratch-кандидат9ac6e283…88aab87 проверены; штатный восстановленный JAR dev-команду не содержит. Основная серия A=9af84ce7-dbaf-486a-9ce2-2a5ece194d57, шаг B=d70543fa-a330-497d-889f-13c8509e5fc8; scratch/qa/dweller-pilot/final/receipt.json хранит явную выборку30 результатов, дополнительный диагностический запуск и SHA копий первичных данных. Runtime08/server.json success=true относится к запуску/очистке, не отменяет FAIL игровой матрицы. Непроведённое: аварийный restart/pending, late persisted entities, обычные естественные сцены; детали — модуль. Успешные bootstrap/69/Subagents/checkpoint/игровые сценарии без новых оснований не повторять. Git HEAD15e6973, новый commit/push не разрешался и не создавался.
+
+Следующий рекомендуемый выбор — ограниченная диагностика BUG-0013 с сохранением укреплений, затем разбор BUG-0015 и повтор12 остановленных сценариев. До выбора пользователя не расширять работу на исправление механик, Release или остальные сцены TASK-0009.
+
+История завершённых подготовительных этапов ниже сохраняется.
 
 Пользователь принял TASK-0019/TEST-0026 и разрешил локальный коммит только семи документов QA: DELEGATION, ENVIRONMENT, HANDOFF, PROGRESS, TESTING, WORKFLOW, QA_READINESS. Название: `docs(qa): record verified QA bootstrap and test readiness`; фактический SHA/результат штатного commit-hook брать из Git и итогового отчёта, без записи самоссылки SHA в этот коммит. Инфраструктурный этап завершён, можно возвращаться к согласуемым игровым задачам BACKLOG. Повтор bootstrap/69 тестов/Subagents/restore не требуется. Все открытые задачи, ограничения и исторические результаты ниже сохраняются; описание неизменённых HEAD/index в следующем абзаце относится к завершённой проверке bootstrap до этой отдельно разрешённой фиксации.
 
