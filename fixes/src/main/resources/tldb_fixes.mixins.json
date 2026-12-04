@@ -42,6 +42,7 @@
     "SoundAttractBreakReportMixin",
     "EaiMinerDigLogMixin",
     "SoundAttractParasiteStealthMixin",
+    "CatFearRevivalCompatMixin",
     "DoorKnockerWatchMixin",
     "DoorKnockerSearchWatchMixin",
     "RemovedEntitiesMixin",

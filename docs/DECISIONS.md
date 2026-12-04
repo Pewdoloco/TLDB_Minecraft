@@ -2,6 +2,15 @@
 
 История существенных решений, основания и область действия. Заменённые записи сохраняются с ReplacedBy и причиной.
 
+### DEC-0012
+
+- Status: accepted
+- Source: TASK-0022: пользователь2декабря2026 явно согласовал исправления BUG-0016/0018/0019 и TEST-0031, без ослабления критериев; annotation cbe426fb-00e9-4c13-bb95-f5c2c0f30e1a.
+- Components: Parasite overrides/eligibility; EAI join callbacks; CatFear/Hardcore Revival
+- Related: TASK-0022, TEST-0031, BUG-0016, BUG-0018, BUG-0019, COMP-0006
+- Decision: Сеять семь effective EAI false-ключей в summon и HIGHEST server-join только для tldb.parasite перед NORMAL EAI callbacks; дополнять ранний Tame guard проверкой Owner; оборачивать только три player-call-site CatFear с HR-KO guards, сохраняя исходные вызовы для не-KO и post-torn cleanup. QA-наблюдатель read-only/Dev-gated, отдельный client patch не вводится. Баланс/шансы/HR-конфиги/таймеры не меняются.
+- Reason: Причины подтверждены primary bytecode/NBT: неверный namespace+поздняя запись не обновляли cached callbacks, Cat/Parrot сохраняют Owner, живой HR-KO ошибочно выбирался повторно. TEST-0031 завершён4декабря2026:45server/компоненты и15client с camera/input/audio-render в прежних окнах; ограничения LAN/Release/natural/broad combat сохранены. [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
 ### DEC-0011
 
 - Status: accepted

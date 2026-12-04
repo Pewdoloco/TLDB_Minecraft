@@ -9,6 +9,8 @@ execute if score #age tldb.tmp matches ..-1 run return 0
 execute if data entity @s leash run return 0
 execute store result score #love tldb.tmp run data get entity @s InLove
 execute if score #love tldb.tmp matches 1.. run return 0
+# TASK-0022 / BUG-0018: Cat/Parrot save taming as Owner; retain Tame for the horse family.
+execute if data entity @s Owner run return 0
 execute if entity @s[nbt={Tame:1b}] run return 0
 
 execute store result score #result tldb.tmp run random value 1..20

@@ -1,5 +1,44 @@
 # Проверки и результаты
 
+### TEST-0031
+
+- Status: pass
+
+Актуальный итог: все обязательные ячейки закрыты; исторические промежуточные записи ниже не являются текущими блокерами.
+
+История H01 — адресный клиентский прогон3декабря:2из15, P1input в1400 PASS независимо; частичные manualaudio/render подтверждены, останки/отсутствиеповторного звукаI. P2input1190вокне, но lateноваяатака1305/endfreeze дала scannerFAIL; дополнительныйнеqacreeper2083 наблюдён, причинаоткрыта. Остальные13непроведены из-за остановкиComputerUse физическимEscape. Новыйстенд полностью exactrestored570/176configs/JARce13/properties/mainmetadata/process0/pending0. LAN/Release явноотложены; [остаточный план и результат](modules/cats-and-creepers.md#адресное-продолжение-клиентской-приёмки).
+
+Исторический итог H02: parasiteclient3/3 принят, P2post-lastinput1100/P3input360. Head_full1initial1400I(no manualinput), retryinput325Pиuserуспех, ноaborted1370/1400→общийI; остаются12headclientячеек(11ещёнепроведены). OBS-0033 staticFresh/EMFbreathingпуть/предложение, productionправокнет. H02полностьюrestored570/176configs/ce13JAR/properties/mainmetadata/process0/pending0; LAN/Releaseотложены. Старыеабзацынижеисторические.
+
+- Source: TASK-0022: пользователь запросил необходимые исправления BUG-0016/0018/0019 и затронутые регрессии после согласования.
+- Components: Parasite overrides/eligibility; CatFear player lifecycle; Hardcore Revival; client/server
+- Related: TASK-0022, TEST-0030, BUG-0016, BUG-0018, BUG-0019, COMP-0006, INV-0001, INV-0002, INV-0006, INV-0009
+- Procedure: После согласования конкретного плана — исправленный кандидат, изолированный smoke_skel с exact backup, native+игровые адресные проверки; [причины, полный объём и матрица](modules/cats-and-creepers.md#диагностика-и-предложение-task-0022). Паразит4условия×3, legacy/callbacks/save-load, native nonparasite/eligibility controls; head6условий×3 и связанный lifecycle. Игровое окно1200+не менее200восстановления после цикла, follow120/start10/stop5 сохраняются; I/FAIL не исключаются ради PASS.
+- Expected: Реально действующие семь исключений паразита и callback-состояние свежего/сохранённого экземпляра; ранний отказ для природного Owner/Tame при сохранении остальных guards/шанса; отсутствие повторной атаки KO/ошибок Hardcore Revival, полный cleanup кошки/игрока/seat/камеры/управления в прежних окнах. Старые FAIL/I сохраняются, отсутствующее наблюдение остаётся I.
+- Preconditions: Согласованный объём/independent review, неизменные pinned зависимости/конфиги, проверенный кандидат обеих сторон/rollback, живой подготовленный игрок, чистый участок без фоновых боевых помех.
+- Cleanup: Штатные stop/точное возвращение исходного тестового мира и временных client/server JAR/настроек; только собственные ресурсы, основной world не запускать, evidence сохранить.
+
+Историческая точка до финального завершения 3 декабря 2026: 35 серверных сцен, 48 eligibility, 9 native controls и 3 legacy×2 загрузки независимо приняты; input1 отдельно подтверждён пользователем/native через 7,60 блока/yaw−78, вне окна1400. Осталось10 head-сцен и полная очистка. Runtime04 прерван без report, причина неизвестна; runtime05 не запустил мир из-за JVM1455/невыделенных8GiB. При ~1,8GiB free virtual продолжение заблокировано ресурсом; heap/глобальные настройки не менялись. Properties штатно восстановлены, original570/основноймир/176config/4deployedtargets сверены, неполных заменнет. Pendingпользовательскийответ: освободитьпамятьилизакончитьдоступное/cleanup. Полный игровой PASS не присвоен; [актуальные категории](modules/cats-and-creepers.md#состояние-3-декабря-2026).
+Исполнение (промежуточное): 2 декабря2026 selective review принят, refresh66db выполнен; runtime02 SERVER READY, Atass подключён. В15:03 запущена группаA23, первая подтверждённая flush-копия QA0031_FLUSH_INITIAL.nbt SHA19bca8370405ee36973782a717268c03d97d84941e87acf825e5fb81ed7ffb4e содержит6 завершённых/1текущую сцену. Итоговые вердикты ещё не назначены; фактическое1400-окно/исключения EAI/cleanup/follow анализируются раздельно. До живых сцен один невалидный preflight с ещё не проиндексированными сущностями сохранён в логе; последующий native parasite snapshot успешен, это не полный игровой PASS.
+- Result: Завершён4декабря2026, PASS в согласованном адресном объёме:45server/48eligibility/9nativecontrols/legacy3×2 плюс15client, полные1400/цикл≤1200/post≥200 и фактические input после последнего восстановления внутри окна. Прямые клиентские подтверждения модели/камеры/управления/звука собраны; QA BUG-0020 исправлен/проверен, старые FAIL/I сохранены. Exact cleanup завершён, permanent rollout/commit нет; LAN/Release отложены. [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
+
+Исторический результат серверного этапа до адресной клиентской приёмки:
+
+ Все45сцен исполнены; independent45serverPASS=24base+21head,48eligibility/9nativecontrols/legacy3×2 и3отдельныхinputPASS. Общаяприёмка INCONCLUSIVE, статусblocked относится к недостающему in-windowcamera/input/fullaudio-render доказательству, а не продолжающемуся отказу памяти. Поздниеinput(+30377/+3151/+1794t) не выданы за1400-windowPASS. Runtime01/05failed, runtime04interrupted иnoDevaggregateFAIL/3invalidattempts сохранены отдельно. Мир570/176config/JARce13/properties/mainmetadata восстановлены, processes/listener/pending отсутствуют, sourcecandidate66db остаётся локально, commit/push нет. [Полные категории и37артефактовreceipt](modules/cats-and-creepers.md#финальный-результат-test-0031-3-декабря-2026).
+
+### TEST-0030
+
+- Status: fail
+- Source: Пользователь 30 ноября 2026 поручил продолжить TASK-0009 с кошками и разновидностями криперов, сначала представить план.
+- Components: Why Creepers Fear Cats; обычный/ядерный/паразит/заряженный Creeper; EAI/IM/ATS; testkit
+- Related: TASK-0009, COMP-0006, BUG-0016, BUG-0017, BUG-0018, BUG-0019, OBS-0032, INV-0001, INV-0002, INV-0006, INV-0009
+- Procedure: [План и первичные источники](modules/cats-and-creepers.md): 4 разновидности × 4 условия кошки × 3 попытки, 12 адресных контролей Breach/Angry, дополнительные возврат/прерывание/сохранение и отдельная голова крипера.
+- Expected: Раздельные доказанные исходы 48 основных попыток; полный возврат кошки/владельца/имени/управления, корректная судьба паразита/носителя и отсутствие остаточных временных состояний; неоднозначности не превращаются в PASS.
+- Preconditions: Сверенные активные JAR/config, существующий smoke_skel, реальные клиентские наблюдения, свободный участок и подтверждённый snapshot/recovery с покрытием взрывов; основные миры исключены.
+- Cleanup: Восстановить участок/игрока/правила/свойства, удалить только собственные UUID и tickets, штатно остановить свой сервер, сохранить evidence и проверить pending/остатки/основной мир.
+- Result: Исполнен30ноября, финальный аудит1декабря2026. Основные48серверных подпроверок успешны, следование11PASS/1I, repeat/restart3PASS, EAI12условий и3геометрических события записаны; разбор91сцены даёт77PASS/1I/13MANUAL, ручные13 —6PASS/1FAIL/6I, eligibility6 —5PASS/1FAIL. Совместимость parasite отдельно FAIL15пересекающихся сцен BUG-0016; приручённая Cat дошла до RNG18 — BUG-0018; полный head-cycle вызвал HardcoreRevival ERROR — BUG-0019. Выгрузка и полное управление после rejoin I; невалидные head-попытки/ранний observer не скрыты. Непроведённые audio/render/natural/LAN/Release/crash перечислены в модуле. Runner03 success=false/errors сохранены, exit0/forced=false/properties/main preservation=true; snapshot570/570 точно восстановлен,176config совпали с before-extras, JAR прежние, pending/сервер/listener отсутствуют. Исходники/механики не исправлялись; общий TEST-0030 FAIL. [Итог, источники и ограничения](modules/cats-and-creepers.md#итог-и-границы-доказательств).
+
 ### TEST-0029
 
 - Status: pass

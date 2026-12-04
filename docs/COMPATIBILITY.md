@@ -1,5 +1,7 @@
 # Совместимость инструментов и профилей
 
+TASK-0022 / DEC-0012: TEST-0031 PASS4декабря2026 на candidate66db:45server/компонентные проверки и15client, включая восстановление камеры/управления и звук/модель внутри полных окон. BUG-0016/0018/0019 verified в этом объёме; исходный TEST-0030 FAIL сохранён. LAN/Release отложены; natural/broad combat и OBS-0033 runtime-атрибуция не заявлены. Client/server/source JAR вновьce13, постоянного rollout нет. [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
 Это проверенные границы QA, не полный повтор MODLIST. Прочие межмодовые связи сохраняются в истории и исходниках; неизвестное отмечается явно.
 
 
@@ -72,9 +74,11 @@
 - Status: limited
 - Source: Текущие mods.lock.json, исходники адаптеров и сохранённые результаты; TASK-0016, contracts-and-devkits.md.
 - Components: enhanced-ai, improved-mobs, attract-to-sound
-- Related: OBS-0010, TEST-0007, TEST-0027, BUG-0007, BUG-0008, BUG-0013, BUG-0015
+- Related: OBS-0010, TEST-0007, TEST-0027, TEST-0030, BUG-0007, BUG-0008, BUG-0013, BUG-0015, BUG-0016, BUG-0018, BUG-0019
 - Versions: enhanced-ai 4.2.4.0; improved-mobs 1.21.1-1.16.0.b-neoforge; attract-to-sound 6.3.8d
 - Constraint: IM атрибуты/экипировка, EAI память/копка/лидерство, ATS слух/скрытность; MinerTool восстанавливает кирку вместо щита. Не менять один слой без остальных. TEST-0027 выявил BUG-0013/0015; TASK-0020 исправил pose только Cave Dweller, TEST-0028 дал30+4 PASS/native19 при неизменных Brain/Miner/Bypass/EAI/blacklist. Это не проверка всей связки в естественной игре/LAN/Release, статус limited сохранён.
+
+TEST-0030 выявил несовпадение namespace parasite overrides с установленными EAI/InsaneLib (BUG-0016), пропуск защиты реальной приручённой Cat (BUG-0018) и ERROR Hardcore Revival после player torn (BUG-0019). Успешные серверные кошачьи циклы не доказывают совместимость этих исключений; [раздельные результаты и ограничения](modules/cats-and-creepers.md#итог-и-границы-доказательств). На исходном этапе TEST-0030 правки совместимости не выполнялись; последующий согласованный DEC-0012 и ограниченный результат TEST-0031 описаны в начале этого документа.
 
 
 ### COMP-0007

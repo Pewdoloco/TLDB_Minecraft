@@ -1,5 +1,69 @@
 # Ошибки и диагностика
 
+### BUG-0020
+
+- Status: verified
+- Source: TEST-0031 H03,4декабря2026: пользователь отозвал раннее ручное подтверждение KO2 и сообщил FAIL KO2/KO3 — «убила мгновенно без анимации и захвата, звука»; raw QA0031_FLUSH_C03_KO3_REPORTED_FAIL.nbt SHA270fa0ad877fda5da8d54b9f50f8dbaabe2f83fe41367281c3bdad68496d47c3.
+- Components: QA-only KO-during-GRAB fixture; клиентская наблюдаемость CatFear
+- Related: TEST-0031, TASK-0022, BUG-0019, INV-0001
+- Symptom: Native/head/input сканер даёт PASS, но пользователь не наблюдает требуемый видимый GRAB до контролируемого KO; ручной FAIL не маскируется nativePASS. Первая положительная реплика KO2 сохранена как позднее уточнённая отрицательной. Это дефект постановки клиентского испытания, игровой instakill данными не подтверждён.
+- Cause: tick каждые5t вызывал head_knockout при первом реальном grip_seat. KO2: phase3/gripped1/seat t65, KO1/alive1/HP1/release t70; KO3: grip t70→KO/release75. Команда стенда прерывает видимый GRAB через≤5t, пакет/анимация могут не успеть наблюдаться. По primary CatFear GRAB=36t; hurt/crack/torn sound относятся кphase4(t2/t16+/t28), поэтому в корректно прерванной phase3 эти звуки не ожидаются. Отсутствие звука разрыва не равно сбою звука полного цикла; критерий «звуки предусмотренной ветки» не менялся.
+- Fix: Применён только QA-only delay20t с fresh phase3/gripped1/torn0/alive/same cat+seat guards и failclosed I. Guarded live allowlist6/backup2/hash/journal/reload/preflight проверены; после испытаний функции удалены exact world restore. Source/JAR/механики/дрожь камеры не менялись.
+- Regression: Только KO2/KO3 адресно повторены: оба native/input1400 PASS + отдельные manual PASS видимого GRAB и нормального восстановления. Ранние manual FAIL/native PASS/raw сохранены раздельно. Независимое review принято; [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
+### BUG-0019
+
+- Status: verified
+- Source: TEST-0030 head_full, runtime03/server.log22:18:44–22:18:58; QA0030_FLUSH_FINAL.nbt; первичный bytecode-анализ TASK-0022 от2декабря2026.
+- Components: Why Creepers Fear Cats player torn; Hardcore Revival; смерть/нокаут
+- Related: TEST-0030, TASK-0022, TEST-0031, COMP-0006, INV-0001, DEC-0012
+- Symptom: Полный захват вызвал torn, нокаут и затем ERROR HardcoreRevival: non-alive player in knocked out state; мод сбросил knockout state. Runner03 success=false с ошибкой Server emitted ERROR/FATAL, exit0 и штатным восстановлением. Чистая совместимость полного сценария не принята.
+- Cause: TASK-0022 локализовал несовместимую трактовку alive: первый torn переводит игрока в HR KO, но тот остаётся alive; tearPlayer вслед за этим пытается fallbackkill (в записанной попытке id9 отклонён, точная причина отказа неизвестна). wearsHead/preyValid не исключают KO и выбирают того же игрока повторно. torn входит в bypasses_invulnerability, а HR пропускает такие damage/death для ужеKO, поэтому второй torn id10 HP1→0 вызывает non-alive+KO ERROR на следующем HR tick. CombatAudit.finalDamage изначально Float.NaN и обновляется лишь damage events: id9 NaN — sentinel отсутствующего этапа измерения, не доказанный NaN-урон. Обе torn сохранены; поздний ERROR не приписывается одному первому вызову. [Точные primary-методы и границы](modules/cats-and-creepers.md#подтверждённая-причина-bug-0019).
+- Fix: Согласованный DEC-0012: три CatFearRevivalCompatMixin WrapOperation для wearsHead/preyValid/tearPlayer с HR-KO guards, прежними nonKO original вызовами и post-torn cleanup. HR-конфиги/damage tags/силу/таймеры/clientreset не меняли. Кандидат66db проверен временно и откачен; sourcefix локален; клиентская приёмка завершена TEST-0031.
+- Regression: TEST-0031: full/revive по3набора samecat, по1torn/0genericKill/0HRERROR;3alreadyKO безатаки,3KOвоGRAB releaseбезtorn;3correctlogout realpretornkick/offline/rejoin/cleanup.45serverPASS independently replayed. Финальный адресный клиентский прогон подтвердил camera/input и fullaudio-render в полных окнах; verified относится только к испытанному кандидату66db и согласованному объёму. Старый TEST-0030FAIL/3invalidattempts сохранены.
+
+
+Проверенная версия: кандидат66db, TEST-0031 PASS4декабря2026; исходный установленный ce13 восстановлен, постоянного rollout нет. [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
+### BUG-0018
+
+- Status: verified
+- Source: TEST-0030 eligibility_tamed_cat; QA0030_FLUSH_INTERRUPTS_DONE.nbt; parasites/check.mcfunction; TASK-0022 native TamableAnimal/AbstractHorse bytecode.
+- Components: Parasite eligibility; приручённая Cat; vanilla NBT
+- Related: TEST-0030, TASK-0022, TEST-0031, COMP-0006, INV-0001, DEC-0012
+- Symptom: Приручённая взрослая кошка с Owner, без CustomName/leash/InLove, дошла до RNG: rng_result=18 вместо раннего отказа. Заражения в этой попытке не было, поскольку выпало не1.
+- Cause: check проверяет только Tame:1b, тогда как TamableAnimal (Cat/Parrot) сохраняет Owner/Sitting, а при чтении Owner устанавливает tame-state. AbstractHorse отдельно сохраняет Tame и Owner: прежний Tame guard нужен и не должен заменяться одним Owner. В before реальной Cat Owner есть, Tame нет, RNG18 подтверждает пропуск защиты. Остальные4guards остановили RNG, adult получил1 и tldb.p_host. [Причины/предложение](modules/cats-and-creepers.md#подтверждённые-причины-bug-0016-и-bug-0018).
+- Fix: Ранний Owner guard добавлен перед сохранённым Tame guard, прочими защитами и одним RNG1..20 (DEC-0012). Синтетический Tame кошке не добавлялся; существующая инфекция автоматически не снимается. Код проверен в candidate66db, внешний стенд возвращён к исходным JAR/core.
+- Regression: TEST-0031 eligibility48 independently PASS:30protected возвращаются до RNG сp_checked/безPassenger,18wild выполняют один RNG1..20. Cat/Parrot сOwner/nativeTame1 безTame, Horse/Donkey/Llama сnativeTame и отдельныйTame-onlyhorse, Name/Age/leash/InLove сохранены. Естественная5%частота этим не проверена; старый TEST-0030FAIL сохранён.
+
+
+Проверенная версия: кандидат66db, TEST-0031 PASS4декабря2026; исходный установленный ce13 восстановлен, постоянного rollout нет. [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
+### BUG-0017
+
+- Status: verified
+- Source: TEST-0030 follow-check1-verifier-v1.json и независимая проверка native Minecraft1.21.1 FollowOwnerGoal/Cat.
+- Components: Одноразовый scratch QA analyze.py; критерий следования кошки
+- Related: TEST-0030, INV-0001
+- Symptom: Не утверждённый планом порог Euclidean≤3 дал3сигнала FAIL на min3.035/3.537/4.242, хотя они совместимы с ванильным следованием. Это результат ошибочного измерителя, не установленный игровой дефект.
+- Cause: Cat.registerGoals создаёт FollowOwnerGoal(cat,1.0,10.0f,5.0f), priority6: запуск distance²≥100, остановка при distance²≤25 либо завершённой navigation. Teleport при distance²≥144 выбирает dx/dz=-3..3,dy=-1..1 и центр блока; CatFear возвращает прежний goal/priority и не меняет пороги. Следовательно, Euclidean3 не является действующим требованием.
+- Fix: В локальном анализаторе проверяется фактическая дистанция перед переносом и native start10/stop5; недостаточная дистанция — INCONCLUSIVE, не игровой FAIL. Семантическое требование сохранённого следования не ослаблено. Игровой код/JAR не менялись; исходный verifier-v1/source/raw сохранены, новый анализ только воспроизводит измерение из тех же NBT.
+- Regression: Независимая обработка CHECK1 даёт5PASS/1INCONCLUSIVE по native-порогам; полный replay12follow даёт11PASS/1I/0игровыхFAIL. Значения native start/stop, фактические d_start/min_after и диагональная teleport-точка nuke3 сверены, v1/исходные3сигналаFAIL/raw сохранены отдельно. У ordinary2 d_start7.157 не выполняет предпосылку10; она не превращена в PASS. Игровое повторение успешных сцен не проводилось, исправлена только диагностика; полная визуальная/звуковая приёмка остаётся отдельной.
+
+### BUG-0016
+
+- Status: verified
+- Source: TEST-0030, runtime01 parasite_wild_1 NBT и независимый bytecode-review точных установленных Enhanced AI4.2.4.0/InsaneLib2.4.33.1.
+- Components: parasites/attach.mcfunction; Enhanced AI per-entity overrides; InsaneLib ModNBTData
+- Related: TEST-0030, TASK-0022, TEST-0031, COMP-0006, INV-0001, DEC-0012
+- Symptom: Предусмотренные attach исключения EAI сохраняются в старой ветке NBT, но активные disable_falling_swelling/break_vehicle/breach/ignore_walls остаются1. В parasite_wild_1 это подтверждено во всех16кадрах крипера; кошка при этом завершила захват, носитель сохранился.
+- Cause: attach пишет NeoForgeData.insanelib.nbt_tags.enhancedai ПОСЛЕ summon; текущий ModNBTData читает корневую NeoForgeData.enhancedai. К этому моменту EAI join уже назначил признаки. EAIData.apply/applyIfAbsent/changed вызывают onChange; поздняя NBT-запись не обновляет cached walkingFuse/betaStrafe или Angry side effects (Fuse/radius/sound/force). Namespace ранее независимо подтверждён; TASK-0022 дополнительно установил порядок NORMAL join/callbacks и lazy explosionSize в canUse. [Первичные методы и предложение](modules/cats-and-creepers.md#подтверждённые-причины-bug-0016-и-bug-0018).
+- Fix: Правильные семь root effective EAI false-ключей заданы доsummon, HIGHEST ParasiteEaiCompat подготавливает только server tldb.parasite перед NORMAL callback (DEC-0012). Global/everytick reset не введён; unrelated/legacyNBT сохраняется. Кандидат66db прошёл адресные серверные проверки, внешний оригинальный стенд восстановлен.
+- Regression: TEST-0031: freshparasite4условия×3,3contact/orphan, nativeflags7false/goalwalking0/beta0/radius3,3раненыхlegacy×2реальныхload сUUID/ride/scale/effects/HP4/6/legacybranch сохранены иFuse30/R3.9nonparasitecontrols иnarrownoDevflags/gate отдельноP; noDevaggregateFAILfreshHP4→60 сохранён как ошибочная предпосылка initialIMhealth, не healed-savePASS. Адресная клиентская звуковая/визуальная приёмка завершена; естественная/LAN/Release совместимость вне текущего объёма; DisableFallingSwelling относится кcauseFallDamage, не общему запрету фитиля верхом.
+
+
+Проверенная версия: кандидат66db, TEST-0031 PASS4декабря2026; исходный установленный ce13 восстановлен, постоянного rollout нет. [Итог и границы доказательств](modules/cats-and-creepers.md#закрытие-test-0031-4-декабря-2026).
+
 ### BUG-0013
 
 - Status: verified
