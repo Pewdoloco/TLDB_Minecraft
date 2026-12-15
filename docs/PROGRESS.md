@@ -2,14 +2,14 @@
 
 ### TASK-0027
 
-- Status: in_progress
+- Status: done
 - Source: Пользователь15декабря2026 явно разрешил коммит результатов TASK-0024–0026 и обычный push без force, с проверкой состава и local/remote SHA.
 - Components: Git main/origin; результаты Development rollout/двух QA-этапов; документация и tracked fixes JAR
 - Related: TASK-0024, TASK-0025, TASK-0026, TEST-0032, TEST-0033, TEST-0034, INV-0002
 - Goal: Сохранить принятые результаты и актуальную установленную сборку в GitHub, подтвердить совпадение локального и удалённого HEAD.
 - Scope: Точный15-path allowlist существующего diff и3новыхотчётов; текущая bookkeepingзапись в уже входящих docs/PROGRESS/HANDOFF/DELEGATION. Origin https://github.com/Pewdoloco/TLDB_Minecraft.git, main; обычный push без force/amend/reset. Миры/raw/scratch/backups/новыеигровыеправки/Release вне задачи.
 - Acceptance: Проверены состав/кандидат66db/принятыеsourceSHA и сохранность, локальная backup/bundle до операции, независимое composition review, working/staged проверки и штатный commit-hook; ordinarypush и независимый ls-remote local=remote; чистое дерево, итоги/ограничения резервирования сохранены.
-- Result: Подготовка: исходныйHEAD и remote main=27ce64b1ee98e7b1b39d100b5c8e92ed99ec5a4d, indexпустой, ровно15изменённыхпутей (12tracked/3new). SHA trackedJAR66db/6source/7permanent и protectedmain/config совпали; backup15файлов/before.bundle/before.json в scratch/checkpoint-task0024-0026. Независимый Reviewer принял exact15pathсостав без блокеров: sourcecanonicalGit соответствует HEAD, backup/provenance/evidence/ограничения подтверждены. Координатор дополнительно сверил15SHA первичных матричных ссылок; workingQUICK468/0 и DOCS51/151/0. Фактические commit/push ещё не выполнены, прежние игровые результаты/ограничения не переоцениваются.
+- Result: Результаты сохранены коммитом d8198fd767f19c65ecd5f1dbd4221142fea025fd: ровно15путей (12tracked/3new), canonicalblobs совпали с reviewedmanifest, штатный pre-commit Passed. Обычный push origin main:main успешен; независимый ls-remote15декабря2026 16:04:08UTC подтвердил local=remote=d8198fd767f19c65ecd5f1dbd4221142fea025fd, дерево чистое. Независимый Reviewer принял состав/provenance/sourcecanonicalHEAD/6source/7permanent/backup15SHA/12artifactreferenceSHA/границы без блокеров, root дополнительно сверил15SHA первичных матричных ссылок; workingQUICK468/0 и DOCS51/151/0, stagedDOCS51/151/0. Bundle/backup/reviewed-files/main-commit/first-push.json в scratch/checkpoint-task0024-0026. Эта итоговая память оформляется последующим служебным docs-коммитом/обычнымpush; окончательный HEAD брать из Git и final-push.json, самоссылочный SHA/amend не создавать. Игровые результаты/ограничения не переоцениваются, миры/raw/ignoredscratch на GitHub не включены, force не применялся.
 
 ### TASK-0026
 
