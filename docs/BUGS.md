@@ -1,5 +1,38 @@
 # Ошибки и диагностика
 
+### BUG-0023
+
+- Status: verified
+- Source: TASK-0026 / TEST-0034 runtime01,15декабря2026; server.log и parser-correction01/server-before.log в scratch/qa/enderman-natural.
+- Components: QA-only qa0034_enderman command selector/parser
+- Related: TASK-0026, TEST-0034, INV-0001
+- Symptom: Четыре start-функции не загрузились: Option type isn't applicable here; первоначальная загрузка и лишний reload дали8ERROR строк, сцены ещё не запускались.
+- Cause: Селектор @a уже ограничен игроками и не принимает дополнительную type-проверку. Static command-shape review пропустило ограничение, actual parser выявил его.
+- Fix: Только4QAстроки заменены на @e[type=#enhancedai:mobs/teleport_anti_cheese/cant_be_teleported,name=Atass,limit=1] через guarded patch_qa.py; source/installed proof/архивы/manifest и ownership проверены, генератор синхронизирован. Игровые механики/конфиги/JAR не менялись.
+- Regression: Последний reload18:40:03 без parsererrors, все4функции реально исполнены и независимо приняты4scopedPASS. Временная оснастка удалена exactrestore570. Исторический runner success=false/errors сохранён; его нельзя называть cleanPASS.
+
+### BUG-0022
+
+- Status: verified
+- Source: TASK-0025 / TEST-0033 runtime02 console,5декабря2026.
+- Components: QA-only transport commandfiles→Minecraft console
+- Related: TASK-0025, TEST-0033, INV-0001
+- Symptom: Послекаждого Pcommandbatch логсодержал Unknown or incomplete command с пустымкурсорнымконтекстом. Общийrunner02 нельзя объявитьcleanPASS.
+- Cause: `Get-Content -Raw` добавлял к ужеимеющейсяконечнойновойстроке ещёодну; передачаoutputбезtrim отправлялапустуюMinecraftкоманду.
+- Fix: Передавать только `output.trimEnd()+"\n"` или явнособранныйсписоккоманд сединственнойконечнойновойстрокой. Игровыеисходники/конфиги не менялись.
+- Regression: Новые diagnostic/ticket batches без добавочной пустой команды приняты без новых Unknown. Runtime03 с исправленным transport завершился success=true/errors=[]/exit0/forcedfalse после actual P disk-restart. Прежние строки/overall runtime02 failure сохранены; A72 не повторялись.
+
+### BUG-0021
+
+- Status: verified
+- Source: TASK-0024 / TEST-0032 runtime02, 4 декабря 2026; scratch/qa/cats-deploy/runtime02/server.log.
+- Components: Временная QA-only qa0032_observe; datapack command syntax
+- Related: TASK-0024, TEST-0032, INV-0001
+- Symptom: При reload оснастки Failed to load function/Incorrect argument; runtime02 success=false из-за parse ERROR, игровых сцен ещё не было.
+- Cause: Функция использовала `storage test0032:smoke.clients` вместо отдельных storage ID и NBT path (`storage test0032:smoke clients`), аналогично в остальных полях. Первичная гипотеза о permission3 команды list не объясняла позицию parse ERROR; замена list не устранила ошибку, runtime03 это опроверг. Код игровой сборки и принятый кандидат не являются причиной.
+- Fix: Только в QA разделены storage ID/field во всех строках; проверка клиента использует `execute if entity @a[name=Atass]`. Обе невалидные версии и runtime02/03 сохранены; оба сервера штатно остановлены до игровых сцен. Новая чистая загрузка проверяет исправленную оснастку.
+- Regression: Runtime04 чисто загрузил и исполнил исправленную функцию; fresh client join/UUID-boundsmoke подтверждены, normalstop success=true/errors=[]/exit0. Runtime01 startup-only normalstop/success=true и runtime02/03FAIL сохранены отдельно. Полная оснастка удалена exactrestore570.
+
 ### BUG-0020
 
 - Status: verified
@@ -265,3 +298,5 @@
 - Cause: Не установлена. Нужны условия anti-cheese, цель, частицы и журналы; не менять принцип по одному симптому.
 - Fix: Не выполнено; текущая задача только документация.
 - Regression: Отдельная сцена TASK-0009: сохранить условия/версию/модули, реальное поведение и очистку; общего native PASS недостаточно.
+
+TEST-0034 / TASK-0026: естественный автоматический EAI перенос настоящего игрока подтверждён из низкого укрытия и воды, отрицательные спокойный/доступный контроли приняты. [Условия/доказательства/границы](modules/enderman-natural.md). Исторический reported сохранён: исходные условия прежнего эпизода неизвестны, причина не установлена; обычные частицы не гарантируют перенос.

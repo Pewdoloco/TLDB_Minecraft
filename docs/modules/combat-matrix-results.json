@@ -1,0 +1,794 @@
+{
+  "task": "TASK-0025",
+  "test": "TEST-0033",
+  "state": "matrix_complete_141_pass_1_inconclusive",
+  "total": 142,
+  "counts": {
+    "PASS": 141,
+    "INCONCLUSIVE": 1
+  },
+  "rows": {
+    "A_ow_zombie_y300_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_y300_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_y300_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_y300_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_y300_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn20_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn20_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn20_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn20_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_yn20_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn50_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn50_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn50_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn50_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_yn50_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_nether_wither_skeleton_y80_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_nether_wither_skeleton_yn50_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_end_enderman_y80_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_end_enderman_yn50_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y202_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y270_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y307_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y314_l0_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y270_l1_im0": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_y300_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_y300_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_y300_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_y300_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_y300_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn20_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn20_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn20_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn20_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_yn20_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn50_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn50_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn50_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn50_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_yn50_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_nether_wither_skeleton_y80_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_nether_wither_skeleton_yn50_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_end_enderman_y80_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_end_enderman_yn50_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y202_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y270_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y307_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y314_l0_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y270_l1_im125": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_y300_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_y300_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_y300_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_y300_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_y300_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn20_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn20_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn20_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn20_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_yn20_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn50_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_zombie_yn50_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn50_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_skeleton_yn50_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_ow_pillager_yn50_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_nether_wither_skeleton_y80_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_nether_wither_skeleton_yn50_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_end_enderman_y80_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_end_enderman_yn50_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y202_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y270_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y307_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y314_l0_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "A_mountain_zombie_y270_l1_im250": {
+      "group": "A",
+      "verdict": "PASS",
+      "evidence": "A_QUALIFIED"
+    },
+    "P_zombie": {
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": "P_AFTER"
+    },
+    "P_pillager": {
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": "P_AFTER"
+    },
+    "P_nether": {
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": "P_AFTER"
+    },
+    "B_melee_none": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_melee_iron": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_melee_protection": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_melee_resistance": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_melee_absorption": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_arrow_none": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_arrow_iron": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_arrow_protection": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_arrow_resistance": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "B_arrow_absorption": {
+      "group": "B",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ordinary_open": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ordinary_iron": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ordinary_resistance": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ordinary_absorption": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_charged_open": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_charged_iron": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_charged_resistance": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_charged_absorption": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_angry_open": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_angry_iron": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_angry_resistance": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_angry_absorption": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_breach_open": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_breach_iron": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_breach_resistance": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_breach_absorption": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_nuke_open": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_nuke_iron": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_nuke_resistance": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_nuke_absorption": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_parasite_open": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_parasite_iron": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_parasite_resistance": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_parasite_absorption": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_geometry_covered": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_geometry_outside": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ko_ordinary": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ko_nuke": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "D_ko_parasite": {
+      "group": "D",
+      "verdict": "PASS",
+      "evidence": "BD_QUALIFIED"
+    },
+    "C_shield_arrow_front": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_shield_arrow_rear": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_shield_arrow_raising": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_shield_blast_front": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_shield_blast_rear": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_shield_blast_raising": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_iframe_first": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_iframe_equal": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_iframe_stronger": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_iframe_expired": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_spawn_fresh": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "C_spawn_expired": {
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": "C_RETRY_FINAL"
+    },
+    "E_foot_avoid0_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_foot_avoid0_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_foot_avoid1shoot0_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_foot_avoid1shoot0_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_foot_avoid1shoot1_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_foot_avoid1shoot1_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_rider_avoid0_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_rider_avoid0_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_rider_avoid1shoot0_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_rider_avoid1shoot0_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_rider_avoid1shoot1_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_rider_avoid1shoot1_post": {
+      "group": "E",
+      "verdict": "INCONCLUSIVE",
+      "evidence": "E_QUALIFIED",
+      "missing": [
+        "controlled_provocation_not_successful",
+        "provocation_damage_not_observed"
+      ]
+    },
+    "E_zombie_surface_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_zombie_surface_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_zombie_leader_deep_pre": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    },
+    "E_zombie_leader_deep_post": {
+      "group": "E",
+      "verdict": "PASS",
+      "evidence": "E_QUALIFIED"
+    }
+  },
+  "evidence": {
+    "A_QUALIFIED": {
+      "raw_sha256": "c4df0456180f48cc2b91342ae08ac9cb8019110277267c70a6e493503b50830a",
+      "log_sha256": "6b425ad21c494cb2582e2555e7a66c45968cd4caeb3a8c250e5a026f9c87127d",
+      "verdict_sha256": "33c13eaf558d4b8371ea55e26268d5b7a55ad1f160119365f8e19084493e2d07",
+      "local_directory": "scratch/qa/combat-matrix",
+      "verdict_file": "A_QUALIFIED.verdict.json"
+    },
+    "P_AFTER": {
+      "raw_sha256": "eb80e211b9b5535a4e8db1e97a7332e295ed4bf354a7884aab9ea64eb6f31bb3",
+      "log_sha256": "b58bf49e795aefd854522d8d18f51dd022e1c62c2c2e8d611d777da9f170b680",
+      "verdict_sha256": "027805844c695497ecbc24b7361d3e8ecd991a1c34a484fb0959e903da33c79a",
+      "local_directory": "scratch/qa/combat-matrix",
+      "verdict_file": "P_AFTER.p-verdict.json"
+    },
+    "BD_QUALIFIED": {
+      "raw_sha256": "659507a9bf82efeb95d09009c544350e1b1f3ce7550c95c039c96a0b0d786080",
+      "log_sha256": "bd28b7b996c32b0856fb156789ff8551817d22905edee55496f017ca78c9234a",
+      "verdict_sha256": "b11962d115326c05c25b68fa5ad296d7898559812b9093d7190e456e61023e4a",
+      "local_directory": "scratch/qa/combat-matrix",
+      "verdict_file": "BD_QUALIFIED.bd-verdict.json"
+    },
+    "C_RETRY_FINAL": {
+      "raw_sha256": "b212a99beedce8f80f515011c1f77dc1825422e8a311b24246558448911dcf80",
+      "log_sha256": "d8e6db740031fc600cfd841c142b6c51e002b09dc96855776e07c6acab4b60eb",
+      "verdict_sha256": "152b37aed601df71933e51d82bf1c61891e2af6404cb4c5708fd975fa55a3f64",
+      "local_directory": "scratch/qa/combat-matrix",
+      "verdict_file": "C_RETRY_FINAL.c-verdict.json"
+    },
+    "E_QUALIFIED": {
+      "raw_sha256": "9c8b8def5920d115bb9e3ab7a23a908c8a97512793d1fb6d9c685f154bbec40d",
+      "log_sha256": "9f395c89d4d12ff97683733096ce8cfe877d92413b420c734b34bf76ade95fe2",
+      "verdict_sha256": "9293e2bf6b0c0b11e32ed6364d8b3e0b9e09eeba869724b57254a77b49f41a8b",
+      "local_directory": "scratch/qa/combat-matrix",
+      "verdict_file": "E_QUALIFIED.e-verdict.json"
+    }
+  },
+  "limits": [
+    "Scoped Development matrix only; separate native, controlled and natural AI evidence.",
+    "INCONCLUSIVE is not PASS or a confirmed game defect.",
+    "Historical BUG-0007 remains reported; LAN/Release and unrelated tests excluded.",
+    "Source raw/logs are local ignored artifacts; hashes do not replace their contents."
+  ],
+  "cleanup": {
+    "phase": "exact_restoration_verified",
+    "restored_files": 570,
+    "archived_after_files": 1033,
+    "main_sha_and_metadata_files": 6779,
+    "config_files": 177,
+    "protected_baseline_equal": true,
+    "QApack_absent": true,
+    "recovery_absent": true,
+    "runtime08": {
+      "normal_stop_observed": true,
+      "exit_code": null,
+      "runner_report_available": false,
+      "no_process_termination_used": true
+    },
+    "processes": {
+      "java": [],
+      "runner": []
+    },
+    "port_free": true
+  },
+  "independent_review": "Accepted: all142 classifications/evidence and final restoration/documentation; no blockers. Reviewer used successful fail-closed coordinator process audits, not its denied CIM attempt.",
+  "task_status": "done",
+  "test_status": "blocked",
+  "overall_test_pass": false
+}

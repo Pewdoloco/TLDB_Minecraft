@@ -1,5 +1,49 @@
 # Текущее состояние разработки
 
+### TASK-0027
+
+- Status: in_progress
+- Source: Пользователь15декабря2026 явно разрешил коммит результатов TASK-0024–0026 и обычный push без force, с проверкой состава и local/remote SHA.
+- Components: Git main/origin; результаты Development rollout/двух QA-этапов; документация и tracked fixes JAR
+- Related: TASK-0024, TASK-0025, TASK-0026, TEST-0032, TEST-0033, TEST-0034, INV-0002
+- Goal: Сохранить принятые результаты и актуальную установленную сборку в GitHub, подтвердить совпадение локального и удалённого HEAD.
+- Scope: Точный15-path allowlist существующего diff и3новыхотчётов; текущая bookkeepingзапись в уже входящих docs/PROGRESS/HANDOFF/DELEGATION. Origin https://github.com/Pewdoloco/TLDB_Minecraft.git, main; обычный push без force/amend/reset. Миры/raw/scratch/backups/новыеигровыеправки/Release вне задачи.
+- Acceptance: Проверены состав/кандидат66db/принятыеsourceSHA и сохранность, локальная backup/bundle до операции, независимое composition review, working/staged проверки и штатный commit-hook; ordinarypush и независимый ls-remote local=remote; чистое дерево, итоги/ограничения резервирования сохранены.
+- Result: Подготовка: исходныйHEAD и remote main=27ce64b1ee98e7b1b39d100b5c8e92ed99ec5a4d, indexпустой, ровно15изменённыхпутей (12tracked/3new). SHA trackedJAR66db/6source/7permanent и protectedmain/config совпали; backup15файлов/before.bundle/before.json в scratch/checkpoint-task0024-0026. Независимый Reviewer принял exact15pathсостав без блокеров: sourcecanonicalGit соответствует HEAD, backup/provenance/evidence/ограничения подтверждены. Координатор дополнительно сверил15SHA первичных матричных ссылок; workingQUICK468/0 и DOCS51/151/0. Фактические commit/push ещё не выполнены, прежние игровые результаты/ограничения не переоцениваются.
+
+### TASK-0026
+
+- Status: done
+- Source: Пользователь 15 декабря 2026 принял план продолжения TASK-0009: естественная телепортация игрока эндерменом и связь с частицами.
+- Components: Enhanced AI TeleportAntiCheeseGoal; IM/ATS; EndermanTeleportWatchMixin; CombatAudit; существующий testkit/smoke_skel
+- Related: TASK-0009, TEST-0034, BUG-0008, OBS-0010, COMP-0006, INV-0001, INV-0002, INV-0006, INV-0009
+- Goal: Проверить автоматическое срабатывание anti-cheese в игровой сцене с настоящим игроком и отделить его от обычных частиц/управляемого enderman_verify.
+- Scope: Неизменная Development66db/версии/конфиги; локальное чтение bytecode, существующие наблюдатели, QA-only сцены в новом exact snapshot smoke_skel; независимое review и восстановление. Игровые механики/баланс/основной мир/Release/LAN/commit/push вне задачи. Принятые матрицы и TEST-0023 не повторять.
+- Acceptance: Явные положительные/отрицательные контроли, UUID/цель/позиции/источник переноса, связь с визуальными частицами с ограничениями измерителя; P/F/I по сценам, независимая проверка и exact restore/сохранность/cleanup; отсутствие события не выдавать за установленную причину BUG-0008.
+- Result: Независимо приняты4scopedPASS (N0/N1 по400тиков, N2/N3 по600), естественный EAI перенос из укрытия/воды и клиентская позиция подтверждены; OBS-0037. Контролируемый verify не потребовался. BUG-0008 reported/неизвестная историческая причина/точное event46-render/полный звук/LAN/Release остаются открыты. BUG-0023QA исправлен; runtime01 normalstop exit0/forcedfalse, общий success=false из-за8исторических parserERROR сохранён. Exactrestore570/world_after584,7permanent66db/main6779SHA+metadata/config177/properties/историческийbackup сохранены; QAremoved/Java0/runner0/port0/pending0. Итоговое независимое cleanup/doc review принято без блокеров,36SHAreceipt проверены, владение закрыто. [Результаты и ограничения](modules/enderman-natural.md).
+
+### TASK-0025
+
+- Status: done
+- Source: Пользователь 4 декабря 2026 поручил приступить к TASK-0009 — итоговой матрице ИИ и урона.
+- Components: IM/EAI/ATS; лидерство/глубина/миры; hurt/projectile/explosion; защита/эффекты/HR; существующий Dev Kit
+- Related: TASK-0009, TEST-0033, TEST-0007, TEST-0016, OBS-0009, OBS-0010, BUG-0007, COMP-0006, INV-0001, INV-0002, INV-0005, INV-0006, INV-0009
+- Goal: Проверить итоговую композицию ИИ/характеристик и прохождение урона в перечисленных условиях, объяснять нулевой HP-delta по первичным данным, не подменять отсутствие воспроизведения закрытием BUG-0007.
+- Scope: Текущая установленная66db/принятые конфиги; наблюдение/QA-only fixtures в существующем smoke_skel с новым exactsnapshot/restore; составить и независимо проверить конечную матрицу, разделить native/controlled/liveAI/client результаты. Игровые механики/баланс/шансы/версии/основноймир/Release/LAN/commit/push вне задачи. TEST-0031/0032/Cave/TEST-0023 без новой причины не повторять.
+- Acceptance: Все согласованные оси имеют явные строки/предусловия/ожидания и P/F/I/непроведено; реальные UUID/AIgoal/источникиурона/броня/эффекты/поглощение/щит/iframe/spawnGrace/HR фиксируются, финальные HP не нормализуются вопреки IM/лидерству/глубине; независимое review/сохранность/cleanup и память завершены. Исторический неизмеренный BUG-0007 нельзя объявить объяснённым общей матрицей.
+- Result: Конечная матрица142 строк завершена:141PASS/0FAIL/1INCONCLUSIVE (A72/P3/B10/C12/D29/E15P1I), все классификации и новые2C независимо приняты. ЕдинственныйI — E_rider_avoid1shoot1_post: контрольный урон не подтверждён; последующиестрелы не заменяют провокацию. BUG-0007 reported остаётся открытым. Cleanupпроверен: smoke_skel exact570, world_after1033 сохранён;7permanent66db/6779mainSHA+metadata/177config/properties/историческийbackup сохранены; QA373удалены/всеmanifestзакрыты/Java0/runner0/порт0/pending0. GUI08 normalstop наблюдён, exitcode неизвестен; runtime01/04/05/06/07interruptedI и runtime02false не переоценены, runtime03clean/Pdisk-restart сохранён. Итоговая независимая проверка очистки и документации принята без блокеров. TASK-0025 done; TEST-0033 blocked из-за одной неподтверждённой строки, общий PASS не заявляется. [Результаты и ограничения](modules/combat-matrix.md), [построчный индекс](modules/combat-matrix-results.json). Игровыеисходники/JAR/конфиги не менялись; commit/push не выполнялись.
+
+### TASK-0024
+
+- Status: done
+- Source: Пользователь 4 декабря 2026 утвердил план постоянного Development-развёртывания исправлений TASK-0022 и поручил приступить.
+- Components: mods_local/client/server fixes JAR; установленный tldb_core; Development smoke
+- Related: TASK-0022, TASK-0023, TEST-0031, TEST-0032, DEC-0012, COMP-0006, INV-0001, INV-0002, INV-0006
+- Goal: Постоянно установить проверенный кандидат 66db7065 и функции паразита, подтвердить согласованность установки и короткий контрольный прогон.
+- Scope: Точечная замена трёх fixes JAR и attach/check в основном серверном мире и smoke_skel с резервированием/SHA/откатом; независимое review; новый изолированный smoke без повтора TEST-0031/Cave Dweller/TEST-0023. Release/LAN/renderer/баланс/версии/общий modsync/commit/push вне задачи.
+- Acceptance: Кандидат и исходники соответствуют TEST-0031; точный состав и откат проверены; установленные JAR/functions согласованы; запуск сервера/подключение клиента/адресный smoke приняты; мир smoke_skel возвращён к снимку после установки, настройки и остальные файлы сохранены; результаты и ограничения документированы.
+- Result: Семь файлов постоянно установлены, deployment=deployed: все3JAR66db, attach/check в world/smoke_skel совпадают с принятыми исходниками. TEST-0032 адресныйsmokePASS: clientjoin, parasite7false/cachedfalse/actualride, OwnerguardдоRNG, ordinary7true/Angry36/4. Runtime04 success=true/errors=[]/exit0/normalstop; world570 exactrestore к новому ПОСЛЕустановочному снимку,7backups/6779прочихmainфайловSHA+metadata/177config/properties/соседниеmod сохранены,Java/ownserver/port/pending0. QA BUG-0021/ошибочноеvanillaожидание/первоначальныйparasiteI сохранены и объяснены. Финальный Reviewer независимо проверил45/45SHA/raw/results/сохранность и принял scopedPASS без блокеров; владение снято. Штатные workingtreeCheckProject и old-indexpre-commit Passed. [Отчёт, ограничения и откат](modules/cats-and-creepers.md#постоянное-development-развёртывание-task-0024--test-0032).
+
 ### TASK-0023
 
 - Status: done

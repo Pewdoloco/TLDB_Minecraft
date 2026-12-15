@@ -1,5 +1,41 @@
 # Проверки и результаты
 
+### TEST-0034
+
+- Status: pass
+- Source: Принятый пользователем план TASK-0026, 15 декабря 2026.
+- Components: EAI enderman anti-cheese; цель/навигация; частицы; существующие EndermanTeleportWatch/CombatAudit
+- Related: TASK-0026, TASK-0009, BUG-0008, OBS-0010, COMP-0006, INV-0001, INV-0002, INV-0006, INV-0009
+- Preconditions: Согласованные неизменные66db/конфиги, независимый допуск QA-оснастки, новый exact snapshot smoke_skel/защищённые SHA, свободные Java/порт/locks/память, один настоящий готовый игрок.
+- Procedure: Сверить установленный bytecode/теги/конфиги; новый exact snapshot smoke_skel, спокойный/доступный/недоступный/водный сценарии с настоящим игроком и неизменным AI. Сопоставлять источник randomTeleport и координаты с целями/окнами наблюдения и визуальными событиями; управляемый verify отдельно. Сохранить первичные данные, независимое review, exact restore и аудит сохранности.
+- Expected: Установлены условия автоматического переноса либо конкретные P/F/I с ограничениями. Обычная частица не принимается за доказательство попытки переноса; управляемый вызов не закрывает естественное событие.
+- Cleanup: Штатные end/stop, закрытие клиента, exact restore с сохранением world_after, аудит SHA/metadata/config/properties/permanent66db и отсутствия своих ресурсов/pending; старые завершённые manifests не переиспользовать.
+- Result: 4scopedPASS независимо приняты: N0нетцели/переноса, N1цель/атаки/нетпереноса, N2/N3 automaticEAIstart и6.2579/6.4047блока с настоящим игроком/клиентской позицией. ЧетыреUUID/82+82+122+122кадра, noAIfalse и целевые источники подтверждены. BUG-0008reported сохраняется, event46-render/полныйзвук/частота/LAN/Release не заявляются. Runtime01normalstop/exit0/forcedfalse, общий success=false из-за8исторических QAparserERROR BUG-0023 сохранён. Exactrestore570/world_after584/permanent7/main6779/config177/properties/process0/pending0 проверены; финальное независимоеcleanup/docreview принято без блокеров/36SHAreceipt, TASK-0026done. [Факты и границы](modules/enderman-natural.md).
+
+### TEST-0033
+
+- Status: blocked
+- Source: TASK-0025 / TASK-0009, прямое поручение пользователя 4 декабря 2026.
+- Components: Итоговая AI/IM/EAI/depth/world damage matrix
+- Related: TASK-0025, TASK-0009, TEST-0007, TEST-0016, OBS-0009, OBS-0010, BUG-0007, COMP-0006, INV-0001, INV-0002, INV-0005, INV-0006
+- Preconditions: Существующая Development66db, неизменные source/config/JAR; новый exactsnapshot smoke_skel, защита main/config/properties; доступные память/процессы/порт; законченная и независимо рассмотренная матрица до runtime.
+- Procedure: Подготовить конечную матрицу по требованиям/коду и ранее принятым измерителям. Разделить native composition, controlled hurt/реальные projectile/explosion и фактические AI/player события. Для каждой строки сохранять первичные данные/UUID/условия и отдельный verdict; не переносить PASS между различными режимами.
+- Expected: Композиция модификаторов/сохранений корректна; урон/защита объясняются actual pipeline; валидное нулевое HP-delta различается с unexplained symptom; прежнее AIповедение сохраняется. Конкретные численные ожидания фиксируются до прогона по текущему коду/конфигам.
+- Cleanup: Normalstop/штатный клиент; exactworldrestore с сохранением world_after; текущая permanent66db не откатывается. Config/main/properties/JAR/чужие процессы сохраняются, временная QAоснастка удаляется; pending/свои процессы/порт проверяются.
+- Result: Конечная матрица142 строк завершена:141PASS/0FAIL/1INCONCLUSIVE (A72/P3/B10/C12/D29/E15P1I), все классификации и новые2C независимо приняты. ЕдинственныйI — E_rider_avoid1shoot1_post: контрольный урон не подтверждён; последующиестрелы не заменяют провокацию. BUG-0007 reported остаётся открытым. Cleanupпроверен: smoke_skel exact570, world_after1033 сохранён;7permanent66db/6779mainSHA+metadata/177config/properties/историческийbackup сохранены; QA373удалены/всеmanifestзакрыты/Java0/runner0/порт0/pending0. GUI08 normalstop наблюдён, exitcode неизвестен; runtime01/04/05/06/07interruptedI и runtime02false не переоценены, runtime03clean/Pdisk-restart сохранён. Итоговая независимая проверка очистки и документации принята без блокеров. TASK-0025 done; TEST-0033 blocked из-за одной неподтверждённой строки, общий PASS не заявляется. [Результаты и ограничения](modules/combat-matrix.md), [построчный индекс](modules/combat-matrix-results.json). Игровыеисходники/JAR/конфиги не менялись; commit/push не выполнялись.
+
+### TEST-0032
+
+- Status: pass
+- Source: Утверждённый пользователем план TASK-0024 от 4 декабря 2026.
+- Components: Development rollout; client/server; parasite functions; сохранность окружения
+- Related: TASK-0024, TEST-0031, DEC-0012, COMP-0006, INV-0001, INV-0002, INV-0006
+- Preconditions: Установлены только7разрешённыхфайлов, кандидат/sourceSHA/backups сверены, приложения остановлены приstage; новый exactsnapshot570 послеустановки, существующий Dev Kit/smoke_skel и исходныеserver8GiB. Старые завершённые manifests не переиспользуются.
+- Procedure: До установки сверить SHA кандидата/исходников и backups, проверить точный allowlist/rollback независимым Reviewer. После установки трёх JAR и двух функций в world/smoke_skel — новый exact снимок smoke_skel; запуск существующим server_smoke, клиентский join, проверка загрузки исправлений и узкие native/gameplay controls паразита/eligibility. Старые полные игровые матрицы не повторять. Штатный stop, exact restore тестового мира к снимку после установки; аудит JAR/functions/config/properties/main save data/процессов/pending.
+- Expected: Freshclientjoin; действительныеnative/entityUUID; attachedparasite7effectivefalse/cachedwalking0/beta0; реальнаяOwnerCattamed1/раннийвозвратдоRNG/нетзаражения; ordinaryexplicit7true/cachedtrue и сохранённый EAI Angry36/4; отсутствие новых serverERROR и новых clientERROR относительноbaseline, полное сохранение protectedfiles.
+- Cleanup: Normalstop/штатныйвыходсвоегоклиента; exactrestore570 к ПОСЛЕустановочному66db-снимку с архивомworld_after; сохранение7newtargets/7backups/177config/6779mainfiles/properties, удалениеQAфункций/площадки/сущностей/tickets; процессы/порт/pending0. Приоткатеустановки толькоguardeddeployrollback со stoppedJava/SHA; успешныйsmoke не возвращаетстарыеce13.
+- Result: Scoped deployment smoke PASS: Atass fresh clientjoin; однаOwnerCat native+RNG−32024/noinfection, одинреальныйattachedparasite native7false/cachedfalse, одинordinaryexplicit7true/cachedtrue/AngryFuse36Radius4. UUIDсвязаны с entityNBT/hostPassenger; raw0c3118c0…a860e84. Runtime04 success=true/errors=[]/exit0/forcedfalse; world570exactrestore к новому66db-снимку,6779mainfiles/177config/properties/7targets+backups/pending0/process0 сохранены. Runtime02/03QAparseFAIL (BUG-0021), initialparasiteI и ошибочныйanalyzer30/3FAIL сохранены; корректныйreplay того жеraw36/4PASS подтверждён прежним EAIbaseline. НовыхclientERRORнет, прежние3baselineERROR и lagWARN сохранены. ПолныеTEST-0031/LAN/Release/natural/performance этим не принимаются. [Подробности и доказательства](modules/cats-and-creepers.md#постоянное-development-развёртывание-task-0024--test-0032); финальная независимая приёмка TASK-0024 завершена без блокеров.
+
 ### TEST-0031
 
 - Status: pass
