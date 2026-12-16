@@ -1,5 +1,9 @@
 # Совместимость инструментов и профилей
 
+TASK-0030/TEST-0037: текущая Development — C aa858968…58f7e в mods_local/client/server. Ровно3JAR заменены без пересборки, остальные payload/ATS JAR/config/helper/tag и4parasiteфункции прежние. Installed22scopedPASS подтвердил dry/обе руки/запрещённый и разрешённый свет/mixed/серебро/границы/Dev=false; точный native dry parity сохраняет основание TEST-0036. OBS-0038 исправляет трактовку1.3: это environmental mismatch config, не универсальная водная формула. Совместимость COMP-0006/0007 остаётся limited для прежних непроверенных веток/погоды/natural threshold/Release/LAN. [Установка и ограничения](modules/underwater-ats-fix.md#исполнение-task-0030--test-0037-16-декабря-2026). Ниже canonical66db/не deployed относятся к предшествующим этапам.
+
+TASK-0029/TEST-0036: BUG-0024 исправлен в собственном common mixin (ATS JAR/config/helper/tag прежние). Native B0/C106×3 подтвердил dry29/unaffectedwet22/P48bitparity и7исправленных wetH;8weather-строк I по активации. Клиент/dedicated/Dev=false проверены; полная Release/LAN/новые версии ATS не принимались. Canonical66db восстановлена и пока сохраняет BUG-0024 до отдельной постоянной установки. [Контракт и доказательства](modules/underwater-ats-fix.md).
+
 TASK-0026 done / TEST-0034: текущая Development66db/IM/EAI/ATS дала4scopedPASS естественного automatic anti-cheese (два отрицательных контроля и два переноса настоящего игрока). Конфиги/версии/JAR/механики не менялись, exactrestore/сохранность выполнены; финальноеcleanupreview принято без блокеров. COMP-0006 limited сохраняется: исходный BUG-0008/точное event46-render/звук/частота/LAN/Release не закрыты. [Границы](modules/enderman-natural.md).
 
 TASK-0025 / TEST-0033 проверил текущую композицию IM/EAI/ATS, защиту и урон в конечной Development-матрице: 141 PASS и 1 INCONCLUSIVE из142. Неподтверждённая строка E_rider_avoid1shoot1_post и исторический BUG-0007 остаются открытыми ограничениями. Исходники, версии, конфиги и постоянная установка66db не менялись; тестовый мир восстановлен. COMP-0006 сохраняет status limited: матрица не подтверждает LAN/Release и не заменяет проверку естественных вероятностей. [Доказательства и границы](modules/combat-matrix.md).
@@ -95,6 +99,8 @@ TEST-0030 выявил несовпадение namespace parasite overrides с 
 - Related: INV-0003, INV-0008, INV-0009, TEST-0005, TEST-0006
 - Versions: simple-diving-gear 10.0.0; hardcore-torches 1.21.0-2.7; lambdynamiclights 4.8.11+1.21.1; iris 1.8.14-beta.1+1.21.1-neoforge
 - Constraint: Серверный dynlight и оба клиентских фильтра используют воду у глаз; максимум допустимого света двух рук, фонари 15/10. Нативные PASS не доказывают рендер.
+
+TASK-0028/TEST-0035: native57 и scoped render25 без/с LowWater проверены, physical serverlight=score−3 (12/7 для15/10). Совместимость с ATS остаётся limited: BUG-0024, direct BlockItem emission обходит подводный фильтр при расчёте range. LowWater FadingDepths patchmissing/legacydeferred предупреждения, другие shaders/oldHandLight/LAN/Release не закрыты. [Доказательства и восстановление](modules/underwater-light.md); COMP-0006.
 
 
 ### COMP-0008

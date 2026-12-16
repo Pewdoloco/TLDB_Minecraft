@@ -20,6 +20,7 @@
     "SoundAttractBreakerMixin",
     "SoundAttractNoiseFilterMixin",
     "SoundAttractMithrilMixin",
+    "SoundAttractUnderwaterLightMixin",
     "BardBowAmmoMixin",
     "BardBowShotMixin",
     "BlackArrowMixin",

@@ -1,5 +1,72 @@
 # Git checkpoint: план, исполнение и восстановление
 
+## Исполнение TASK-0031 — принятие и свежая граница
+
+Пользователь16декабря2026 принял план и разрешил Git/GitHubоперации с TEST-0038. Freshbackup18/rawindex/HEAD/status и verified `before.bundle` сохранены в scratch/checkpoint-task0028-0030, initialHEAD/main=remote9ec88f3, indexempty. ProtectedworkingSHA974, C3/source176/276QAreceiptSHA прежние. Пока stage/commit/push/restoreclone не выполнялись; сначалаfreshfreeze и независимыйcomposition gate. Исторический план ниже сохраняется как основание, future/rawограничения прежние.
+
+Уточнение группировки служебного C2 доstage: кроме PROGRESS/HANDOFF/DELEGATION он обновит TESTING.md фактическим TEST-0038, который нельзя заранее пометитьPASS вC1 доcommit/restore/push. Все4служебныхфайла уже входят в approved18, новыхпутей публикации и дополнительныхкоммитов нет; пользователь уведомлён, обоснование переданоReviewer. Это предотвращает устаревший planned вреестре тестов; критерии TEST-0038/игровыеограничения не ослабляются. Метки C1/C2 здесь относятся кTASK-0031, старые checkpoint-коммиты не переисполнять.
+
+СохранениетекущейDevelopment подтверждается rawJARSHAaa858968…58f7e/source176 иprotected974workingfiles; Gitоперации не пересобирают/неразвёртывают/не запускают игру. C1 содержитexact18, C2exact4docsubset. Rawlogs/NBT/F2/worlds/settings/backups остаютсялокальными. Правки будущего ownSHA C2 внутриC2 не нужны: известныефактыC1 будут вPROGRESS/TESTING/HANDOFF, конечныйSHA — вGit/локальномfinalreceipt/ответе.
+
+## План сохранения TASK-0028–0030 — TASK-0031
+
+Пользователь16декабря2026 запросил план. TASK-0031 proposed/TEST-0038 planned; реальные staging/commit/push ещё не разрешены принятием этого плана и не выполнялись. Предлагается сохранять одну согласованную контрольную точку результатов, затем отдельную служебную запись фактической отправки, по уже использованному шаблону TASK-0027. Здесь ниже — конкретный состав/цель/проверки, исторический checkpoint TASK-0018 далее не переисполнять. Метки C1/C2 в этом плане относятся только к TASK-0031 и не переименовывают исторические C1–C4 TASK-0018 ниже.
+
+### Проверенное исходное состояние
+
+- Ветка `main`, HEAD `9ec88f334d01438d04760624201352edd2c03f5b`; `git ls-remote --heads origin main` в ходе подготовки вернул тот же SHA для refs/heads/main. Origin `https://github.com/Pewdoloco/TLDB_Minecraft.git`. Это read-only сверка текущей ветки, не доказательство права будущего push; перед исполнением/отправкой нужен новый check. Upstream/видимость репозитория не меняются, приватность по одному ls-remote не устанавливается.
+- Основной индекс пуст. Исходные17dirtyпутей=14modified+3untracked. Этот план добавляет изменение ужеtracked docs/CHECKPOINT.md, итоговый allowlist основногоcommit — **18путей:13docs+4source+1trackedJAR**. Прежние16dirtyдоTASK30 сохранены, добавленный вTASK30 JAR — намеренный принятый результат, не случайный binary.
+- Source `mods_local/tldb_fixes-1.43.17.jar`, client/server currentJAR и принятый candidateC совпадают: SHA256 `aa858968b753b76612734a00541283d92a18debf6de2455e7434440b21058f7e`,464194байта.176sourceфайлов соответствуют proof-C; ZIP204payload совпали. От HEAD66db отличаются ровно6payload: productionmixin.class/commonregistry и4diagnosticclass, прежние адаптеры/механики остались. Версию/сборку/JAR не менять ради commit.
+- Rawreceipts TASK28/29/30 проверены только чтением:118+73+85=276SHA, файлы доступны локально. TEST-0035 historicalFAIL, TEST-0036 scoped106×3/99same7corrected/8weatherI, TEST-0037 installed22PASS и OBS-0038 (environmentalmismatch1.3, отозванный waterfactor) сохраняются в отчётах. Игра/сборки/restoreаудиты/матрицы заново не запускались.
+- Локальный snapshot18rawfiles (включая исходныйчистыйCHECKPOINT), их rawSHA/Gitcanonicalblob, status/HEAD/indexhash, размеры и provenance — `scratch/checkpoint-task0028-0030-plan/inventory-before.json`/`before`. Это материалы подготовки, не будущий executionbackup. Узкиеprivatekey/GitHubtokenпаттерны не нашли совпадений; такой scan не является полной гарантией отсутствия секретов и не заменяет просмотр точногоdiff.
+
+### Точный состав основного коммита C1
+
+```text
+docs/BACKLOG.md
+docs/BUGS.md
+docs/CHECKPOINT.md
+docs/COMPATIBILITY.md
+docs/CONTEXT_GRAPH.md
+docs/DECISIONS.md
+docs/DELEGATION.md
+docs/ENVIRONMENT.md
+docs/HANDOFF.md
+docs/PROGRESS.md
+docs/TESTING.md
+docs/modules/underwater-ats-fix.md
+docs/modules/underwater-light.md
+fixes/src/main/java/pewdoloco/tldb/DevelopmentChecks.java
+fixes/src/main/java/pewdoloco/tldb/UnderwaterLightChecks.java
+fixes/src/main/java/pewdoloco/tldb/mixin/SoundAttractUnderwaterLightMixin.java
+fixes/src/main/resources/tldb_fixes.mixins.json
+mods_local/tldb_fixes-1.43.17.jar
+```
+
+Три untracked исходных пути — два moduleотчёта и новый productionmixin; остальные15 ужеtracked. C1 включает всю зависимую документацию/новыеID вместе с кодом и тем же deployedJAR: промежуточного коммита, где отчёт объявляет C при старом source/artifact, не создавать. Предлагаемый заголовок `fix(ats): save TASK-0028 to TASK-0030 results`; body указывает запрещённый wet hand-emission/dry-original, связьBUG-0024/TEST35–37, exactC и границы результата. Окончательный body должен описывать проверенный результат, не будущие непроведённые проверки.
+
+Внешние client/server копии JAR не находятся в этом Git checkout и не добавляются отдельно; их идентичность C фиксируется отчётом/manifestSHA. Подключать/LFS-переносить или пересобирать ужеtracked собственный JAR не требуется. Никаких правок AGENTS/глобальныхнастроек/версий/зависимостей/gameconfig/datapacks/renderer/баланса/Release ради checkpoint.
+
+### Что остаётся локально
+
+Ignored scratch/QA инструменты/276rawсвидетельств, log/NBT/F2/audio, миры/world_before/world_after, clientsettings/rawbackups/credentials/.git/config/.venv не включаются; `git add .`, `git add -A` и force-addignored не используются. Технические факты/числа/SHA/ограничения сохраняются в allowlistdocs, rawфайлы этим GitHubcheckpoint не резервируются. Утрата локальногоscratch лишит возможности повторно независимо прочитать эти raw; полное резервирование QA — отдельный объём. Секреты/авторизацию не печатать в Git/комментариях/инструментах. Исходники/согласованные docs/JAR будут переданы только в уже выбранный origin после принятия пользователем плана; текущая подготовка их не отправляла.
+
+### Последовательность после принятия плана
+
+1. **Свежая граница и защита.** Проверить неизменный AGENTS, ветку/main/HEAD/origin, пустой основнойindex и отсутствие незавершённых merge/rebase/cherry-pick/lock операций. Повторить ls-remote и actualallowlist/proof/C/receipts. Новый `scratch/checkpoint-task0028-0030` хранит rawbackup18, canonicalblob/expectedcheckout manifest, исходныйindex/status/HEAD и recoverybundle до Git-мутаций; проверить backupSHA и `git bundle verify`. Другие staged/неизвестные изменения не включать и не стирать. После принятия updateслужебныхстатусов остаётся только в этих18доfreeze; получить независимый composition/provenance/privacy gate стабильного finalmanifest.
+2. **Проверить содержимое и зависимости.** Просмотреть exactdiff13docs/4source, бинарный provenanceC/HEAD6payload, закрытие новыхdocs/IDlinks. Проверить выбранные файлы узкими высокодостоверными secret-паттернами и вручную, не отдавая их внешнему scanner. Working CheckProject/validate_docs/diffcheck; C/source176 не менять. `core.hooksPath=.githooks` уже локально настроен, pre-commit установлен, `core.autocrlf=true` получен из существующей GitforWindowsconfig. Новых зависимостей/globalsettings не устанавливать. Не использовать successfulкомпиляцию или прежний old-indexhook как подмену stagedпроверки этой точки.
+3. **Подготовить exactindex и C1.** Добавить только18явныхпутей (без massadd/постороннихфайлов), сверить полный `git diff --cached --name-status`/canonicalblob IDs с finalmanifest и убедиться, что нет исчезнувших/лишних путей. Запустить существующие stagedпроверки и штатный nativehook через обычный `git commit` без no-verify/SKIP/ослабленияchecker; он проверяет всю документацию из индекса. Послеcommit проверить родителя/ровно18changedpaths/tree/blobs/CrawSHA и неизменность рабочих source/artifact bytes. Никаких amend/reset/rebase/forceupdate-ref для получения нужного результата. Заголовок/body — согласованный C1, multilinebody передавать файлом.
+4. **Проверить восстановимость C1.** До push в отдельном локальном scratch checkout/clone без hardlinks восстановить созданный commit штатным Git. Сравнить все18canonicalblob и бинарныйCrawSHA, текстовые checkoutSHA через штатные filters/атрибуты при текущемautocrlf. LF↔CRLF не нормализовать вручную и не объявлять исходныйrawSHA равным любому будущемуcheckout: сохранить оба видаhash. Рабочие CheckProject/Docs из восстановленногоtree должны проходить существующими инструментами; установка нового runtime/.venv/hookbootstrap не требуется для read-only восстановления, полноценный bootstrap этим не принимается. Scratch копия не развёртывается в игру/Release. Затем снова проверить исходныеmain/HEAD/index/status/protectedfileSHA.
+5. **Отправить C1 обычным push.** Перед отправкой повторить remoteSHA/проверку ancestry и точного состава. При прежней базе — `git push origin main:main` без force/force-with-lease. Отдельным `git ls-remote --heads origin main` подтвердить remote==localC1, записатьSHA/вывод/кодзавершения. Сам exit0push или устаревший origin/main не заменяет независимую проверку. Еслиremote изменилась/нетправ/сетьнедоступна — сохранить локальный проверенный commit/backup/evidence, остановить push и разобрать расхождение без перезаписи чужой истории. Unknownorigin/ветку или расходящийсяsource не принимать молча за новый baseline.
+6. **Сохранить фактический итог C2.** После подтверждённого C1push обновить **только** docs/PROGRESS.md, docs/HANDOFF.md, docs/DELEGATION.md: достигнутыеSHA/проверки/ограничения/завершение назначений. Предлагаемый заголовок `docs(checkpoint): record verified GitHub backup (TASK-0031)`. Отдельно проверить ровно3pathdiff, штатный staged/nativehook и создать обычный C2; затем обычныйpush main:main и новый независимыйls-remote finalHEAD. Собственный будущийSHA C2 не записывать внутрь самогоC2: окончательныйSHA берётся из Git/локальногоfinalreceipt/ответа, без рекурсивныхметакоммитов/amend. C2 фиксирует уже доказанные C1/QAфакты и границы, не выдумывает результат ещё не завершённой операции.
+7. **Закрыть задачу и сохранить ограничения.** Финально localmain==remote refs/heads/main, ожидаемаяцепочка C1→C2, cleanstatus/indexempty/исходныеигровыефайлы и proofC прежние; записать commands/receipts/backup в новыйrunroot и конечныйSHA в отчёт. При частичном отказе HANDOFF явно указывает последнюю доказанную фазу и локальные непубликованные commits, ничего не уничтожать. Новый код/сборки/runtime/постояннаяустановка/Release/повторTEST-0023/успешных игровыхматриц не входят в этот Gitэтап. Два обычныхcommit и дваpush предполагаются лишь после принятия этого конкретного плана.
+
+### Приёмка TEST-0038 и статус плана
+
+До принятия: проверяемый18allowlist/точныйC/provenance/историярезультатов/currentremote/backupплана и независимоеplanreview. После исполнения: nativeindexhookиworkingchecksPASS, C1tree18/C2tree3, восстановление изреальногоC1, обычныеpush и независимыйremote==finalHEAD/clean, source/установленнаяC3 и прежние механики не менялись, docs актуальны, rawbackupграницы честны. НовыйGitclone не должен требоватьignoredraw для пониманияфактов и продолженияпо docs; повторнаяэкспертизаraw остаётсязависимойотлокальногоснимка.
+
+Текущий статус: план подготовлен, inventory/provenance/276SHA/remote выполненыread-only; commit/index/push/restoreclone ещё не исполнялись. Независимый planreview PASS без блокеров: Reviewer сверил exact18/rawкопии/C/source176/276SHA/indexhash и18+3pipeline/guards/сохранениеQAограничений; networkсамневызывал, использовал rootread-onlylsremote. WorkingQUICK468/errors0, DOCS53/records162/errors0, git diff --check чистый, native `git hook run pre-commit` Passed на неизменном индексе. Будущий finalindex/nativehook/commit/restoreclone/push не проверены и входят в исполнение после принятия. Назначения completed/владение закрыто; Source176/JAR/HEAD/index сохраняются. Далее — решение пользователя по плану, затем отдельное исполнение со свежимfreeze/backup; исторические checkpoint TASK-0018/TASK-0027 не возобновлять.
+
 TASK-0018 / TEST-0024, 29 ноября 2026. **C1–C3 созданы со штатными hooks, исходная main перенесена только native fast-forward, фактический committed restore C3 успешен. Причина OBS-0018 устранена; данная запись C4 сохраняет post-commit доказательства.** Выполнены утверждённые списки и уточнение с чистым checkout/существующей .venv. Push, публикация, переписывание истории, установка зависимостей, изменение AGENTS/механик/глобальных настроек не выполнялись. TASK-0017/TEST-0023 и завершённые аудиты не повторялись.
 
 ## Фактическая контрольная точка

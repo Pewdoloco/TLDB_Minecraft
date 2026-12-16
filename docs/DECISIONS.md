@@ -2,6 +2,15 @@
 
 История существенных решений, основания и область действия. Заменённые записи сохраняются с ReplacedBy и причиной.
 
+### DEC-0013
+
+- Status: accepted
+- Source: План TASK-0029 по прямому запросу пользователя; BUG-0024/TEST-0035 и актуальный bytecode ATS6.3.8d с LocalVariableTable.
+- Components: ATS Player-range overload; UnderwaterHandLight; MixinExtras WrapOperation/Local; fixes common mixins
+- Related: TASK-0029, TEST-0036, BUG-0024, DEC-0004, COMP-0006, COMP-0007, INV-0003, INV-0006, INV-0008
+- Decision: Обернуть единственный call-site BlockState.getLightEmission(BlockGetter,BlockPos)I внутри getRealisticStealthDetectionRange(Player,Mob,Level)D. Для фактически перебираемого ItemStack под водой у глаз и вне существующего underwater_hand_lights возвращать0; иначе делегировать исходной операции ровно один раз. Сохранять сам цикл обеих рук/max и весь остальной метод. Требовать единственную корректную точку/Local capture при фактической Mixin-трансформации; не подменять итоговый range и не патчить ATS архив.
+- Reason: Причина локализована в прямом чтении BlockItem emission, а не в коэффициентах итоговой дальности. В актуальном bytecode это одна инструкция1136 в цикле, выполняющаяся до2раз; локальный ItemStack s существует вslot16 на1090..1149, в этой точке единственный живой ItemStack. Узкая обёртка сохраняет прочие факторы и DEC-0004 physical-side override. TASK-0029 реализовал это решение; TEST-0036 подтвердил реальную трансформацию/capture на dedicated и клиенте, dry/unaffected parity и независимость от Dev Kit. Постоянная установка/полный Release отдельно. [Подробности и отклонённые подходы](modules/underwater-ats-fix.md).
+
 ### DEC-0012
 
 - Status: accepted

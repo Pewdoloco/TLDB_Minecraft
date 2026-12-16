@@ -1,5 +1,49 @@
 # Текущее состояние разработки
 
+### TASK-0031
+
+- Status: in_progress
+- Source: Пользователь16декабря2026 принял план TASK-0031 и поручил сохранение результатов TASK-0028–0030 в Git/GitHub с TEST-0038 и сохранением текущей Development-сборки.
+- Components: Git main/origin; точный allowlist source/docs/Development JAR; existing hooks/checks; локальные QA receipts
+- Related: TASK-0028, TASK-0029, TASK-0030, TEST-0035, TEST-0036, TEST-0037, TEST-0038, BUG-0024, INV-0002, INV-0006
+- Goal: Сохранить согласованный код/установленный Development-артефакт/проверенные результаты и ограничения в воспроизводимом Git checkpoint и подтвердить отправку в существующую GitHub main.
+- Scope: Разрешены основной commit18paths (13docs+4source+trackedCJar) и служебный documentation commit, обычные push origin main:main без force. Уточнение исполнения: C2 включает4docs PROGRESS/HANDOFF/DELEGATION/TESTING, чтобы фактический TEST-0038 не остался planned; все4 уже входят в approved18, общий набор18/дваcommit сохранён. Игры/build/deploy/Release/rawscratch/миры/settings/credentials/Gitconfig не меняются.
+- Acceptance: Зафиксированы точные18путей/SHA/provenance/currentlocal=remote, backup/index/bundle, native staged hooks/committree/canonicalblob/clone-restore проверки и остановки при расхождении, независимое composition review; после исполнения независимый ls-remote local=remote/clean и актуальная память без selfSHA.
+- Result: Исполнение начато: freshbackup18/rawindex/HEAD/status и verifiedrecoverybundle готовы в scratch/checkpoint-task0028-0030; защищены974рабочихфайла, C3/source176/276receiptSHA прежние, indexempty/HEAD=remote9ec88f3. Исходныйsnapshot совпал с принятым планом. Уточнение C2(4docs внутри18) записано доfreeze; независимый freshcomposition gate запрошен. Commit/stage/push ещё не выполнялись; TEST-0038 до получения фактических результатов сохраняет planned.
+
+### TASK-0030
+
+- Status: done
+- Source: Пользователь16декабря2026 принял план постоянного Development-развёртывания BUG-0024 и поручил исполнение/TEST-0037 с сохранением сухого поведения и остальных факторов ATS.
+- Components: mods_local и client/server fixes JAR; provenance TASK-0029; existing deployment/world guards/server_smoke; Dev Kit
+- Related: TASK-0029, TEST-0036, TEST-0037, BUG-0024, DEC-0013, DEC-0004, OBS-0038, COMP-0006, COMP-0007, INV-0001, INV-0002, INV-0003, INV-0006, INV-0008, INV-0009
+- Goal: Постоянно установить один проверенный Development-кандидат на обе стороны и в источник последующей синхронизации, сохранив прежние механики/конфиги/миры и обратимость.
+- Scope: Пользователь принял план и поручил исполнение; разрешены ровно три JAR 66db→aa858968…58f7e, новая одноразовая guard-оснастка в scratch на существующих primitives и адресный smoke TEST-0037 с exact restore QA. Новая сборка/код/баланс/ATS archive/datapacks/общий modsync/Release/commit/push вне задачи.
+- Acceptance: Зафиксированы точные три пути/SHA, сохранение dry/original/ambient/occupied-hand/silver/прочих факторов по DEC-0013, свежие backup/manifest/rollback/rehearsal и критерии небольшого installed smoke; независимый план-review. После принятия — deployed3SHA/свежий clientjoin/адресные контроли/QA exact restore/protected audit/финальный Reviewer, прежние I остаются явными.
+- Result: Постоянно установлены ровно3JAR C aa858968…58f7e без пересборки; исходные3raw66db сохранены. TEST-0037 scoped22PASS/0FAIL/0I: dry/обе руки/wetforbidden/allowed/mixed+matched/silver/.75/shallow/waterlogged/dryreturn/Devfalse489. Guard03/rehearsal26/admissionPASS, normalserver/clientclose; runnertrue/errors[]/exit0/forcedfalse, QA exactrestore570/world_after571/client241. Main6781SHA+metadata/config177/прочие185modfiles/4parasitefunc/source176/props/history прежние, Java/runner/port/pending0, триCоставлены. Независимый финальный Reviewer принял installed/source/live/cleanup/документы без блокеров;82SHA сверены, владение и назначения закрыты. OBS-0038 отзывает ошибочную трактовку1.3 как отдельного waterfactor, production не менялся. [Отчёт/доказательства/откат](modules/underwater-ats-fix.md#исполнение-task-0030--test-0037-16-декабря-2026).
+
+### TASK-0029
+
+- Status: done
+- Source: Пользователь 15 декабря 2026 принял план TASK-0029 и поручил исправление BUG-0024/TEST-0036 с сохранением сухого поведения и остальных факторов ATS.
+- Components: ATS StealthDetectionEvents Player-range overload; UnderwaterHandLight; собственный common mixin; существующие Mithril/ATS адаптеры и Dev Kit
+- Related: BUG-0024, TASK-0028, TEST-0035, TEST-0036, DEC-0013, DEC-0004, OBS-0010, OBS-0014, COMP-0006, COMP-0007, INV-0002, INV-0003, INV-0006, INV-0008, INV-0009
+- Goal: Убрать только запрещённый подводный вклад светимости предметов в ATS, сохранив сухой расчёт, окружающий свет и все остальные факторы/исключения.
+- Scope: Пользователь принял план и разрешил реализацию/TEST-0036. Область реализации — новый узкий common mixin в fixes и его регистрация, при необходимости изолированный Dev-only точный измеритель ATS; кандидат в scratch, адресный A/B и временный QA rollout с возвратом. Изменения ATS JAR/версий/конфигов, широкие правки ИИ/рендера, сохранений/сети и постоянный rollout/Release/commit/push не входят в этот план реализации.
+- Acceptance: Независимо проверенный план DEC-0013/TEST-0036; при последующей реализации единственная точка фильтрации, исходный dry/null/allowed вызов, сохранённый occupied-hand penalty/серебро/окружение/прочие факторы; корректное применение на обеих физических сторонах и без testkit, доказательства/rollback/exact restore. Не переносить исторические числа дальности на другой контекст.
+- Result: Узкий common mixin реализован; кандидат C aa858968…58f7e проверен нативным B0/C106×3: dryH29/unaffectedwetH22/P48 побитно прежние,7wetH исправлены точно к matchedstone;8weather-условий I по активации, активных P-контролей40. Реальный клиент/dedicated и Dev=false900ticks, shallow/waterlogged/dry переходы и scoped liveAI успешны. Обе QA-фазы штатно закрыты и exactrestore570 выполнен; canonical66db/241clientsettings/7permanent/main6779/config177/inputs15 сохранены, Java/runner/port/pending0. Независимый финальный Reviewer принял source/native/live/cleanup/документы без блокеров; владение закрыто. BUG-0024 исправлен и проверен в исходниках/кандидате. На завершении TASK-0029 установленная66db ещё содержала ошибку; последующий TASK-0030 постоянно установил C, текущий installed state и TEST-0037 описаны выше. [Доказательства и ограничения](modules/underwater-ats-fix.md). TEST-0035 historical fail сохраняется.
+
+### TASK-0028
+
+- Status: done
+- Source: Пользователь 15 декабря 2026 принял план проверки подводного ручного света и поручил приступить.
+- Components: UnderwaterHandLight; dynlight; LambDynamicLights; Iris; ATS; существующий testkit/smoke_skel
+- Related: TASK-0009, TEST-0035, TEST-0006, OBS-0014, OBS-0010, COMP-0007, COMP-0006, BUG-0002, BUG-0024, INV-0001, INV-0002, INV-0003, INV-0006, INV-0008, INV-0009
+- Goal: Проверить согласованность серверного ручного света, клиентского изображения и обнаружения мобами при погружении.
+- Scope: Неизменная Development66db, существующие зависимости/Dev Kit, свежий exact snapshot smoke_skel; QA-only сцены и наблюдение. Основной мир, механики/баланс, Release, новые зависимости и commit/push вне задачи.
+- Acceptance: Явная матрица обеих рук/смешанных предметов/границы воды/waterlogged light, раздельные серверные/клиентские/поведенческие P/F/I, независимая проверка доказательств, точное восстановление и аудит сохранности.
+- Result: QA завершён; независимый Reviewer принял результат и восстановление без блокеров, проверил118SHA. TEST-0035 FAIL из-за BUG-0024: ATS учитывает запрещённый подводный BlockItem emission (matched stone31.5/torch41.7), несмотря на score0/тёмный render. Native57PASS; live75=72P/3I по ужеunlit drymainHT,3адресных retryPASS;25визуальных сцен без/с LowWater scopedPASS. Пять naturalAI окон не изолируют порог:3наблюдения захвата цели/2I, различия freshmob/движение/лимитwatcher24 сохранены. Exactrestore570/world_after668, permanent7/main6779/serverconfig177/clientconfig235/settings8/inputs48/props сохранены, Java/runner/port/pending0; lifecycle runnertrue/errors[]/exit0. [Доказательства, оговорки и следующий шаг](modules/underwater-light.md).
+
 ### TASK-0027
 
 - Status: done

@@ -1,5 +1,53 @@
 # Проверки и результаты
 
+### TEST-0038
+
+- Status: planned
+- Source: Запрос пользователя16декабря2026 и план checkpoint TASK-0031 для результатов TASK-0028–0030.
+- Components: Git allowlist/index/hooks/commit tree; C JAR/source provenance; восстановление Git; GitHub main
+- Related: TASK-0031, TASK-0028, TASK-0029, TASK-0030, TEST-0035, TEST-0036, TEST-0037, BUG-0024, INV-0002, INV-0006
+- Preconditions: Принятый пользователем план18+3путей, knownmain/origin/HEAD/index, новый executionrunroot/rawbackup18/index/bundle и независимый composition gate; прежний C/proof176/receipts118+73+85.
+- Procedure: Workingchecks+полный выбранный diff/приватныепаттерны, SHA/raw+Gitcanonicalblob manifest18; stage exact18, проверка полногоindex/docs/hook штатно; обычныйcommitC1 и verifychangedpaths/tree/blobs/JAR/restorefromcommit; push origin main:main и независимыйls-remote. Затем approved3docsbookkeepingC2 с отдельнымhook/changedpaths/ordinarypush и финальнымиHEAD=remote/clean. Числа/checkpoints/ограничения и политика divergence в CHECKPOINT; завершённые игровые матрицы не повторять.
+- Expected: Код, commonregistry, Dev-only измеритель, установленный C-JAR и отчёты опубликованы согласованно; docs сохраняют TEST35FAIL/TEST36scope/TEST37scope/OBS38 и непроверенное. Только выбранные18+последующие3docs в новых commits, JARrawC идентичен. Text canonicalGitblob/штатныйcheckoutCRLF различаются осознанно; не выдавать Git за архив rawQA/игровых миров.
+- Cleanup: Не менять игровые файлы/миры/runtime и Gitconfig; сохранить backup/bundle/localreceipts. На успешном конце main/local=remote и clean. При отказе hook/push сохранить staged/localcommits/evidence без reset/force, HANDOFF описывает достигнутую фазу; чужие изменения не включать/не перетирать.
+- Result: План принят, исполнение TASK-0031 начато: freshbackup18/index/HEAD/status/bundleverify/currentlocal=remote9ec88f3/C3/source176/276SHA подтверждены. C1exact18/restore/push ещё впереди, поэтому статус planned пока сохраняется. После C1 фактический итог обновляется в TESTING вместе с PROGRESS/HANDOFF/DELEGATION (C2четыре docs уже входящих в approved18); общий набор18 и числоcommit2 прежние. Игровые проверки не повторяются.
+
+### TEST-0037
+
+- Status: pass
+- Source: План постоянного Development-развёртывания TASK-0030 по запросу пользователя16декабря2026; проверенный кандидат TASK-0029/TEST-0036.
+- Components: Три установленных fixes JAR; common ATS mixin; клиент/dedicated; сохранность и откат
+- Related: TASK-0030, TASK-0029, TEST-0036, BUG-0024, DEC-0013, DEC-0004, OBS-0038, COMP-0006, COMP-0007, INV-0001, INV-0002, INV-0003, INV-0006, INV-0008, INV-0009
+- Preconditions: Принятый пользователем план, независимый допуск новой guard-оснастки и её isolated rehearsal; candidate aa858968b753b76612734a00541283d92a18debf6de2455e7434440b21058f7e/proof176/исходная66db/защищённые входы; stopped Java/порт/lock/recovery; три raw backup до замены, свежий world/client снимок после stage и до запуска.
+- Procedure: Ровно три JAR через SHA-guarded stage; fresh dedicated/client join, проверка runtime SHA и startup/Mixin.20 адресных observer-сцен: dry3, wetstone2, wetforbidden4, allowed2, mixed+matched4, silver1/2 два, shallow/waterlogged/выходdry три; ещё пара wetstone/torchmain после Dev=false>200ticks. Полный состав/критерии/ограничения округления — модуль. Не повторять native106/старые57/25render/TEST-0023/кошачьи/боевые матрицы при прежних входах.
+- Expected: Установлены одинаковые проверенные bytes; wetforbidden равен matchedstone при сохранённых руках, mixed — matchedразрешённой паре; dry делегирует прежний emission, allowed/окружение/серебро сохранены. Exact dry numeric parity обоснован прежним TEST-0036+тождественностью payload, новый rounded smoke подтверждает установленную интеграцию. Различные входы/неточный observer/невыполненное предусловие дают I, не подгонку условий/критерия.
+- Cleanup: Штатные stop/закрытие клиента, QA world exact restore с world_after, возврат client241/конфигов/props и аудит. При PASS три aa858968…58f7e остаются installed; при FAIL — stopped guarded rollback только трёх JAR к raw66db, сохранение failed evidence/свежего world_after. Source и старые results не откатываются.
+- Result: Scoped installed smoke PASS22/0F/0I. Dry stone24.2/torch32.1main+off; wetstone/torch/glow31.5bothhands; lantern42.5>soul38.8>stone; mixed+matched42.7all4; samechainmail silver1=31.5/silver2=23.6; shallow41.7 (наблюдение без water1.3 assert, OBS-0038), actualwaterlogged0/torch31.5, dryreturn32.1. Devfalse489ticks/packoff/команда0/outputabsent иwetpair31.5 подтверждены.22rawNBT/F2, frozenmobattrs/gear/UUID/HP/позиции и matchedplayerpose/effects/attributes проверены; silver2distance suffixclipped наF2,5блоков подтверждает rawNBT. Candidate C установлен в3путях, raw66dbbackup3; runnertrue/errors[]/exit0/forcedfalse/propsrestored, clientfreshjoin/user.dir подтверждены, теже3baselineclientERROR. ExactQArestore570/after571/client241/main6781/config177/185othermods/4functions/source176/process0/portfree/pending0 PASS. Независимый финальный Reviewer принял installed22scenes/source/provenance/cleanup/docs без блокеров,82SHAreceipt сверены; историческиеTEST35FAIL/TEST36scope и прежниеI/Release/LAN/naturalthreshold сохранены. [Подробности](modules/underwater-ats-fix.md#исполнение-task-0030--test-0037-16-декабря-2026).
+
+### TEST-0036
+
+- Status: pass
+- Source: План TASK-0029/DEC-0013 по запросу пользователя; регрессия подтверждённого BUG-0024.
+- Components: Реальный ATS range API; common mixin; сухой/подводный ручной вклад; остальные факторы скрытности; Development/без Dev Kit
+- Related: TASK-0029, DEC-0013, BUG-0024, TEST-0035, OBS-0010, OBS-0014, COMP-0006, COMP-0007, INV-0002, INV-0003, INV-0006, INV-0008, INV-0009
+- Preconditions: Согласованный план реализации, SHA исходной66db/ATS/classes/source/config; независимый допуск stable diff/оснастки; новый runroot и snapshot smoke_skel/полный client config/settings; одинаковые детерминированные входы A/B и завершённая инициализация тестового моба. TEST-0035 manifests не переиспользовать.
+- Procedure: Подтвердить точное место Mixin/Local capture и единственную инструкцию; сборка в scratch. Native A/B временного B0(игровая логика66db+только диагностический измеритель)/C(тот же измеритель+фикс) на58базовых условиях(29пар рук×dry/wet), затем до21адресного семейства сохранённых факторов на unaffected контролях; фиксировать исходный double/входы, проверять Dev-only диагностикой. Неактивные/недетерминированные ветки отмечать явно. Реальный клиент/dedicated и smoke с выключенным testkit, после инвалидирования200-тикового Dev cache, через существующий opt-in observer. Небольшой naturalAI smoke учитывает геометрию/UUID/атрибуты/путь отдельно от API-порога.
+- Expected: В matched мокрых сценах запрещённый hand-emission0 без удаления occupied-hand penalty; разрешённые фонари сохраняют original emission. Dry и unaffected controls совпадают с baseline при идентичных входах; остальные формулы/факторы/исключения вызываются прежним образом. Числа31.5/41.7 являются историческими примерами, не универсальным целевым range.
+- Cleanup: Штатные stop/закрытие клиента, guarded возврат временных JAR/settings/конфигов, exact restore нового snapshot с world_after, аудит SHA/metadata/permanent/main/полного client config и отсутствия своих ресурсов/recovery/pending; baseline66db остаётся штатной до отдельного решения о постоянной установке.
+- Result: Scoped PASS BUG-0024 в кандидате C:106nativeусловий×3,99samebits/7wetHcorrected, dryH29 и unaffectedwetH22 совпадают; silver2×0.75. P48bitparity включает8I по неактивной rain/thunder, активных контролей40; неактивные camouflage/profiles/early-return и FOV/LOS/hearing/bypass покрыты статическим сохранением, не новым runtimePASS. Клиент/join, Dev=false900ticks/командаотказ0, wetstone/torch31.5, lantern42.5, shallowtorch41.7, drytorch32.1 и waterloggedproof1 подтверждены.11NBT/11F2, однаF2 исключена по времени, первыйwaterloggedI; liveAI506ticks подтвердил захват/AttackGoal без изоляции порога. Дваrunnertrue/errors[]/exit0/forcedfalse; exactrestore570×2, world_after571/572,7permanent/main6779/config177/client235+241settings/inputs15/process0/portfree/pending0. Независимый финальный Reviewer принял source/native/live/cleanup/документы без блокеров;70SHA первоначального receipt сверены, итоговый receipt дополнен служебными скриптами/проверками. По завершении TEST-0036 canonical66db возвращена и ещё содержала BUG-0024; последующий TASK-0030/TEST-0037 установил currentC. TEST-0035 historical fail неизменен. [Отчёт и ограничения](modules/underwater-ats-fix.md).
+
+### TEST-0035
+
+- Status: fail
+- Source: Принятый пользователем план TASK-0028, 15 декабря 2026.
+- Components: Серверный dynlight; LambDynamicLights/Iris; ATS; обе руки/граница воды
+- Related: TASK-0028, TEST-0006, OBS-0014, OBS-0010, COMP-0007, COMP-0006, BUG-0002, BUG-0024, INV-0001, INV-0002, INV-0003, INV-0006, INV-0008, INV-0009
+- Preconditions: Согласованные SHA установленной66db/исходников/тегов, свежий exact snapshot/protected baseline, свободные процессы/порт/locks, проверенный QA-only pack, настоящий клиент.
+- Procedure: Подготовить тёмную камеру; проверить native57 и фактическую постановку/уборку dynlight; сравнить разрешённые/запрещённые предметы обеих рук на суше/под водой/границе; отдельные клиентские пары без/с текущим установленным шейдером и наблюдение обнаружения мобами с контролями.
+- Expected: Горящие обычные/душевные фонари под водой дают15/10, максимум двух рук; факелы/светящиеся блоки/фиал0; вода у глаз и waterlogged light согласованы, суша сохранена. Изображение и обнаружение подтверждаются отдельно, отсутствие события без выполненных условий классифицируется I.
+- Cleanup: Штатные end/stop, закрытие клиента, exact restore с сохранением world_after, аудит permanent7/main/config/properties/client-настроек и отсутствия своих ресурсов/pending.
+- Result: FAIL согласованности с ATS — BUG-0024. Native57PASS; live75=72PASS/3I предусловия HT,3адресных retryPASS.25визуальных сцен(12без/13LowWater) scopedPASS, raw104→101P/3I; FINAL109server-наблюдений=106P/3I не является109визуальными приёмками. ATS matched stone/phial31.5 противtorch41.7/glow42.5 приwet/score0; повторнаQA-dummy5подтверждён. Natural5окон400t:3наблюдаемых захвата/2I, порогпричинности не изолирован. Runtimeclean/exit0/normalstop не отменяет игровогоFAIL. Exactrestore570/world_after668/protected7+6779+177/clientconfig235/settings8/inputs48/Java0/runner0/portfree/pending0 проверены; финальное независимое review принято без блокеров,118SHA сверены. [Матрица, сохранность и ограничения](modules/underwater-light.md). TEST-0006 historical native PASS сохранён.
+
 ### TEST-0034
 
 - Status: pass

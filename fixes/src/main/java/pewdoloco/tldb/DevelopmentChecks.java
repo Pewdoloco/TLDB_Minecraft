@@ -71,6 +71,10 @@ public final class DevelopmentChecks {
                         .then(Commands.literal("attributes_verify").executes(context -> MobAttributeChecks.verify(context.getSource())))
                         .then(Commands.literal("diving_verify").executes(context -> DivingGearChecks.verify(context.getSource())))
                         .then(Commands.literal("underwater_light_verify").executes(context -> UnderwaterLightChecks.start(context.getSource())))
+                        .then(Commands.literal("underwater_ats_verify")
+                                .then(Commands.argument("label", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .executes(context -> UnderwaterLightChecks.startAts(context.getSource(),
+                                                com.mojang.brigadier.arguments.StringArgumentType.getString(context, "label")))))
                         .then(Commands.literal("realm_verify").executes(context -> RealmGenerationChecks.verify(context.getSource())))
                         .then(Commands.literal("diving_kit").executes(context -> DivingGearChecks.kit(context.getSource(), false)))
                         .then(Commands.literal("diving_clean").executes(context -> DivingGearChecks.kit(context.getSource(), true)))

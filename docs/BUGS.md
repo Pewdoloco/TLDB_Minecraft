@@ -1,5 +1,18 @@
 # Ошибки и диагностика
 
+### BUG-0024
+
+- Status: fixed
+- Source: TASK-0028/TEST-0035, installed soundattract6.3.8d bytecode и matched live ATS range API/F2,15декабря2026.
+- Components: ATS StealthDetectionEvents.getRealisticStealthDetectionRange; подводный ручной свет; INV-0003/0008
+- Related: TASK-0028, TASK-0029, TASK-0030, TEST-0035, TEST-0036, TEST-0037, DEC-0013, OBS-0014, COMP-0007, COMP-0006, INV-0003, INV-0008
+- Symptom: Подводные vanilla torch/glowstone не создают серверного/видимого света, но увеличивают расчётную дальность ATS относительно несветящегося предмета при тех же руках/положении/воде.
+- Cause: Установленный ATS дополнительно берёт native emission BlockItem обеих рук без submerged/underwater_hand_lights (javap1050–1153). Occupied-hand penalty отделён контролем stone/phial:31.5блока против torch41.7/glowstone42.5 при score0; empty28.6. Это реальный range API, не пока доказательство естественного захвата цели.
+- Fix: TASK-0029/DEC-0013: SoundAttractUnderwaterLightMixin фильтрует только запрещённый hand-emission под водой у глаз; dry/allowed делегирует original. Source/C проверены TEST-0036; TASK-0030 постоянно установил C aa858968…58f7e в mods_local/client/server, TEST-0037 scoped22PASS. Canonical Development теперь C; возврат66db после TASK-0029 — исторический этап, raw66db сохранён для отдельного отката установки.
+
+План TASK-0029 принят и реализован; TEST-0036 scoped PASS:7исправленных wetH,99samebits,3стабильных измерения в106условиях, реальный клиент/Dev=false и границы воды проверены.8weather-условий не активировали погоду и остаются I; исторический TEST-0035 fail не переписывается. [Исполнение, ограничения и восстановление](modules/underwater-ats-fix.md).
+- Regression: TEST-0036 source/candidate и TEST-0037 installed22PASS; source176/ATS/config/helper/tag прежние. Прежняя трактовка shallow×1.3 исправлена OBS-0038 без изменения raw или кода. TEST-0035 historicalFAIL не переписывается; полные natural threshold/weather/LAN/Release не подтверждены.
+
 ### BUG-0023
 
 - Status: verified
