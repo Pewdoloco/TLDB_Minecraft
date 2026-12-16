@@ -2,14 +2,14 @@
 
 ### TASK-0031
 
-- Status: in_progress
+- Status: done
 - Source: Пользователь16декабря2026 принял план TASK-0031 и поручил сохранение результатов TASK-0028–0030 в Git/GitHub с TEST-0038 и сохранением текущей Development-сборки.
 - Components: Git main/origin; точный allowlist source/docs/Development JAR; existing hooks/checks; локальные QA receipts
 - Related: TASK-0028, TASK-0029, TASK-0030, TEST-0035, TEST-0036, TEST-0037, TEST-0038, BUG-0024, INV-0002, INV-0006
 - Goal: Сохранить согласованный код/установленный Development-артефакт/проверенные результаты и ограничения в воспроизводимом Git checkpoint и подтвердить отправку в существующую GitHub main.
-- Scope: Разрешены основной commit18paths (13docs+4source+trackedCJar) и служебный documentation commit, обычные push origin main:main без force. Уточнение исполнения: C2 включает4docs PROGRESS/HANDOFF/DELEGATION/TESTING, чтобы фактический TEST-0038 не остался planned; все4 уже входят в approved18, общий набор18/дваcommit сохранён. Игры/build/deploy/Release/rawscratch/миры/settings/credentials/Gitconfig не меняются.
+- Scope: Принятый основной checkpoint18paths и ordinarypush безforce выполнены. Служебный C2 уточнён до6docs внутри тех жеapproved18: PROGRESS/HANDOFF/DELEGATION, TESTING для фактическогоTEST38, CHECKPOINT/CONTEXT_GRAPH для актуальныхуказателей. Общий набор18/дваcommit сохранён, groupingуточнения сообщены доC2. Source/JAR/игра/build/deploy/Release/Gitconfig/rawсвидетельства не меняются.
 - Acceptance: Зафиксированы точные18путей/SHA/provenance/currentlocal=remote, backup/index/bundle, native staged hooks/committree/canonicalblob/clone-restore проверки и остановки при расхождении, независимое composition review; после исполнения независимый ls-remote local=remote/clean и актуальная память без selfSHA.
-- Result: Исполнение начато: freshbackup18/rawindex/HEAD/status и verifiedrecoverybundle готовы в scratch/checkpoint-task0028-0030; защищены974рабочихфайла, C3/source176/276receiptSHA прежние, indexempty/HEAD=remote9ec88f3. Исходныйsnapshot совпал с принятым планом. Уточнение C2(4docs внутри18) записано доfreeze; независимый freshcomposition gate запрошен. Commit/stage/push ещё не выполнялись; TEST-0038 до получения фактических результатов сохраняет planned.
+- Result: Основной commit 64b1b3481bfe1effee8ae3125735ca0363e461c2 сохранилexact18canonicalblobs/3newfiles/проверенныйCJar aa858968…58f7e и результатыTASK28–30. StagedQUICK1/0/DOCS53/162/0 и штатныйnativecommit-hookPassed; parent9ec88f3, workingraw source/JAR/protected974 прежние. Реальныйrestoreclone безhardlinks восстановил974canonicalblob и18expectedcheckoutSHA, CJarравенproof, workingQUICK468/0/DOCS53/162/0/clean. Обычныйpush origin main:main успешен; отдельныйlsremote 2026-12-16T05:59:55.791312+00:00 подтвердил local=remote=64b1b3481bfe1effee8ae3125735ca0363e461c2/clean. Независимый finalgateC1evidence/C2sixdraftPASS без блокеров: actualobjects18/canonical/parent/nativehook/push/restore/protected974/C176/C3/knownremote иexact6docsubset проверены; Reviewer ничего не менял. Назначения completed; rootзакрываеттолькоформулировкиreview и проверяетfinalsix/index/nativehook/обычныйpush/lsremote безигровыхизменений. TEST-0038 основной checkpointPASS, текущаяслужебнаязаписьC2 сохраняет известныефакты без selfSHA; окончательныйSHA/повторныйpushverification брать изGit/локальногоfinalreceipt/ответа. RawQA/миры/settings остаютсялокальными; новыхигр/сборки/deploy/Release нет.
 
 ### TASK-0030
 

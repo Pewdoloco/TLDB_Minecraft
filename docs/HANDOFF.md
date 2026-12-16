@@ -1,5 +1,13 @@
 # Передача работы 5 декабря 2026
 
+## GitHub checkpoint TASK-0031 — результаты C1 сохранены
+
+Пользователь разрешил выполнение, основной C1 **64b1b3481bfe1effee8ae3125735ca0363e461c2** опубликован ordinarypush origin main:main. Независимыйrootlsremote 2026-12-16T05:59:55.791312+00:00 подтвердил local=remote=C1/clean. Exact18paths/13docs+4source+trackedCJar, nativeindexhookPassed, realrestore974canonical/18checkoutSHA/workingchecksPASS. Текущая DevelopmentCaa858968…58f7e (source/client/server3) и176source/974рабочихSHA/Gitconfig сохранены, пересборки/игры/deploy/Release нет. TASK-0031 результатосновнойфиксацииdone/TEST-0038PASS.
+
+СлужебныйC2 содержит6документов изapproved18: PROGRESS/HANDOFF/DELEGATION/TESTING/CHECKPOINT/CONTEXT_GRAPH, чтобы сохранитьфактическийTEST38 иактуальныеуказатели вместоначальныхpending. Общий18набор/дваcommit прежние; уточнениепрозрачно сообщено, независимый C1evidence/C2sixdocsgatePASS без блокеров. Назначения завершены; rootзакрываетreviewclosure ифризитfinalsix. Это knownC1facts; будущийownSHA C2 не записывается внутри себя. После егоnativecommit/push конечныйSHA/equality смотретьпоGit и scratch/checkpoint-task0028-0030/remote-C2.json/final.json/итоговомуответу. Причастичномсбое не переоцениватьфазу: C1 уже отправлен в origin, localC2/receipts сохранять, force/reset не использовать.
+
+Исходный18raw/index/HEAD/status/recoverybundle/before.json, reviewed-C1/stage/commit/restore/push/remote-C1.json ираздельныйtestclone вновомrunroot. НезависимаяфинальнаяприёмкаC1evidence/C2sixdraftPASS, Reviewer проверил actualGitobjects/restore/C/protected/6docsubset и не вызывалnetwork. Эта служебнаяпамять оформляется C2finalfreeze/stage/nativehook/ordinarypush с отдельнымfinalremote/protectedreceipt; конечныйSHA/equality смотретьпоGit/локальномуfinal.json/ответу, безрекурсивныхметакоммитов. Послефактическойпубликации следующийшаг — обычнаяразработка поBACKLOG; завершённыйcheckpoint/игровыеchecks не повторять. Старыеproposed/поканетcommit ниже — историядоC1, неактуальнаяинструкцияначатьзаново. Raw276QAсвидетельств/миры/logs/settings остаютсялокальными иGitHubихне резервирует. НовыхTEST-0023/игровыхматриц/restoreQAworld не выполнять.
+
 ## Исполнение TASK-0031 / TEST-0038 — backup готов, stage ещё нет
 
 План принят пользователем. Fresh scratch/checkpoint-task0028-0030/before.json/before18/index.before/HEAD.before/status.before.nul/before.bundle сохранены, bundleverifyPASS,974рабочихSHA/3installedC/source176/276QAreceiptSHA защищены. Новыйlsremote=localHEAD9ec88f334d01438d04760624201352edd2c03f5b; indexempty. К игровым файлам/deploy/runtime не прикасаться. Source/JAR aa858968…58f7e должны оставатьсяпобайтно прежними.
