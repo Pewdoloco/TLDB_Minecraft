@@ -1,5 +1,63 @@
 # Git checkpoint: план, исполнение и восстановление
 
+## Исполнение checkpoint правил диалога — принятие
+
+TASK-0041 / TEST-0047: пользователь принял план5+4 и явно разрешил C1/nativecommit/realrestoreclone/C2exact4/обаordinarypush origin main:main с отдельнымиremoteSHA. Freshbackup5/rawindex/HEAD/status и verifiedbefore.bundle сохранены вscratch/checkpoint-lifecycle, main/HEAD=remote3ec31c2/indexempty;978workingSHA/acceptedAGENTSrawSHA dca5aa3f…497a48/старыйпрефикс/TASK40evidence прежние. Snapshot принятогоплана совпал. AGENTS остаётся неизменным во всехфазах, четыреbookkeepingdocs обновляют фактическуюпередачу.
+
+Actualfreeze/selfreview/workingchecks выполняются передstage; координатор проверяет простуюдокументацию по §19, безделегирования. Existingcheckpointhelper адаптирован к5selectedfilters/4docsubset и acceptedAGENTSprovenance; игровойкод/инструменты/Gitconfig не меняются. Gitмутации пока не начались. C2сохранит ужеизвестныеC1facts, его будущиеownSHA/второйpush не предсказываются внутриC2: конечныйрезультат — Git/localfinalreceipt/итоговыйответ, безрекурсивныхметакоммитов.
+
+## План сохранения правил диалога и TASK-0040
+
+TASK-0041 proposed / TEST-0047 planned. Пользователь принял TASK-0040 и запросил план Git/GitHubсохранения. Сейчас разрешена подготовка; staging/commit/newrestoreclone/push не выполнялись и начнутся только после принятия этого конкретного плана. Содержание AGENTS дополнительно не меняется.
+
+### Проверенное исходное состояние
+
+Ветка main, HEAD `3ec31c275efa97a0101bdd38476e7272abb34b6b`, индекс пуст; исходно4unstaged/0untracked: AGENTS/PROGRESS/TESTING/HANDOFF. Read-only `git ls-remote --heads origin main` подтвердил тот жеremoteSHA. Fetch/push origin — `https://github.com/Pewdoloco/TLDB_Minecraft.git`, видимость репозитория не установлена и не меняется. Результат read-onlyсверки — scratch/checkpoint-lifecycle-plan/remote-readonly.json.
+
+Принятый AGENTSrawSHA256 `dca5aa3fbb275f6519ee1d14372ba8d2d52979e65ae4312c9aa720c45e497a48` совпал с receipt TASK-0040, исходные §§1–19 остаются точным байтовым префиксом. Три сопутствующих документа также совпали с принятымreceipt до добавления новых checkpoint-записей. Проверены receipt/before/working-check-final/native-hookSHA этого этапа. Прежний indexhookPassed проверял старыйиндекс, новые unstagedтексты были покрыты рабочейвалидацией — это различие сохраняется. Игровыеsource/JAR/config/runtime/миры не затрагиваются.
+
+План добавляет только ужеtracked CHECKPOINT.md: C1 **ровно5документов**. Локальные rawbackup5/canonicalGitblob/размеры/HEAD/indexSHA — scratch/checkpoint-lifecycle-plan/inventory-before.json и before/. Это снимок подготовки, перед исполнением нужен новыйbackup. Узкиеprivatekey/GitHubtokenpattern0 не являются comprehensiveсекрет-аудитом; нужен просмотр точного публикуемогоdiff. СогласованныйAGENTS во всех будущихфазах сохраняется побайтно, Gitfilters дляcheckout проверяются отдельно.
+
+### Точный состав коммитов
+
+C1 `docs(agents): save dialogue lifecycle rules (TASK-0040)` — ровно:
+
+```text
+AGENTS.md
+docs/CHECKPOINT.md
+docs/HANDOFF.md
+docs/PROGRESS.md
+docs/TESTING.md
+```
+
+Body связывает принятые правила §20/неизменность §§1–19/TEST-0046 с checkpoint TASK-0041; описывает допуски и фактически выполненные проверки. Нельзя объявлять будущие commit/restore/push ужеуспешными. Эти5файлов сохраняются вместе, чтобы AGENTS/IDреестры/передача/проверки соответствовали другдругу.
+
+C2 `docs(checkpoint): record TASK-0040 GitHub backup (TASK-0041)` — **ровно4документа, поднабор C1**:
+
+```text
+docs/CHECKPOINT.md
+docs/HANDOFF.md
+docs/PROGRESS.md
+docs/TESTING.md
+```
+
+C2 сохраняет только ужеизвестныеC1SHA/commit/nativehook/restore/push/remoteфакты и актуальные статусы/указатели. AGENTS не входит вC2 и остаётся принятымraw. Будущий собственныйSHA/успехвторогоpush не предсказывается внутриC2: конечныйрезультат берётся изGit/отдельногоlocalfinalreceipt/итоговогоответа, безрекурсивныхметакоммитов.
+
+### Последовательность после принятия плана
+
+1. Повторно проверить AGENTSsha, main/HEAD/origin/пустойindex и отсутствие незавершённыхGitопераций/lock. Сверить actual5состав и принятыйfreeze; при чужихизменениях не стирать/не включать их автоматически. Создать новый ignored executionrunroot: rawbackup5, index/HEAD/status, полный workingSHAmanifest и GitconfigSHA, canonicalblob/expectedcheckout, verified `before.bundle`. Сам bundle не заменяет backupнезакоммиченныхфайлов. Проверка простойдокументации координатором допустима по §19; новыхагентов/инструментов/зависимостей не требуется.
+2. Проверить точныйdiff и отсутствие секретов/чужихданных, штатные рабочие CheckProject/validate_docs/diffcheck. Stage только5явныхпутей; проверить весь cachedнабор/canonicalIDs/полныеиндексныеdocs. Обычный C1commit со штатным nativehook безSKIP/no-verify; multilinebody через файл. Проверитьparent/exact5tree/blobs/workingraw/AGENTSsha и остальнуюprotectedбазу. Не менять Gitfilters/CRLFвручную/Gitconfig/AGENTS ради успешнойпроверки.
+3. Доpush восстановить реальныйC1 в отдельном localclone внутри ignored scratch, безhardlinks. Сверить всеcanonicalblobs, выбранные5checkoutSHA через nativeGitfilters, принятыйтекстAGENTS и рабочиеchecks/cleanclone. RawSHA оригинальногоCRLF и LFcanonical не подменять другдругом. Это Git-восстановление, не bootstrap/пересборка/приёмкаигры.
+4. Freshremoteдолжен совпадать с ожидаемымродителем; выполнить ordinary `git push origin main:main`, затем отдельный `git ls-remote --heads origin main` должен подтвердить C1/clean. При отказе/чужомпродвижении остановить этап, сохранить локальныйcommit и последнююподтверждённуюфазу в HANDOFF; безforce/reset/amend/rebase/самовольногослияния. Видимость/доступы/upstream не менять.
+5. Только после доказанных C1commit/restore/push подготовить C2exact4: актуализировать известныеC1facts/статусосновнойфиксации/результатыTEST47/передачу, проверить фактическуюточностьdiff и отсутствиепредсказанияownSHA. Exactstage4/stagedchecks/nativeC2commit-hook; проверитьparent/exact4tree, ordinarypushC2 и новый отдельныйlsremote finalHEAD. Проверкакоординатором, новыхsource/AGENTSизменений нет.
+6. Финально подтвердить localmain==remote refs/heads/main, цепочку BASE→C1→C2/ровно2commit, exact5+4tree и cleanworkingtree/indexempty либо явноотдельныепользовательскиеизменения. AGENTSsha и остальныерабочиефайлы/Gitconfig должны оставаться прежними вне разрешённыхдокументальныхdelta. Сохранить backup/bundle/commandlogs/restoreclone/receipts локально; при частичномсбое честноописатьпоследнююфазу. НикакихновыхметакоммитоврадиownSHA.
+
+### Пределы сохранения и статус
+
+В origin передаются только5allowlistedдокументов после принятияплана. Ignored scratch/rawлоги/QA/audio/NBT/F2/миры/settings/backups/.git/config/credentials/.venv не включаются; без git add . / git add -A / force-addignored. Числовыеитоги/требования/ограничения сохраняются вdocs, полныйсыройархив и игровые сохранения GitHubcheckpoint не резервирует. Игровые проверки/TEST-0023/build/deploy/Release не повторять: меняется только документальнаяфиксация уже принятогоTASK40.
+
+Критерии TEST-0047 относятся к будущим реальным Gitоперациям и остаются planned. TASK-0040 done/TEST-0046PASS не подменяют commit/restore/push-приёмку. План проверен координатором по §19: exact5+4/backup5/acceptedAGENTSsha/префикс/источникиTEST46/remote и узкие secretpatterns0. Working QUICK468/0 и DOCS57/197/0, diffcheckPASS; блокеров не найдено. Старый indexhook не повторялся без новых входов и не подменяет будущие новые staged/nativeC1/C2checks. Index/HEAD прежние, Gitмутаций нет. Подготовкуcheckpoint целесообразно продолжить в этом диалоге по §20, следующий шаг TASK-0041execution после принятия пользователем; новыйстартовыйпромпт сейчас не требуется.
+
 ## Результат звукового checkpoint — C1 и служебная память
 
 TASK-0039 / TEST-0045: основной C1 `4b92663c17902b52e86d00dfee28ac30107b3d95` создан ordinaryGitcommit со штатнымhookPassed и отправлен ordinarypush origin main:main. Отдельныйlsremote 2026-12-17T07:34:16.314742+00:00 подтвердилremote=localC1/clean. Exact21tree/18docs+2audiojava+tracked31c6JAR, parent4e15887/canonicalblobs/978protectedworking/source176/3installed31c6/Gitconfig прежние. Реальныйlocalclone безhardlinks восстановил978canonicalfiles/21nativefilteredcheckoutSHA, JAR31c6, рабочиеQUICK468/0 и DOCS57/193/0, cleanclone/sourcePASS. Полныйbootstrap/новаясборка/игра/Release этим не проверялись.

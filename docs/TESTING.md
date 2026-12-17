@@ -1,5 +1,29 @@
 # Проверки и результаты
 
+### TEST-0047
+
+- Status: planned
+- Source: Запрошенный пользователем checkpoint-план TASK-0041 для принятой TASK-0040.
+- Components: Принятый AGENTS §20; exact5/4stageddocs/nativehooks; Git canonical/checkoutfilters; origin main
+- Related: TASK-0041, TASK-0040, TEST-0046, INV-0002
+- Preconditions: Принятый5+4план до Gitмутаций; freshAGENTS/HEAD/main/origin/indexempty/noGitlocks, backup5/index/HEAD/status/verifiedbundle; acceptedAGENTSrawSHA и старыйпрефикс сохранены, чужиеизменения не затронуты.
+- Procedure: Exactdiff/workingchecks/narrowsecretpatterns; stage5 по allowlist/fullindexdocs/nativeC1commit-hook; проверитьparent/exact5tree/blobs/workingbytes; realC1restoreclone безhardlinks/fullcanonical/5nativefilters/AGENTS/workingchecks/clean; ordinarypushC1 и отдельныйlsremote. KnownC1facts в4docsubset, exact4checks/nativeC2commit/второйordinarypush/отдельныйfinalremote; финал clean/local==remote и неизменность AGENTS/остальнойбазы.
+- Expected: Два обычных коммита с точными5/4paths и подтверждённые обаpush; AGENTS не переписывается при checkpoint, §§1–19 сохранены, rawQA/settings/миры/backup не опубликованы; собственный будущийSHA/успехC2 не предсказывается вего документах.
+- Cleanup: Сохранить локальныеbackup/bundle/commandlogs/restoreclone/receipts, не применять force/reset/amend/rebase и не удалять исходныеправки. При сбое зафиксировать последнююподтверждённуюфазу в HANDOFF, не продолжать вслепую. Игровые ресурсы не создаются.
+- Result: План5+4 принят; freshbackup5/index/HEAD/status/verifiedbundle/978workingSHA/acceptedAGENTSsha/TASK40evidence/currentlocal=remote3ec31c2 подтверждены. C1stage/nativecommit/restore/push ещё не выполнялись, статусplanned; будущиеC2exact4/второйpush/remote проверяются отдельно. Старыеигровыеchecks не повторяются.
+
+### TEST-0046
+
+- Status: pass
+- Source: Пользовательская TASK-0040 — явное изменение конституции и штатная валидация документации.
+- Components: AGENTS.md §20; старые §§1–19; рабочая документация и неизменённый Git index
+- Related: TASK-0040
+- Preconditions: Явное разрешение менять AGENTS, исходный Git main/HEAD3ec31c2/чистое дерево и снимки четырёх затрагиваемых файлов/индекса сохранены в scratch/qa/dialogue-lifecycle; существующие validate_docs/check_project/pre-commit без новых зависимостей.
+- Procedure: Ручная сверка требований пользователя/совместимости с §§8–11/13/15/19; побайтная проверка исходного AGENTS-префикса, точного diff четырёх документов и сохранности HEAD/index. Выполнить штатные рабочие CheckProject/validate_docs и pre-commit hook на неизменённом индексе; его результат отдельно от проверки новых unstaged документов.
+- Expected: Все требования отражены, прежние правила не ослаблены; рабочая структурная проверка проходит. Native index hook не выдаётся за проверку нового §20; commit/stage/push не выполняются, игровые сценарии не нужны.
+- Cleanup: Сохранить исходные снимки и логи; новых runtime-ресурсов нет, игровой мир/настройки не затрагиваются. Оставить четыре изменения unstaged до отдельного разрешения на Git-операции.
+- Result: Статическая приёмка PASS: все пользовательские требования отражены, прежние §§1–19 побайтно являются неизменённым префиксом (у прежнего EOF добавлен отделяющий newline); точный diff только AGENTS/PROGRESS/TESTING/HANDOFF. Working CheckProject: QUICK468/errors0, DOCS57/195/errors0, diffcheckPASS; native pre-commit Passed на неизменённом индексе, без stage/commit/push. Проверены HEAD3ec31c2/indexSHA, staged0/untracked0/unstaged4. Новые runtime/временные ресурсы не создавались; snapshots/logs сохранены. Будущее применение правила другими агентами не проверено игровым/поведенческим тестом; это содержательная и структурная проверка документации, игровые тесты неприменимы.
+
 ### TEST-0045
 
 - Status: pass

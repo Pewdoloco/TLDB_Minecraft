@@ -1,5 +1,30 @@
 # Передача работы 17 декабря 2026
 
+## Исполнение checkpoint правил диалога — fresh backup готов
+
+TASK-0041 in_progress / TEST-0047 planned: пользователь явно разрешил5-fileC1/realrestoreclone/4-docC2 и обаordinarypush. Новый scratch/checkpoint-lifecycle сохраняетbefore5/index.before/HEAD.before/status.before.nul/before.bundle verified;978workingSHA/acceptedAGENTSsha dca5aa3f…497a48/TASK40evidence прежние, main/HEAD=remote3ec31c2/indexempty. Root меняет только4bookkeepingdocs, AGENTS не редактируется; stage/commit/restoreclone/push ещё не выполнялись. Следующий шаг — freeze5/selfreview/workingchecks, exactstage/nativeC1commit, реальныйclone/filters/первыйpush+lsremote; затем knownC1facts вC2exact4/checks/hook/второйpush+lsremote. Координатор проверяет простуюдокументацию без новыхагентов по §19. Продолжить checkpoint в этомдиалоге до завершения; пользователь решает переход. Игроваябаза/source/JAR/Release/старыеQArestore не затрагиваются.
+
+## План Git/GitHub сохранения правил диалога
+
+TASK-0040/TEST-0046 приняты. TASK-0041 proposed / TEST-0047 planned: пользователь запросил только план checkpoint, [точный5+4набор](CHECKPOINT.md#план-сохранения-правил-диалога-и-task-0040). Новые staged/commit/push/restoreclone не разрешены принятием плана и не выполнялись. Main/HEAD=remote3ec31c275efa97a0101bdd38476e7272abb34b6b/indexempty; acceptedAGENTSsha dca5aa3f…497a48 неизменен, старые §§1–19byteprefix сохранены. Плановыйbackup5 и canonicalmanifest — scratch/checkpoint-lifecycle-plan; это не будущий executionbackup. Документальный план проверен координатором: exact5+4/backup5/acceptedAGENTSsha/источникиTEST46/remote; блокеров не найдено. Working QUICK468/0 DOCS57/197/0/diffcheckPASS. Native hook на староминдексе не повторялся без изменённых входов; новыеC1/C2staged/nativehooks обязательны при исполнении. Новыеагенты/игровыеchecks не требуются.
+
+Следующий рекомендуемый шаг — принять проверенный TASK-0041 план и исполнить checkpoint в этом же диалоге: подготовка контрольной точки ещё не завершена, §20 не рекомендует разрывать её между диалогами. Решение принимает пользователь. TASK-0010 — следующий отдельный игровой этап после checkpoint, по нему здесь работа не начата. Проверки с другим игроком отложены; старые QA/restore не повторять.
+
+## Правила жизненного цикла диалога — завершено
+
+TASK-0040 done / TEST-0046 PASS. Пользователь явно разрешил изменение конституции: добавлен §20 AGENTS.md; §§1–19 сохранены байтовым префиксом, добавлен только разделяющий newline у прежнего EOF. Содержание правил хранится только в AGENTS; результаты проверки — TEST-0046. Рабочие QUICK468/0 и DOCS57/195/0, diffcheckPASS; native hookPassed относится к прежнему неизменённому индексу. Git main/HEAD3ec31c275efa97a0101bdd38476e7272abb34b6b и индекс прежние, staged0/untracked0/unstaged4: AGENTS/PROGRESS/TESTING/HANDOFF. Commit/push не выполнялись и не разрешались этой задачей. Игровая база/настройки/инструменты не менялись, runtime-ресурсы не создавались; snapshots/logs в scratch/qa/dialogue-lifecycle сохранены.
+
+Рекомендация — новый диалог для следующей самостоятельной TASK-0010 из BACKLOG: сначала конкретный план сравнения водных решений, версий/зависимостей и защиты сохранений, без автоматической установки/экспериментов. Основание рекомендации — завершение документальной задачи и отдельный игровой объём; переполнение контекста не заявляется. Переход решает пользователь. Проверки с другим реальным игроком по-прежнему отложены.
+
+Стартовый промпт: «Продолжи TASK-0010 по BACKLOG согласно AGENTS.md. Сначала изучи текущую документацию и Git, затем предоставь план сравнения водных решений. Проверки с другим игроком пока отложены». Ниже сохранена история предыдущих фаз; старые pending/prepare/restore не возобновлять.
+
+
+## Подготовка правил жизненного цикла диалога — история
+
+TASK-0040 in_progress / TEST-0046 planned: пользователь явно разрешил добавить §20 в AGENTS.md. Сохранены критерии завершения/передачи по §§8/10/11, отдельная авторизация commit/push и userdecision; §§1–19 побайтно прежние. Исходный main/HEAD3ec31c275efa97a0101bdd38476e7272abb34b6b/индекс сохранены, до правок дерево было чистым. Изменяются только AGENTS/PROGRESS/TESTING/HANDOFF, игровая база и Git-операции не затрагиваются; проверки ещё впереди. Снимки/логи — scratch/qa/dialogue-lifecycle.
+
+После завершения этой документальной задачи рекомендуется новый диалог для TASK-0010 (approved в BACKLOG): сначала план сравнения водных решений/конкретных версий и зависимостей, без автоматической установки/игровых экспериментов. Это самостоятельная задача, решение о переходе принимает пользователь. Проверки с другим игроком пользователь отложил; TEST-0043/LAN/полныйRelease сохраняют прежние ограничения. Старые завершённые QA/restore/Git checkpoint не повторять.
+
 ## Звуковой GitHub checkpoint — C1 сохранён, служебный C2
 
 Основной C1 **4b92663c17902b52e86d00dfee28ac30107b3d95** опубликован ordinarypush origin main:main; отдельныйlsremote 2026-12-17T07:34:16.314742+00:00 подтвердилlocal=remote=C1/clean. Ровно21path/18docs+2audiojava+31c6JAR/nativehookPassed; реальныйrestoreclone978canonical/21filteredcheckout/JAR/workingchecksPASS. Source176/3installed31c6/978protectedworking/156QA/QA570/settings241/after626/Gitconfig сохранены. TASK-0039 основнойрезультатdone / TEST-0045 основнойcheckpointPASS, полнаяголосоваяMP/LAN/Release приёмка этим не закрыта.

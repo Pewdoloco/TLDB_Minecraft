@@ -1,5 +1,27 @@
 # Текущее состояние разработки
 
+### TASK-0041
+
+- Status: in_progress
+- Source: Пользователь принял5+4план и явно поручил основнойкоммит5файлов, проверкувосстановления, служебныйкоммит4документов и обаpush с подтверждениемremoteSHA в текущемдиалоге.
+- Components: Git main/origin; принятый AGENTS §20; PROGRESS/TESTING/HANDOFF/CHECKPOINT; существующие validators/hooks
+- Related: TASK-0040, TEST-0046, TEST-0047, INV-0002
+- Goal: Сохранить принятую конституцию и результаты документальной проверки в согласованном Git checkpoint и подтвердить отправку в существующий GitHub origin.
+- Scope: Разрешены C1exact5docs и C2exact4docsubset внутри5, realrestoreclone и два ordinarypush origin main:main. AGENTS остаётся побайтно принятым в TASK-0040; доfreeze меняются только4bookkeepingdocs. Новыхправил/source/JAR/игровых/Release/Gitconfig измененийнет; документальнуюприёмку проводит координатор по §19, без субагентов.
+- Acceptance: Зафиксированы точные5+4пути, acceptedAGENTSsha/старыйпрефикс/источникиTEST46 и remote==local; будущие freshbackup/index/HEAD/status/bundle, exactstage/nativehooks/C1restoreclone/canonicalfilters/2push+lsremote/clean и актуальная служебная память без предсказания ownSHA описаны. Локальные rawQA/снимки не выдаются за GitHubbackup.
+- Result: Freshbackup5/rawindex/HEAD/status и verifiedbefore.bundle готовы в scratch/checkpoint-lifecycle;978protectedworkingSHA/acceptedAGENTSsha/TASK40evidence прежние, main/HEAD=remote3ec31c2/indexempty, принятыйplan snapshot совпал. Actualfreeze/diff/рабочиеchecks и точныеGitоперации впереди; TEST-0047planned до фактическойприёмки.
+
+### TASK-0040
+
+- Status: done
+- Source: Прямое разрешение пользователя добавить правила жизненного цикла диалога в AGENTS.md, проверить совместимость, устранить дублирование/противоречия без ослабления требований и провести штатную валидацию документации.
+- Components: AGENTS.md §20; завершение этапов/задач; передача контекста; запись состояния Git
+- Related: TEST-0046
+- Goal: Закрепить согласованные правила выбора диалога с сохранением требований к памяти, приёмке, Git и решающей роли пользователя.
+- Scope: Только новый §20 AGENTS и записи этой задачи в PROGRESS/TESTING/HANDOFF. Разделы1–19 сохраняются побайтно; игровые файлы/инструменты/Git index/commit/push не изменять. Проверку простой документации проводит координатор по §19, без новых субагентов.
+- Acceptance: Все требования пользовательского параграфа отражены; критерии связаны с §§8/10/11 вместо отдельного дублирующего списка; этап не подменяет задачу; Git snapshot не даёт автоматического commit/push; неизвестный следующий ID не выдумывается; earlyhandoff/достоверность контекста/userdecision сохранены. Штатные проверки и границы результата записаны.
+- Result: Добавлен только §20 AGENTS; исходные байты §§1–19 сохранены как точный префикс. Отделяющий перевод строки необходим: прежний AGENTS заканчивался без newline. Сверка совместимости/условий этапа и задачи/Git-разрешений/earlyhandoff/userdecision выполнена координатором. TEST-0046 PASS: рабочие QUICK468/errors0 и DOCS57/195/errors0, diffcheckPASS, native index hookPassed (проверяет старый неизменённый индекс, новыеunstageddocs покрыты рабочей проверкой). Изменены четыре документа, index/stagedempty/HEAD3ec31c2 прежние; commit/push/игровых действий нет. Доказательства — scratch/qa/dialogue-lifecycle; дальнейшая рекомендация — HANDOFF.
+
 ### TASK-0039
 
 - Status: done
