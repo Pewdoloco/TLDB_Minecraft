@@ -3,14 +3,14 @@
 ### TEST-0047
 
 - Status: planned
-- Source: Запрошенный пользователем checkpoint-план TASK-0041 для принятой TASK-0040.
+- Source: Принятый TASK-0041 и фактически выполненные staged/nativeC1hook/commit/realrestoreclone/ordinarypushC1/отдельныйlsremote. СлужебныеC2commit/push/remote проверяются отдельнымифинальнымиreceipts.
 - Components: Принятый AGENTS §20; exact5/4stageddocs/nativehooks; Git canonical/checkoutfilters; origin main
 - Related: TASK-0041, TASK-0040, TEST-0046, INV-0002
 - Preconditions: Принятый5+4план до Gitмутаций; freshAGENTS/HEAD/main/origin/indexempty/noGitlocks, backup5/index/HEAD/status/verifiedbundle; acceptedAGENTSrawSHA и старыйпрефикс сохранены, чужиеизменения не затронуты.
 - Procedure: Exactdiff/workingchecks/narrowsecretpatterns; stage5 по allowlist/fullindexdocs/nativeC1commit-hook; проверитьparent/exact5tree/blobs/workingbytes; realC1restoreclone безhardlinks/fullcanonical/5nativefilters/AGENTS/workingchecks/clean; ordinarypushC1 и отдельныйlsremote. KnownC1facts в4docsubset, exact4checks/nativeC2commit/второйordinarypush/отдельныйfinalremote; финал clean/local==remote и неизменность AGENTS/остальнойбазы.
 - Expected: Два обычных коммита с точными5/4paths и подтверждённые обаpush; AGENTS не переписывается при checkpoint, §§1–19 сохранены, rawQA/settings/миры/backup не опубликованы; собственный будущийSHA/успехC2 не предсказывается вего документах.
 - Cleanup: Сохранить локальныеbackup/bundle/commandlogs/restoreclone/receipts, не применять force/reset/amend/rebase и не удалять исходныеправки. При сбое зафиксировать последнююподтверждённуюфазу в HANDOFF, не продолжать вслепую. Игровые ресурсы не создаются.
-- Result: План5+4 принят; freshbackup5/index/HEAD/status/verifiedbundle/978workingSHA/acceptedAGENTSsha/TASK40evidence/currentlocal=remote3ec31c2 подтверждены. C1stage/nativecommit/restore/push ещё не выполнялись, статусplanned; будущиеC2exact4/второйpush/remote проверяются отдельно. Старыеигровыеchecks не повторяются.
+- Result: ОсновнойcheckpointPASS: C1 062d2da7fd80363b28722f2fceec24ba10e567b8/parentBASE/exact5canonical/nativehookPassed; реальныйrestoreclone978canonical/5nativefilters/workingQUICK468/errors0/DOCS57/197/errors0/clean PASS. OrdinarypushC1exit0 и отдельныйlsremote 2026-12-17T08:10:01.778796+00:00 local=remote=C1. AcceptedAGENTSrawSHA/старыйпрефикс/978workingвнеразрешённыхdelta/TASK40evidence/Gitconfig сохранены. C2exact4/nativehook/второйpush/finalremote ещё требуют собственныхreceipts; будущийownSHA/успехC2 вего документах невыдумываются. RawQAнеGitbackup, новыхигр/поведенческихтестовагентов/сборки/Release нет.
 
 ### TEST-0046
 

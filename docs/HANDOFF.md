@@ -1,5 +1,13 @@
 # Передача работы 17 декабря 2026
 
+## Checkpoint правил диалога — C1 сохранён, служебный C2
+
+Основной C1 **062d2da7fd80363b28722f2fceec24ba10e567b8** отправлен ordinarypush origin main:main; отдельныйlsremote 2026-12-17T08:10:01.778796+00:00 подтвердилlocal=remote=C1/clean. Exact5docs/nativehookPassed/realrestore978canonical/5nativefilters/workingchecksPASS. AcceptedAGENTSrawSHA dca5aa3fbb275f6519ee1d14372ba8d2d52979e65ae4312c9aa720c45e497a48 и §§1–19byteprefix/978protectedworking/TASK40evidence/Gitconfig прежние. В этом снимке TASK-0041 in_progress / TEST-0047 planned: подтверждён C1, но полное выполнение требует публикации C2 и финальнойпроверки. Снимковые статусы не подменяют актуальный итог изGit/localfinalreceipt.
+
+ТекущийслужебныйC2 — ровно4docs изapproved5: CHECKPOINT/HANDOFF/PROGRESS/TESTING. AGENTS не входит вC2 и не редактируется. KnownC1facts сохраняются с проверкойкоординатора; будущиеownC2SHA/pushуспех не предсказывать. После exact4/nativecommit/ordinarypushC2 отдельныйlsremote/finalaudit сохранят конечныеSHA/equality вGit и scratch/checkpoint-lifecycle/remote-C2.json/final.json/итоговомответе. При частичномсбое сохранять локальныйcommit/receipts и последнююподтверждённуюфазу безforce/reset/amend; новыхметакоммитоврадиownSHA не создавать.
+
+После подтверждённогозавершенияC2 рекомендован новый диалог для TASK-0010: текущийcheckpoint закончится, водные решения — отдельная игроваязадача. Решение принимает пользователь. Стартовыйпромпт: «Продолжи TASK-0010 по BACKLOG согласно AGENTS.md. Сначала изучи текущую документацию и Git, затем предоставь план сравнения водных решений. Проверки с другим игроком пока отложены». Новыхигровых/Release/TEST-0023/QArestore действий не было; snapshots/rawQA/backups остаютсялокальными. Старые pending/preparation ниже — история дофактическогоC1.
+
 ## Исполнение checkpoint правил диалога — fresh backup готов
 
 TASK-0041 in_progress / TEST-0047 planned: пользователь явно разрешил5-fileC1/realrestoreclone/4-docC2 и обаordinarypush. Новый scratch/checkpoint-lifecycle сохраняетbefore5/index.before/HEAD.before/status.before.nul/before.bundle verified;978workingSHA/acceptedAGENTSsha dca5aa3f…497a48/TASK40evidence прежние, main/HEAD=remote3ec31c2/indexempty. Root меняет только4bookkeepingdocs, AGENTS не редактируется; stage/commit/restoreclone/push ещё не выполнялись. Следующий шаг — freeze5/selfreview/workingchecks, exactstage/nativeC1commit, реальныйclone/filters/первыйpush+lsremote; затем knownC1facts вC2exact4/checks/hook/второйpush+lsremote. Координатор проверяет простуюдокументацию без новыхагентов по §19. Продолжить checkpoint в этомдиалоге до завершения; пользователь решает переход. Игроваябаза/source/JAR/Release/старыеQArestore не затрагиваются.

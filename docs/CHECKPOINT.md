@@ -1,5 +1,15 @@
 # Git checkpoint: план, исполнение и восстановление
 
+Точность статусов TASK-0041 / TEST-0047: этот C2снимок подготовлен после подтверждённого C1, но до собственногоcommit/push. Поэтому в нём сохранены in_progress/planned; готовыйфакт завершения всехопераций фиксируется после второгоpush отдельнымиGit/localremote-C2.json/final.json/итоговымответом. Это передача измеренного состояния, а не утверждение незавершённости уже подтверждённых в будущем операций.
+
+## Результат checkpoint правил диалога — C1 и служебная память
+
+TASK-0041 / TEST-0047: C1 `062d2da7fd80363b28722f2fceec24ba10e567b8` создан ordinaryGitcommit со штатнымhookPassed и отправлен ordinarypush origin main:main. Отдельныйlsremote 2026-12-17T08:10:01.778796+00:00 подтвердилremote=localC1/clean. Parent3ec31c2/exact5tree/canonicalblobs/978protectedworking/TASK40evidence/Gitconfig/acceptedAGENTSrawSHA dca5aa3f…497a48/старыйпрефикс сохранены. Real localclone безhardlinks восстановил978canonicalfiles/5nativefilteredcheckoutSHA; рабочиеQUICK468/0 и DOCS57/197/0, cleanclone/sourcePASS. ВосстановлениеGit не является bootstrap/игровой/поведенческойприёмкой.
+
+СлужебныйC2 фиксирует толькоизвестныеC1facts ровно в4docs approvedsubset: CHECKPOINT/HANDOFF/PROGRESS/TESTING. AGENTS исключён изC2 и побайтно неизменен. Его exact4nativecommit/ordinarypush/финальныйlsremote выполняются отдельно; futureownSHA/успехC2 не предсказываются внутриC2. Конечныйрезультат — Git/scratch/checkpoint-lifecycle/remote-C2.json/final.json/итоговыйответ, безrecursiveamend/метакоммитов. Проверкупростойдокументации проводит координатор по §19, без новыхагентов.
+
+Before5/rawindex/HEAD/status/verifiedbundle/reviewed/stage/commit/restore/push/remote-C1 receipts иtestclone сохранены вscratch/checkpoint-lifecycle. RawQA/миры/settings/backups/.git/config/.venv не включены вGitHubcheckpoint; игровыеsource/JAR/runtime/Release не менялись. Ранниеplanned/pendingформулировкиниже — история до этогоC1. После подтвержденияфинальнойслужебнойпубликации рекомендуем перейти к отдельной TASK-0010 вновомдиалоге, пользователь принимает решение.
+
 ## Исполнение checkpoint правил диалога — принятие
 
 TASK-0041 / TEST-0047: пользователь принял план5+4 и явно разрешил C1/nativecommit/realrestoreclone/C2exact4/обаordinarypush origin main:main с отдельнымиremoteSHA. Freshbackup5/rawindex/HEAD/status и verifiedbefore.bundle сохранены вscratch/checkpoint-lifecycle, main/HEAD=remote3ec31c2/indexempty;978workingSHA/acceptedAGENTSrawSHA dca5aa3f…497a48/старыйпрефикс/TASK40evidence прежние. Snapshot принятогоплана совпал. AGENTS остаётся неизменным во всехфазах, четыреbookkeepingdocs обновляют фактическуюпередачу.
