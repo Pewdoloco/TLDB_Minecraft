@@ -1,5 +1,7 @@
 # Выборочная загрузка контекста
 
+TASK-0039 / TEST-0045: C1 `4b92663c17902b52e86d00dfee28ac30107b3d95` exact21 committed/pushed/lsremoteequal; realrestore978canonical/21filters/JAR31c6/workingchecksPASS. C2exact6docsubset актуализируетпамять, финальныйC1/C2sixgate scopedPASS, actualC2SHA/finalremote — Git/localreceipt; source176/3installed31c6/978protected/156QA/QA570/settings241/after626 прежние. КонечныйслужебныйSHA/remote брать изGit/localfinalreceipt, не из предсказанногоownSHA. [ФактыC1](CHECKPOINT.md#результат-звукового-checkpoint--c1-и-служебная-память).
+
 Текущее исполнение TASK-0039 / TEST-0045: план21+6 принят; freshbackup21/verifiedbundle/978workingSHA и audio31c6/protected сохранены, main=remote4e15887/indexempty. ActualC1freshgate и Gitоперации впереди; [исполнение](CHECKPOINT.md#исполнение-звукового-checkpoint--принятие-и-свежая-граница). RawQA/миры остаютсялокальными, игровыеchecks не повторяются.
 
 Git/GitHubсохранение звука: TASK-0039 / TEST-0045 — [план21+6](CHECKPOINT.md#план-сохранения-звуковых-исправлений-и-qa--текущий). Звук принят/31c6установлен, но новый checkpoint ещё не создан; до принятияплана Gitмутации не выполнять. RawQA/миры остаютсялокальными; независимый composition gate обязателен.

@@ -1,5 +1,13 @@
 # Git checkpoint: план, исполнение и восстановление
 
+## Результат звукового checkpoint — C1 и служебная память
+
+TASK-0039 / TEST-0045: основной C1 `4b92663c17902b52e86d00dfee28ac30107b3d95` создан ordinaryGitcommit со штатнымhookPassed и отправлен ordinarypush origin main:main. Отдельныйlsremote 2026-12-17T07:34:16.314742+00:00 подтвердилremote=localC1/clean. Exact21tree/18docs+2audiojava+tracked31c6JAR, parent4e15887/canonicalblobs/978protectedworking/source176/3installed31c6/Gitconfig прежние. Реальныйlocalclone безhardlinks восстановил978canonicalfiles/21nativefilteredcheckoutSHA, JAR31c6, рабочиеQUICK468/0 и DOCS57/193/0, cleanclone/sourcePASS. Полныйbootstrap/новаясборка/игра/Release этим не проверялись.
+
+СлужебныйC2 сохраняет knownC1facts ровно в6ужеутверждённыхdocs: PROGRESS/TESTING/HANDOFF/DELEGATION/CHECKPOINT/CONTEXT_GRAPH. Новыхпутей/игровыхизмененийнет; его nativecommit/exact6tree/ordinarypush/finalremote ещё выполняются отдельно. БудущийownSHA/успехвторогоpush невыдумываютсявC2: конечныеSHA/equality — Git и scratch/checkpoint-audio/final.json/remote-C2.json/итоговыйответ, безrecursiveamend/метакоммитов. Независимый finalC1evidence/C2sixdraftgate scopedPASS без блокеров, actualobjects/restore/hooks/pushreceipt/knownremote/6docsubset проверены; Reviewer безсети/записей.
+
+Before21/rawindex/HEAD/status/bundle и reviewed/stage/commit/restore/push/remote-C1 receipts находятся вscratch/checkpoint-audio.156acceptedQA/source176/QA570/settings241/after626/gameprotected сохранены; rawQA/audio/log/NBT/F2/миры/settings/backups остаютсялокальными и этимGitHubbackup не резервируются. TEST-0043MP/полныйRelease, partialHRTFraw/naturalwind/knownBUG26wrapperFAIL/прочиеисходныеограничения сохраняются. Ранниеplanned/pendingформулировкиниже — историядоэтогопроверенногоC1.
+
 ## Исполнение звукового checkpoint — принятие и свежая граница
 
 TASK-0039 / TEST-0045,17декабря2026: пользователь разрешил ровно21-fileC1/realrestore/6-docC2 и обаordinarypush origin main:main с отдельнымиremoteSHA. Freshbackup21/rawindex/HEAD/status и verifiedbefore.bundle в scratch/checkpoint-audio;978workingSHA/176source/3installed31c6/156acceptedQA/QA570/settings241/after626/gameprotected прежние. Main/HEAD=remote4e15887, indexempty. Плановыйsnapshot совпал, Gitмутации ещё не начались; freshcomposition/provenance/privacy gate actual21 ожидается.

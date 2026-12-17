@@ -1,5 +1,13 @@
 # Передача работы 17 декабря 2026
 
+## Звуковой GitHub checkpoint — C1 сохранён, служебный C2
+
+Основной C1 **4b92663c17902b52e86d00dfee28ac30107b3d95** опубликован ordinarypush origin main:main; отдельныйlsremote 2026-12-17T07:34:16.314742+00:00 подтвердилlocal=remote=C1/clean. Ровно21path/18docs+2audiojava+31c6JAR/nativehookPassed; реальныйrestoreclone978canonical/21filteredcheckout/JAR/workingchecksPASS. Source176/3installed31c6/978protectedworking/156QA/QA570/settings241/after626/Gitconfig сохранены. TASK-0039 основнойрезультатdone / TEST-0045 основнойcheckpointPASS, полнаяголосоваяMP/LAN/Release приёмка этим не закрыта.
+
+ТекущийслужебныйC2 — ровно6документов изapproved21: PROGRESS/TESTING/HANDOFF/DELEGATION/CHECKPOINT/CONTEXT_GRAPH. ТолькоknownC1facts; независимый финальныйC1evidence/C2sixgate scopedPASS без блокеров; назначениеReviewer completed. Эта служебная память проходит exactsix/nativecommit/ordinarypushC2 и отдельныйfinalremote; итог смотретьпоGit/localreceipt. БудущийownSHA/успехC2push здесь не предсказывать: итог брать изGit и scratch/checkpoint-audio/remote-C2.json/final.json/итоговогоответа. При частичномсбое C1ужеотправлен, локальныйC2/receipts сохранять безforce/reset/amend; после подтверждённогозавершения вернуться кBACKLOG, не создавать рекурсивныхметакоммитов.
+
+Локальныеbefore21/index/HEAD/status/verifiedbundle/commandlogs/restoreclone/evidence — scratch/checkpoint-audio. GitHubсохраняеткод/JAR/числовыеотчёты и ограничения; сыройQA/audio/log/NBT/F2/миры/settings/backups остаютсялокальными. Старыеpreparation/pendingниже — историядоC1. Игру/deploy/QArestore/TEST-0023/матрицы не повторять.
+
 ## Исполнение звукового checkpoint — fresh backup готов
 
 TASK-0039 / TEST-0045: план21+6 принят, обаcommit/push/restoreclone разрешены. Новый scratch/checkpoint-audio: before21/index.before/HEAD.before/status.before.nul/before.bundle verified;978workingSHA/source176/3installed31c6/156QA/QA570/settings241/after626/gameprotected сохранены, main/HEAD=remote4e15887/indexempty. Root обновляет только6bookkeepingdocs и замораживает actual21 для freshReviewer. Пока stage/commit/restoreclone/push не выполнялись. Следующий шаг — freshgate, точный C1/nativehook/реальныйrestoreclone/первыйpush+lsremote; затем C2exact6/review/hook/второйpush+lsremote. Старые prepare/guards/QArestore не запускать; игровой Development не менять. Сырые QA/миры/settings остаютсялокальными; MP/полныйRelease открыты.

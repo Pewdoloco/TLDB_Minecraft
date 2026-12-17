@@ -2,15 +2,15 @@
 
 ### TEST-0045
 
-- Status: planned
-- Source: Запрошенный пользователем план TASK-0039, 17 декабря2026; существующий checkpoint-протокол без повторения завершённых этапов.
+- Status: pass
+- Source: Принятый TASK-0039 и фактически выполненные staged/nativehook/commit/restore/ordinarypush/отдельныйlsremote основного21-pathcheckpoint,17декабря2026. СлужебнаяпубликацияC2 подтверждается отдельнымифинальнымиreceipts.
 - Components: Git staged tree/docs/hooks; canonical blobs/checkoutfilters; Development audio JAR; origin main
 - Related: TASK-0039, TASK-0037, TASK-0038, TEST-0043, TEST-0044, INV-0002, INV-0006
 - Preconditions: Принятый точный план; freshAGENTS/HEAD/main/origin/indexempty/noGitoperationlocks; rawbackup21/index/HEAD/status и verifiedbefore.bundle; source176/JAR31c6/frozenQA; независимый allowlist/privacy gate.
 - Procedure: Working/static checks; exactstage21/canonicalIDs и штатный nativecommit-hook C1; проверитьparent/exact21tree; реальный отдельный localclone безhardlinks и C1checkout с nativefilters/canonicalblobs/31c6/workingchecks; ordinarypush C1 и отдельныйlsremote; фактическийC1итог в6docsubset, C2exact6/nativehook/ordinarypush; finalremote==localHEAD/clean и сохранность source/JAR/защищённыхвходов.
 - Expected: Два целостных обычных коммита и два доказанных push безforce; согласованные docs/IDlinks/артефакт и восстановимый код; rawQA/миры/settings/credentials не отправлены; scopeFAIL/I/MP/Release ограничения не изменены.
 - Cleanup: Сохранить локальныеbackup/bundle/commandlogs/restoreclone/receipts; не удалять игровые ресурсы/backup, не использовать reset/amend/rebase/force. При расхождении остановить Git-этап и записать последнюю подтверждённую фазу в HANDOFF.
-- Result: План21+6 принят, freshexecutionbackup21/index/HEAD/status/bundleverify/currentlocal=remote4e15887/978workingSHA/source176/3JAR31c6/156QA/QA570/settings241/after626 подтверждены. До C1commit/restore/push статус planned; будущие C2six/nativehook/remote проверяются отдельно. Старые игровые тесты не повторяются.
+- Result: ОсновнойcheckpointPASS: C1 4b92663c17902b52e86d00dfee28ac30107b3d95, exact21canonicalpaths/nativecommit-hookPassed/parentBASE. Реальныйrestoreclone978canonicalfiles/21expectednativefilters/JAR31c6/workingQUICK468/errors0/DOCS57/193/errors0/clean PASS. PushC1exit0 и отдельныйlsremote 2026-12-17T07:34:16.314742+00:00 local=remote=C1/clean;978protectedworking/source176/3installed31c6/156QA/QA570/settings241/after626/Gitconfig прежние. Независимый finalC1evidence/C2sixdraftgate scopedPASS без блокеров, actualobjects/restore/hooks/pushreceipt/knownremote/6docsubset проверены; Reviewer безсети/записей. C2exact6/nativehook/второйpush/егоremote имеют собственные receipts; будущийownSHA/успехC2 здесь не предсказывается. RawQA/worlds неGitbackup, новыхигр/build/deploy/LAN/Release/bootstrap не было.
 
 ### TEST-0044
 

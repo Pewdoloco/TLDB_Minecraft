@@ -2,14 +2,14 @@
 
 ### TASK-0039
 
-- Status: in_progress
+- Status: done
 - Source: Пользователь17декабря2026 принял точный21+6план и разрешил основнойкоммит21файл, проверкувосстановления, служебныйкоммит6документов и обаpush с подтверждениемremoteSHA.
 - Components: Git main/origin; audio2source/Development JAR31c6; связанные QA32–38 docs; existing hooks/checks/restoreclone
 - Related: TASK-0032, TASK-0033, TASK-0034, TASK-0035, TASK-0036, TASK-0037, TASK-0038, TEST-0043, TEST-0044, TEST-0045, BUG-0027, BUG-0028, INV-0002, INV-0006
 - Goal: Сохранить принятую Development-базу звука и согласованную техническую память в Git и подтвердить отправку двух коммитов в существующий origin.
-- Scope: Разрешены C1exact21paths (18docs+2source+tracked31c6JAR), C2exact6docs внутри21 и два ordinarypush origin main:main. Новых игровых изменений/build/deploy/runtime/Release/rawQA/Gitconfig/AGENTS нет; только согласованные Gitоперации и шесть bookkeepingdocs доfreeze.
+- Scope: Принятый основной21-pathcheckpoint и ordinarypush безforce выполнены; статусdone относится к этому опубликованному основному результату. СлужебныйC2 сохраняет известные C1facts только в6утверждённыхdocs PROGRESS/TESTING/HANDOFF/DELEGATION/CHECKPOINT/CONTEXT_GRAPH. Его ownSHA/второйpush/финальныйremote фиксируются отдельными Git/localreceipts/итоговымответом, без предсказания внутриC2. Игровая база/source/JAR/Release/Gitconfig/rawQA не меняются.
 - Acceptance: Точный состав/связи/31c6provenance/source176/2payloaddelta, actuallocal=remote и snapshots подтверждены; независимый composition/privacy gate, freshbackup/bundle, штатные staged/nativehooks, C1restoreclone/canonicalfilters и два подтверждённых push/clean; ограничения rawQA/MP/Release сохранены.
-- Result: Freshbackup21/rawindex/HEAD/status и verifiedbefore.bundle готовы в scratch/checkpoint-audio. Actualmain=remote4e15887/indexempty;978protectedworkingSHA/source176/3installed31c6/156frozenevidenceSHA/QA570/settings241/after626/protectedgame прежние. Старыйplan snapshot совпал. Freshcompositiongate ожидается; stage/commit/restoreclone/push ещё не выполнялись, TEST-0045planned до фактическойприёмки.
+- Result: Основной commit 4b92663c17902b52e86d00dfee28ac30107b3d95 сохранилexact21paths (18docs+2audiojava+tracked31c6JAR), parent4e15887/canonicalblobs/workingraw подтверждены. Staged/nativecommit-hookPassed; реальный localclone безhardlinks восстановил978canonicalfiles/21nativefilteredcheckoutSHA/JAR31c6, workingQUICK468/0/DOCS57/193/0/clean PASS. OrdinarypushC1 exit0; отдельныйlsremote 2026-12-17T07:34:16.314742+00:00 подтвердилlocal=remote=C1/clean.978protectedworking/source176/3installedJAR/156acceptedQA/QA570/settings241/after626/Gitconfig прежние. FreshC1gatePASS; независимый finalC1evidence/C2sixgate scopedPASS без материальных блокеров; назначениеReviewer completed, root закрывает толькоreviewwords и exactsixfreeze. TEST-0045 основнойcheckpointPASS; служебнаяпубликацияC2 ещё требует nativecommit/push/отдельныйremote. RawQAнеотправлен; MP/полныйRelease открыты.
 
 ### TASK-0038
 
