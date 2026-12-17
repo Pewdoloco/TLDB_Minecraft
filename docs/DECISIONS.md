@@ -2,6 +2,24 @@
 
 История существенных решений, основания и область действия. Заменённые записи сохраняются с ReplacedBy и причиной.
 
+### DEC-0015
+
+- Status: accepted
+- Source: Прямое поручение пользователя исправить BUG-0028 в TASK-0037 с исключениями VOICE/MASTER, без двойного приглушения, с независимым review и адресным TEST-0043.
+- Components: client.DeepEarHushMixin; SoundEngine.play и calculateVolume overloads
+- Related: TASK-0037, TEST-0043, BUG-0028, OBS-0044, COMP-0010, INV-0006, INV-0009
+- Decision: Один client-only Inject RETURN/require1 в calculateVolume(float,SoundSource). Старый hook calculateVolume(SoundInstance) удалён. Сохранить MAIN-only идентификацию по custom_data tldb_unique=deep_ear, исключения VOICE/MASTER и ранний выход без игрока/предмета. Умножать уже рассчитанный vanilla return после clamp на прежние0.15, не менять входную громкость или пользовательские уровни. Каждое обновление вычисляется из свежей громкости; SoundInstance делегирует общей перегрузке ровно один раз. Не добавлять второй hook, накопительный множитель, состояние/caching или зависимости от Dev Kit.
+- Reason: Initial-play обходит SoundInstance overload, но прямо вызывает float overload; оба пути сходятся в одной точке. Масштабирование входа до clamp изменило бы прежнюю семантику звуков с volume>1; второй hook дал бы0.15². Соседний установленный SPR SoundSystemMixin не перехватывает эту перегрузку. Данные мира/loot/AI/сеть/сервер/конфиги не меняются; дополнительная проверка предмета на старте звука не объявляется оптимизацией производительности. Code review PASS, compile/component и реальный клиент проверены отдельно; permanent C пока не обновлён. [Результаты и ограничения](modules/audio-and-hearing.md#исправление-bug-0028--адресная-регрессия).
+
+### DEC-0014
+
+- Status: accepted
+- Source: Принятый пользователем план TASK-0037 / TEST-0043; BUG-0027/OBS-0043 и независимая проверка текущего кандидатного diff.
+- Components: AudioDeviceWatchMixin; Library.init alcCreateContext arguments; SPR LibraryMixin
+- Related: TASK-0037, TEST-0043, BUG-0027, OBS-0043, INV-0006, INV-0009
+- Decision: Узкий client-only ModifyArgs на единственном alcCreateContext в Library.init, require1. Поддержку extension/NUM>0 кешировать после Library.setHrtf (отдельный require1) ДОcalloc/SPRbuffer, присваивая cache при каждом init. В ModifyArgs доheapcopy запрещены сами LWJGLquery wrappers, использующие MemoryStack. Передать фактический пользовательский requested в HRTF-пару контекста; сохранить остальные пары/ID/лимитер/aux/позицию. Весь вход сначала копировать в heap, затем выделять output в живом vanilla MemoryStack frame; обработать первый terminator, existing/duplicate HRTF, null/malformed без изменения оригинального вызова. RETURN AudioDiagnostics продолжает читать фактическое состояние; defaults/драйвер/OS/VOICE/ATS не менять.
+- Reason: Причина — потеря HRTF при createContext, не отсутствие поддержки FiiO. Кандидат повторного vanilla setHrtf после контекста отклонён по V3 limiter1→0. ДобавлениеHRTF вcontext V4 сохраняет limiter1/aux4 на3devices. SPR освобождает свой временный stack frame доnativecall; первый ModifyArgs с queryguard доheapcopy дал Missingtermination в Javaharness и тоже отклонён. Кеширование выше формированияbuffer устранило это:187Javachecks/18nativecontexts/обаorders с реальнымalias PASS. LiveC FiiOtrue/false противcandidate true/true→false/false→true/true и независимыйReviewer подтвердили sourcefix; приняты обеrequire1/Mixincaptureточки, scopedcleanup. Permanentrollout отдельно не выполнен, C/settings возвращены; полныйзвук/TEST43/Release не приняты. [Подробности](modules/audio-and-hearing.md).
+
 ### DEC-0013
 
 - Status: accepted

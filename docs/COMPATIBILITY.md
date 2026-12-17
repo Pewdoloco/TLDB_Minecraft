@@ -1,5 +1,9 @@
 # Совместимость инструментов и профилей
 
+Актуальное дополнение17декабря2026: TASK-0038 / TEST-0044 завершили permanent Development rollout HRTF+HUSH31c6 и адресный smoke, результаты и ограничения — [модуль](modules/audio-and-hearing.md#постоянная-development-установка--текущий-этап). Все3установленныеJAR уже31c6, старые записи оcanonicalC отражают предыдущиеэтапы. Full TEST-0043 остаётсяblocked толькоMP; полныйRelease отдельно. Finalreview текущегоразвёртыванияscopedPASS.
+
+TASK-0037 / OBS-0045/0046/0047: одиночные HRTF/occlusion/ambient/Ear/ATS приняты в проверенном объёме client31c6 + serverC; новый audio-closure exactrestored, canonical C3. Полный TEST-0043 blocked только двухигровыми сценариями, финальный factual/doc gate scopedPASS. OFF human положителен только в тихом повторе; первый bell-микс не принят, несовместимость из него не установлена. Hardware/форматы/полная Release-приёмка остаются ограничениями, permanent rollout не выполнялся. [Матрица и границы](modules/audio-and-hearing.md#obs-0047). Нижние temporaryactive-описания — история.
+
 TASK-0030/TEST-0037: текущая Development — C aa858968…58f7e в mods_local/client/server. Ровно3JAR заменены без пересборки, остальные payload/ATS JAR/config/helper/tag и4parasiteфункции прежние. Installed22scopedPASS подтвердил dry/обе руки/запрещённый и разрешённый свет/mixed/серебро/границы/Dev=false; точный native dry parity сохраняет основание TEST-0036. OBS-0038 исправляет трактовку1.3: это environmental mismatch config, не универсальная водная формула. Совместимость COMP-0006/0007 остаётся limited для прежних непроверенных веток/погоды/natural threshold/Release/LAN. [Установка и ограничения](modules/underwater-ats-fix.md#исполнение-task-0030--test-0037-16-декабря-2026). Ниже canonical66db/не deployed относятся к предшествующим этапам.
 
 TASK-0029/TEST-0036: BUG-0024 исправлен в собственном common mixin (ATS JAR/config/helper/tag прежние). Native B0/C106×3 подтвердил dry29/unaffectedwet22/P48bitparity и7исправленных wetH;8weather-строк I по активации. Клиент/dedicated/Dev=false проверены; полная Release/LAN/новые версии ATS не принимались. Canonical66db восстановлена и пока сохраняет BUG-0024 до отдельной постоянной установки. [Контракт и доказательства](modules/underwater-ats-fix.md).
@@ -67,6 +71,15 @@ TASK-0022 / DEC-0012: TEST-0031 PASS4декабря2026 на candidate66db:45ser
 
 
 
+### COMP-0010
+
+- Status: limited
+- Source: TASK-0037 / TEST-0043, BUG-0027 / OBS-0043; исходники и bytecode Library/SPR, нативные пробы и клиентское меню 16 декабря 2026.
+- Components: Minecraft OpenAL HRTF; AudioDeviceWatchMixin; Sound Physics Remastered LibraryMixin
+- Related: TASK-0037, TEST-0043, BUG-0027, OBS-0043, DEC-0014, INV-0006, INV-0009
+- Versions: Minecraft 1.21.1 / NeoForge 21.1.259; LWJGL 3.3.3 / OpenAL Soft 1.23.1; Sound Physics Remastered 1.5.1; tldb_fixes 1.43.17 Development31c6832d…f1843 после TASK-0038
+- Constraint: HRTF request передаётся при создании контекста с сохранением limiter/aux sends. Проверка поддержки кешируется до выделения атрибутов: SPR освобождает свой stack frame до native call, поэтому даже LWJGL query перед heap-копией может повредить его буфер. Java-harness проверил оба порядка реальных callbacks и alias; live FiiO подтвердил Mixin/startup/on-off-on, sourcefix принят независимо. Canonical C/settings восстановлены. OBS-0044 подтвердил выбранные single-client сценарии Уха/VOICE и выявил initial-play HUSH bypass. Последующий BUG-0028 source/candidate fix по DEC-0015 прошёл адресные component/livePRE-POST проверки: VOICE/MASTER исключения сохранены, один float hook без SoundInstance doublefactor. Одиночные human HRTF/Ear и выбранные ATS/occlusion/ambient сценарии затем приняты в OBS-0045/0046/0047. Полный TEST-0043 blocked только реальной двухигровой частью; исходный FAIL сохранён, последующая TASK-0038 установила оба аудиофикса постоянно31c6 и выполнила адресный TEST-0044; final review scopedPASS. Другие устройства/форматы/полная Release-приёмка остаются ограничениями либо отдельными работами. [Подробности и отклонённые варианты](modules/audio-and-hearing.md).
+
 ### COMP-0005
 
 - Status: limited
@@ -110,7 +123,7 @@ TASK-0028/TEST-0035: native57 и scoped render25 без/с LowWater провер
 - Components: поезд; HUD; сеть
 - Related: INV-0009, INV-0006, TEST-0009
 - Versions: tldb_fixes 1.43.17; Minecraft 1.21.1 / NeoForge 21.1.259; обе стороны
-- Constraint: Сцепки/локомотив/таран/броня — сервер; J и HUD — клиент. Сервер выводит действие из руки и места игрока, ограничение 5 тиков. LAN и полный рейс не проверены новым прогоном.
+- Constraint: Сцепки/локомотив/таран/броня — сервер; J и HUD — клиент. Сервер выводит действие из руки и места игрока, ограничение 5 тиков. TASK-0036 / TEST-0042 подтвердил ограниченный полный рейс четырёх вагонов с пассажиром/грузом, J/HUD, бронёй/мобами, restart/fullunload; см. OBS-0042 и modules/railway-journey.md. Дополнительная missing-cart проба INCONCLUSIVE: нетикающий rear ещё зарегистрирован. LAN двух реальных игроков/Release не проверены; протокол и код не менялись.
 
 
 ### COMP-0009

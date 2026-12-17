@@ -1,5 +1,51 @@
 # Ошибки и диагностика
 
+### BUG-0028
+
+- Status: verified
+- Source: Исходный акустический FAIL TASK-0037 / TEST-0043, OBS-0044; затем прямое поручение пользователя исправить initial-play HUSH, 16 декабря 2026.
+- Components: DeepEarHushMixin; SoundEngine.play/calculateVolume overloads; клиентский обычный звук
+- Related: TASK-0037, TEST-0043, OBS-0044, OBS-0012, COMP-0010, DEC-0015, INV-0009
+- Symptom: Исходный MAIN Ухо уменьшал продолжающийся фон, но новые одиночные BLOCKS sounds обходили×0.15. Этот FAIL сохранён; последующая адресная регрессия нового кандидата PASS.
+- Cause: До исправления hook стоял только на calculateVolume(SoundInstance). Установленный SoundEngine.play вызывает непосредственно calculateVolume(float,SoundSource); SoundInstance overload при обновлении делегирует ему. Исходные stable bell pulses не приглушались, хотя фон уменьшался; bytecode локализовал пропущенный initial-play путь.
+- Fix: DEC-0015: один Inject RETURN/require1 на общем float/SoundSource overload, старый SoundInstance hook удалён. Сохранены MAIN-only/custom_data, VOICE/MASTER/нет игрока/пустой предмет и масштабирование уже postclamp return×0.15, без двойного коэффициента. Изменён только клиентский HUSH; AI/сеть/сохранения/конфиги не менялись. Fixed относится к source/QA-кандидату31c6832d…f1843; постоянно установленный C восстановлен и пока содержит старую реализацию.
+- Regression: Compile PASS, component12961 checks/10categories/8freshupdates (настоящий callback с явнымиMC/itemstubs и installedcallgraph), независимый codegate PASS. Реальный клиент: PRE/POST послеF3T по24cues, native inventory/поза, MAINBLOCKS matched500–5000Hz gain0.150021/0.149625, VOICE/MASTER/OFF/none≈1. Продолжающийся фон реагирует, отдельный возврат34.508с подтверждён; первая2.717с попытка I сохранена. PRE unfilteredcorrelation qualityFAIL не скрыт, posthoc band-анализ обоснован спектром/одинаковым фильтром без ослабления допусков. Новый QA570/settings241/C3/protected exactrestored/Java0. Исходный FAIL и непроверенное восприятие/все частоты/два игрока/LAN/Release сохранены в [полной матрице](modules/audio-and-hearing.md#исправление-bug-0028--адресная-регрессия). Дополнение17декабря2026: TASK-0038/TEST-0044 устанавливает этот31c6 постоянно во всех3Developmentместах; адресный FiiO smoke PRE/POST+HRTF+exactcleanup выполнен, finalreview scopedPASS. Исторические ограничения выше сохранены.
+
+### BUG-0027
+
+- Status: verified
+- Source: Исторические FiiO requested=true/actual=false логи20ноября2026; TASK-0037 / TEST-0043 native диагностика16декабря2026.
+- Components: Minecraft Library.init/setHrtf; OpenAL Soft1.23.1/LWJGL3.3.3; FiiO/Realtek/HyperX; Sound Physics Remastered
+- Related: TASK-0037, TEST-0043, OBS-0043, DEC-0014, INV-0009
+- Symptom: directionalAudio запрошен, но фактический OpenAL HRTF после инициализации выключен; слуховое A/B недостоверно.
+- Cause: Library.init вызывает setHrtf/resetDevice до первого alcCreateContext. Новый контекст передаёт только OUTPUT_LIMITER1 (SPR добавляет aux4), без HRTF; на установленной библиотеке это сбрасывает успешно включённый HRTF. ExactnativeV2/V4 воспроизводят на FiiO и двух контролях; SPR не необходим для проявления. Исторический путь соответствует текущему воспроизведению; SHA реально загруженного DLL обоих игровых процессов совпал с nativeprobe.
+- Fix: Sourcefix ModifyArgs передаёт пользовательский HRTF в контекст, сохраняя остальные пары/буферную позицию; unsupported/NUM0/неизвестный буфер сохраняют исходный вызов. Поддержка кешируется послеvanillasetHrtf доcalloc/SPR; callback сначала heapcopy, затем activeMemoryStack output. Postcontextreset отклонён поlimiter1→0; первыйqueryguard доheapcopy отклонён поJavaMissingtermination. Текущийcandidate-context-v2 проверен в реальномклиенте и затем удалён изruntime точнымвозвратомC; permanentC остаётсястарым, fixed относится к исходникам/QAкандидату. [Детали](modules/audio-and-hearing.md).
+- Regression: V4 explicitSPR true/false actual1/0, limiter1/aux4/freq/mono/stereo сохранены3devices. Javaactualcallbacks187checks/18contexts/обаorders/aliastrue9PASS; liveCtrue/false противcandidate true/true→false/false→true/true, loadedDLL SHAтотже. Sourcefix не нуждается вDevKit/мире дляинициализации. Все241settings/C восстановлены; полного слуха/голоса/unsupportedhardware/LAN/Release и permanentrollout пока нет. Не переносить scopedHRTFрезультат на полнуюприёмку TEST-0043. Дополнение17декабря2026: TASK-0038/TEST-0044 устанавливает этот31c6 постоянно во всех3Developmentместах; адресный FiiO smoke PRE/POST+HRTF+exactcleanup выполнен, finalreview scopedPASS. Исторические ограничения выше сохранены.
+
+### BUG-0026
+
+- Status: reported
+- Source: TASK-0034 / TEST-0041; уникальный attachment NBT среди6905шаблонов74JAR, native BlockAttachedEntity/StructureTemplate bytecode и фактический jigsaw piece/рамка в архивном world_after TASK-0033.
+- Components: Philips Ruins2.0 walkway3; Minecraft1.21.1 StructureTemplate.placeEntities / BlockAttachedEntity.readAdditionalSaveData
+- Related: TASK-0034, TEST-0041, TEST-0040, OBS-0040, OBS-0041, INV-0001, INV-0002, INV-0006, TASK-0035
+- Symptom: Один ERROR Block-attached entity at invalid position [7,-56,83] при генерации TEST-0040; общий runtime01runnerfalse.
+- Cause: Philips Ruins data/philipsruins/structure/walkway3.nbt содержит item_frame с clock и сохранёнными абсолютными Tile[7,-56,83]. При размещении StructureTemplate переписывает Pos в мировые координаты и удаляет UUID, но сохраняет Tile. Native load отвергает attachment дальше16блоков от blockPosition. В фактическом lost_soul_dungeon найден этот же walkway3 с origin[22331,-28,29177]/CLOCKWISE_90; расчёт даёт Pos[22318.03125,-23.5,29200.5]. Источник ошибки установлен, Realm к этой строке не относится.
+- Fix: Не реализован. Архивная рамка существует с clock count1, корректными Tile[22318,-24,29200] и Facing5; данная ветка логирует/возвращает, не удаляет сущность. Это не доказательство корректного рендера всех рамок. Возможная совместимость требует нормализации attachment в рабочей копии entity NBT по преобразованному blockPos до создания сущности; это пока предложение, не утверждённое решение. Удаление рамки, подавление ERROR и простое удаление/перевод Tile в локальные координаты не решают контракт loader и не допущены как исправление.
+- Оценка TASK-0035: некритический в наблюдённом случае дефект совместимости/журнала; рамка и clock сохранены, краш/порча сохранения/потеря предмета не подтверждены. Обязательного исправления сейчас нет. Оставить reported как известный технический долг, не подавлять ERROR и не считать проверенной работу всех шаблонов; исправление перед финальной QA/Release можно рассмотреть отдельно.
+- Regression: TEST-0041 static/offlinePASS для источника/пути/сохранённого результата. Нового runtime/fixQA не было; будущая проверка должна сохранять рамку/clock/поворот, проверить зеркала/повороты и обычную загрузку сохранённых сущностей без ослабления vanilla16block guard. [Полная цепочка и ограничения](modules/realm-natural.md#адресная-диагностика-task-0034--test-0041).
+
+### BUG-0025
+
+- Status: reported
+- Source: TASK-0033 / TEST-0040 enclosure[11125,-20,12271], уточнение TASK-0034 / TEST-0041 по сохранённому объёму7×7×7, ресурсам и bytecode.
+- Components: Realm cave/deep_cave configured/placed features; DungeonCrawlerSkeletonBlock; кальцитово-аметистовая полость
+- Related: TASK-0034, TEST-0041, TEST-0040, OBS-0040, OBS-0041, OBS-0015, INV-0001, INV-0007, TASK-0035
+- Symptom: dungeon_crawler_skeleton со всех шести сторон закрыт:5calcite+1amethyst_block; без разрушения окружения не виден. Это сообщённое подозрение на нежелательное размещение, а не новый инвариант доступности всех останков.
+- Cause: Подтверждён допускающий класс условий: оба источника данного блока (cave/deep_cave) требуют воздух только в целевой ячейке, sturdy top снизу и отсутствие запрещённого пола (в эффективном теге только bedrock). EnvironmentScan также проверяет эту одну ячейку. canSurvive у блока не переопределён, базовый возвращает true; проверки бокового просвета/связности воздуха нет. Точный feature/random draw и временной порядок соседней геоды в исходном чанке не записаны, поэтому историческая причинная цепочка не объявляется полностью доказанной.
+- Fix: Не реализован. Новое требование об открытой боковой грани/видимости сначала нуждается в игровом обосновании; изменение повлияет на частоту/низкие ниши/водные варианты. Простое требование воздуха сверху не обосновано: коллизия DungeonCrawler имеет высоту8/16блока и помещается в одну ячейку. Запрет calcite/geodes целиком не предложен как необходимый.
+- Оценка TASK-0035: некритическое локальное размещение скрытой находки; поломки игры/сохранений не подтверждены. Обязательность видимости каждого останка не утверждена, поэтому изменение генерации/плотности ради этого случая сейчас не обосновано. Оставить reported с текущими ограничениями; это не принятие всех размещений и не закрытие TEST-0040.
+- Regression: TEST-0041: архивные шесть соседей подтверждены,5JSON-model casesPASS, static predicate/native bytecode сверены. Это не нативный replay генератора; original-order trace и QA исправления остаются непроведёнными. [Диагностика и границы](modules/realm-natural.md#адресная-диагностика-task-0034--test-0041).
+
 ### BUG-0024
 
 - Status: fixed

@@ -1,5 +1,72 @@
 # Git checkpoint: план, исполнение и восстановление
 
+## Исполнение звукового checkpoint — принятие и свежая граница
+
+TASK-0039 / TEST-0045,17декабря2026: пользователь разрешил ровно21-fileC1/realrestore/6-docC2 и обаordinarypush origin main:main с отдельнымиremoteSHA. Freshbackup21/rawindex/HEAD/status и verifiedbefore.bundle в scratch/checkpoint-audio;978workingSHA/176source/3installed31c6/156acceptedQA/QA570/settings241/after626/gameprotected прежние. Main/HEAD=remote4e15887, indexempty. Плановыйsnapshot совпал, Gitмутации ещё не начались; freshcomposition/provenance/privacy gate actual21 ожидается.
+
+ШестьbookkeepingdocsдоC1 иexactC2: PROGRESS/TESTING/HANDOFF/DELEGATION/CHECKPOINT/CONTEXT_GRAPH — исходныйутверждённыйнабор, без расширения21. Helper адаптирован из существующего checkpoint с новыми pins/provenance/21filters; историческийrestoreassert18 исправлен на21 доreview/исполнения. Сборка/игра/deploy/Gitconfig/AGENTS/source/JAR/Release не меняются. C2 фиксирует только уже доказанные C1facts; его будущий ownSHA/pushуспех не предсказывать. Окончательная C1→C2/equality — Git/localfinalreceipt/итоговыйответ, безрекурсивныхметакоммитов.
+
+## План сохранения звуковых исправлений и QA — текущий
+
+TASK-0039 proposed / TEST-0045 planned,17декабря2026. Пользователь принял результат TASK-0038 и запросил сначала план Git/GitHubсохранения. Ниже — предлагаемые два обычных коммита и два push; принятие этого конкретного плана требуется до staging/commit/push. Предыдущие checkpoint-коммиты ниже — история, их повторно не исполнять.
+
+### Проверенная граница и состав
+
+Ветка main, HEAD `4e15887e10c9a54872f7ae646b7823066862f5ad`, индекс пуст. Read-only `git ls-remote --heads origin main` в обычном Windows-контексте вернул тот же SHA для refs/heads/main. Origin fetch/push — `https://github.com/Pewdoloco/TLDB_Minecraft.git`; visibility не установлена и не меняется. Initial sandbox networkcall не подтвердил remote, отдельный разрешённый read-only вызов успешен; результаты сохранены раздельно в inventory-before.json/remote-readonly.json.
+
+Исходно20dirtyпутей=17docs+2source+1trackedJAR. Добавление ужеtracked CHECKPOINT.md даёт **C1ровно21путь:18docs+2source+1JAR**. Среди новыхmoduleотчётов audio-and-hearing — звук, а vanilla-chests/realm-natural/railway-journey — ещё не закоммиченные предыдущие QA32–36. Общие PROGRESS/TESTING/BUGS/CONTEXT_GRAPH/HANDOFF ссылаются на новые записи/отчёты: включение всех связанных документов сохраняет цельную проверяемую память и не выдаёт их за новые аудиомеханики. Пакет сохраняет существующие результаты QA32–38; произвольные новые моды/механики не добавляются. Изоляция только аудио потребовала бы отдельно согласованного деления общих документов по hunks/полной цепочке зависимостей, здесь это не предлагается.
+
+Development mods_local/client/server JAR равны SHA256 `31c6832db2e188ba32abb8eb5da3915ca3e55a412142a579bfa441fcf33f1843`,465158байт. Provenance source176/payload204 совпали. От HEAD-Caa858968…58f7e изменены ровно AudioDeviceWatchMixin.class и DeepEarHushMixin.class, толькоclientmixins. Сохраняется уже установленный/принятый артефакт, без пересборки/версии/LFSпереноса; внешниеclient/serverкопии не добавляются в checkout. Accepted TEST-0044/156frozenevidenceSHA и finalreceipt проверены только чтением; игры/restore/harness не повторялись.
+
+Локальный плановый rawbackup21 (CHECKPOINT — его исходная редакция), rawSHA/размеры/canonicalGitblob/HEAD/index — `scratch/checkpoint-audio-plan/inventory-before.json` и before/. Это не будущий executionbackup. Узкиеprivatekey/GitHubtokenpattern0 на21публикуемыхфайлах и распакованномJAR: не comprehensiveсекрет-аудит, нужен просмотр точногоdiff. Source176/3installedJAR/acceptedrawQA остаются прежними.
+
+### Точный C1 allowlist
+
+```text
+docs/BACKLOG.md
+docs/BUGS.md
+docs/CHECKPOINT.md
+docs/COMPATIBILITY.md
+docs/CONTEXT_GRAPH.md
+docs/DECISIONS.md
+docs/DELEGATION.md
+docs/ENVIRONMENT.md
+docs/HANDOFF.md
+docs/PLAYTEST_1.1.md
+docs/PROGRESS.md
+docs/TESTING.md
+docs/modules/audio-and-hearing.md
+docs/modules/gameplay-core.md
+docs/modules/railway-journey.md
+docs/modules/realm-natural.md
+docs/modules/vanilla-chests.md
+docs/modules/visuals-and-compatibility.md
+fixes/src/main/java/pewdoloco/tldb/mixin/client/AudioDeviceWatchMixin.java
+fixes/src/main/java/pewdoloco/tldb/mixin/client/DeepEarHushMixin.java
+mods_local/tldb_fixes-1.43.17.jar
+```
+
+Предлагаемый C1: `fix(audio): save verified sound fixes and QA results`. Body связывает checkpoint TASK-0039 с TASK-0037/0038, BUG-0027/0028 и TEST-0043/0044; HRTFcontextrequest и initial-playHUSH/MAIN-OFF/VOICE-MASTER; принятый31c6 и scopedпроверки. Отдельно указывает связанные предыдущие QAотчёты32–36 и их открытые ограничения. C1не должен объявлять будущие push/restore/MP/Release ужеуспешными.
+
+### Что публикуется и что остаётся локально
+
+В origin передаются только21allowlistedsource/docs/alreadytrackedownJAR, после принятия плана. Raw scratch/QAhelpers/156primaryevidence/audio/log/NBT/F2/миры/world_before/world_after/clientsettings/backups/credentials/.git/config/.venv остаются локальными; без force-addignored, git add . или git add -A. GitHubcheckpoint сохраняет код/артефакт/проверенные числовые отчёты/ограничения, **не весь сыройQAархив и не игровые сохранения**. Полноценная повторная rawэкспертиза по-прежнему зависит от локальных данных. Видимость GitHubрепозитория не предполагать и не менять.
+
+### Исполнение после принятия плана
+
+1. Свежая граница: AGENTS/ветка/main/HEAD/origin/пустойindex, отсутствие merge/rebase/cherry-pick/lock; actualsource176/31c6/allowlist/QAreceipt/remote повторно сверить перед операциями. Сохранить новый executionbackup21/rawindex/HEAD/status/metadata/canonicalblob/expectedcheckout и `before.bundle` с `git bundle verify`. Другие изменения не включать/не стирать. При изменении входов заново оценитьdiff, не применять старыйfreeze вслепую. Independent composition/privacy gate стабильного finalmanifest доstage обязателен.
+2. Working CheckProject/validate_docs/diffcheck; exactstage21 только явными путями, проверка всего cachedtree/canonicalIDs/состава и полных stageddocs. Обычный C1commit со штатным nativehook, без no-verify/SKIP/ослабления проверок. Multilinebody через файл. Послеcommit проверитьparent/exact21tree/blobs/31c6, сохранность рабочих rawфайлов и защищённыхигровыхвходов. Не нормализовать CRLFвручную: core.autocrlf=true/.gitattributes/hook остаются прежними.
+3. Доpush восстановить реальный C1 в отдельном localclone внутри ignored scratch, безhardlinks. Проверить полное canonicalдерево и выбранные21checkoutSHA через штатныеGitfilters, бинарный31c6/source, рабочиеCheckProject/docs и cleanclone. Это восстановимостьGitартефактов, не cleanbootstrap/пересборка/полнаяигра: ignoredзависимости/сыройQA/миры этим не восстанавливаются.
+4. Freshremoteдолжен совпадать с ожидаемымродителем; обычный `git push origin main:main` дляC1, отдельный `git ls-remote --heads origin main` подтверждает C1. При чужомпродвижении/отказе остановиться, сохранитьлокальныйcommit и HANDOFF; безforce/reset/amend/rebase/самовольногослияния. Upstream/видимость/доступы не менять.
+5. Только после доказанных C1commit/restore/push обновить служебный **C2ровно6docsubset внутри21**: docs/PROGRESS.md, docs/TESTING.md, docs/HANDOFF.md, docs/DELEGATION.md, docs/CHECKPOINT.md, docs/CONTEXT_GRAPH.md. Они фиксируют ужеизвестный C1SHA, восстановимость и опубликованный C1, статусзадачи/теста и текущую передачу. Заголовок C2: `docs(checkpoint): record verified GitHub backup (TASK-0039)`. Freshreview стабильного C2diff, exactstage6/stagedchecks/nativehook/обычныйcommit, затем второй ordinarypush и новый независимый lsremote finalHEAD. Будущий собственный SHA/успехC2push не выдумывать внутриC2: конечный SHA — Git/localfinalreceipt/итоговыйответ, без цепочки рекурсивныхметакоммитов.
+6. Финал: localmain==remote refs/heads/main, ожидаемая C1→C2цепочка, cleanworkingtree/indexempty либо явнонеотносящиеся сохранённыеизменения; source/3installedJAR/QA/protected/AGENTS прежние. Сохранить backup/bundle/receipts/commandlogs/restoreclone локально, документировать частичныйотказ и последнююподтверждённуюфазу. Игра/build/deploy/TEST-0023/полнаяматрица/новыйRelease не входят.
+
+### Границы и приёмка плана
+
+Пользовательский результат TASK-0038 принят, TEST-0044 scopedPASS; полный TEST-0043 blocked только реальнойдвухигровойчастью. Усечённый48s HRTFraw не даёт нового полногоacoustic/perceptionPASS, naturalwind — наблюдение смеси. JVMexit0/forcedfalse, но wrapperexit1/successfalse из-за2knownBUG-0026 ERROR; клиентские3→4ERROR — теже3семейства/GeckoповторF3T. Firstpersongeometry/Realmплотность/BUG-0026/MP/LAN/полныйRelease сохраняют прежние статусы. TEST-0045planned до фактического исполнения; compilation/old-indexhook не заменяют commit/restore/push/stagedприёмку.
+
+Сейчас: конкретный21+6план и сыройпланbackup подготовлены, remote/source/provenance свереныread-only; независимый plan gate scopedPASS без материальных блокеров. Проверены exact21current raw/canonical/21backups,6docsubset/source176/204payload/deployed3/156evidenceSHA/10acceptedpreplan-docSHA/index/HEAD и узкие secretpatterns0. Working QUICK468/errors0, DOCS57/193/errors0, diffcheckPASS; назначениеReviewer completed, записи/runtime/сеть он не выполнял. План не подменяет будущий свежий executionfreeze/stagedhook/newcommitrestore/push. Staging/commit/push/fetch/newclone не выполнялись, игровыефайлы не менялись. Следующий шаг — принять проверенный план, затем выполнить freshexecution по нему.
+
 ## Результат сохранения TASK-0028–0030 — TASK-0031, 16 декабря 2026
 
 Основной C1 `64b1b3481bfe1effee8ae3125735ca0363e461c2` создан ordinaryGitcommit со штатнымhookPassed иопубликован ordinarypush origin main:main. Отдельныйlsremote 2026-12-16T05:59:55.791312+00:00 подтвердил remote=localC1/clean. Exact18tree/13docs+4source+trackedJar, parent9ec88f3/canonicalblobs/workingraw/protected974/C176/C3/Gitconfig сохранены. Реальный localclone безhardlinks восстановил974canonicalfiles и18штатныхfilteredcheckoutSHA, Jarraw aa858968…58f7e, workingCheckProject468/0/DOCS53/162/0 ичистыеsource/clone. Полныйbootstrap/.venv/runtime/новыйRelease/игра этим не проверялись.

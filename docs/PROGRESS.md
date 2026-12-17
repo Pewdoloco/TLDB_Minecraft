@@ -1,5 +1,94 @@
 # Текущее состояние разработки
 
+### TASK-0039
+
+- Status: in_progress
+- Source: Пользователь17декабря2026 принял точный21+6план и разрешил основнойкоммит21файл, проверкувосстановления, служебныйкоммит6документов и обаpush с подтверждениемremoteSHA.
+- Components: Git main/origin; audio2source/Development JAR31c6; связанные QA32–38 docs; existing hooks/checks/restoreclone
+- Related: TASK-0032, TASK-0033, TASK-0034, TASK-0035, TASK-0036, TASK-0037, TASK-0038, TEST-0043, TEST-0044, TEST-0045, BUG-0027, BUG-0028, INV-0002, INV-0006
+- Goal: Сохранить принятую Development-базу звука и согласованную техническую память в Git и подтвердить отправку двух коммитов в существующий origin.
+- Scope: Разрешены C1exact21paths (18docs+2source+tracked31c6JAR), C2exact6docs внутри21 и два ordinarypush origin main:main. Новых игровых изменений/build/deploy/runtime/Release/rawQA/Gitconfig/AGENTS нет; только согласованные Gitоперации и шесть bookkeepingdocs доfreeze.
+- Acceptance: Точный состав/связи/31c6provenance/source176/2payloaddelta, actuallocal=remote и snapshots подтверждены; независимый composition/privacy gate, freshbackup/bundle, штатные staged/nativehooks, C1restoreclone/canonicalfilters и два подтверждённых push/clean; ограничения rawQA/MP/Release сохранены.
+- Result: Freshbackup21/rawindex/HEAD/status и verifiedbefore.bundle готовы в scratch/checkpoint-audio. Actualmain=remote4e15887/indexempty;978protectedworkingSHA/source176/3installed31c6/156frozenevidenceSHA/QA570/settings241/after626/protectedgame прежние. Старыйplan snapshot совпал. Freshcompositiongate ожидается; stage/commit/restoreclone/push ещё не выполнялись, TEST-0045planned до фактическойприёмки.
+
+### TASK-0038
+
+- Status: done
+- Source: Пользователь 17 декабря 2026 принял план постоянной установки исправлений звука в Development, адресных проверок и независимого review.
+- Components: Development JAR mods_local/client/server; OpenAL HRTF; DeepEarHushMixin; QA smoke_skel
+- Related: TASK-0037, TEST-0044, BUG-0027, BUG-0028, DEC-0014, DEC-0015, INV-0001, INV-0002, INV-0006, INV-0009
+- Goal: Постоянно установить проверенный HRTF+HUSH кандидат31c6832d…f1843 и проверить установленную Development-базу.
+- Scope: Ровно три JAR; свежие offline QA/settings snapshots, адресный smoke и независимый Reviewer. Исходники/баланс/основной мир/Release/индекс/commit/push не изменять; предыдущие dirty edits сохранять.
+- Acceptance: Provenance/source/payload совпали, три raw backups и безопасный rollback, новый runtime/реальный клиент/фактический HRTF/HUSH MAIN-OFF-VOICE-MASTER/resource reload проверены; exact QA/settings restore и защищённые SHA подтверждены; независимое review и непроверенное записаны.
+- Result: Постоянные три JAR31c6 установлены, адресный TEST-0044 scopedPASS и exactQA/settings/protected cleanup подтверждены. Независимый final factual/doc gate scopedPASS без материальных блокеров. Серверный wrapperFAIL известного BUG-0026 и ограничение HRTFraw не скрыты; подробные результаты/числа/доказательства — modules/audio-and-hearing.md. MP/полныйRelease/commit/push открыты либо не выполнялись.
+
+### TASK-0037
+
+- Status: in_progress
+- Source: Пользователь 16 декабря 2026 поручил продолжить разработку согласно AGENTS.md и сначала предоставить план; следующий пункт HANDOFF / TASK-0009 после TASK-0036.
+- Components: OpenAL/HRTF; Sound Physics Remastered; AmbientSounds; DeepEar/VOICE; Simple Voice Chat; ATS/MinerSenses
+- Related: TASK-0009, TEST-0043, OBS-0010, OBS-0012, OBS-0016, OBS-0045, OBS-0046, OBS-0047, COMP-0006, INV-0001, INV-0002, INV-0006, INV-0009
+- Goal: Проверить оставшийся звуковой контур, начиная с причины исторического requested=true/actual=false HRTF на FiiO, раздельно оценить клиентский звук и серверный слух.
+- Scope: Последнее одиночное поручение завершено на QA-кандидате; последующая отдельная TASK-0038 выполнила его permanent Development rollout и адресный smoke. Полный TEST-0043 остаётся blocked только реальными двухигровыми сценариями; полная Release-приёмка отдельно. Основной мир/глобальные настройки/Git index/commit/push сохраняются.
+- Acceptance: Зафиксированы фактическое состояние OpenAL и границы HRTF A/B, отдельные результаты окклюзии/эмбиента/Уха/ATS; голос двух игроков не подменён синтетическим звуком; для игрового этапа подтверждены точное восстановление QA/settings и сохранность защищённых входов; неизвестное/непроведённое явно отмечено.
+- Result: Одиночная часть закрыта в проверенном объёме на HRTF+HUSH31c6: HRTF human OFF/ON, Ear MAIN/OFF, HUSH/возврат, VOICE mute/return, active/idle и held-RMB/ordinary zoom (OBS-0047); прежние occlusion/ambient/ATS и адресная регрессия не повторялись. OFF слуховой PASS относится к тихому повтору, исходный неоднозначный bell-микс сохранён. Fresh QA570/settings241/C3 exact restored, protected/source/HEAD/index прежние, Java0/pending0; world_after600. JVMexit0, wrapper1 из-за2known-family BUG-0026 ERROR; ошибки/ограничения не скрыты. Полный TEST-0043 blocked только реальными двухигровыми сценариями: речь/молчание/near-far-wall/ATS со сменой ролей/голос при Ухе/owner-only exclusion/двухклиентский LAN. Другие hardware/форматы и полная Release-приёмка — ограничения либо отдельная работа; последующий permanent rollout и адресный smoke — TASK-0038. Финальный независимый factual/doc gate scopedPASS без материальных блокеров. [Конечная матрица и доказательства](modules/audio-and-hearing.md#obs-0047).
+
+### TASK-0036
+
+- Status: done
+- Source: Пользователь 16 декабря 2026 принял план полного рейса поезда и поручил TASK-0036 / TEST-0042.
+- Components: RailwayCouplings/Links/Locomotive/Armor/Ram; клиентские J/HUD; dedicated QA smoke_skel
+- Related: TASK-0009, TEST-0042, OBS-0011, COMP-0008, INV-0001, INV-0002, INV-0006, INV-0009
+- Goal: Проверить текущий поезд в полном рейсе с грузом/пассажиром, станцией, уклоном, препятствиями и сохранением.
+- Scope: Существующая Development-база и QA-мир с новым полным снимком; временная сцена/наблюдение/точное восстановление. Механики/JAR/основной мир/Release/Git index/commit/push не изменять. Существующие незакоммиченные результаты сохранять.
+- Acceptance: Раздельные доказательства рейса, управления/HUD, брони/мобов, restart/unload и сохранности груза; непроверенное явно; штатная остановка и точное восстановление мира/settings/защищённых SHA.
+- Result: TEST-0042 scoped PASS:29PASS/1дополнительныйINCONCLUSIVE. Рейс4вагонов/груз32/разгрузка/пассажирJ/HUD, уклон/одиночныйповорот, активнаязащитасоседнихповоротов, paid/creativeброня, обычное препятствие/таран/повторныйурон, restart/fullunload и разрыв подтверждены. Partial-проба не получила отсутствующую сущность: зарегистрированный нетикающий rear остаётся ограничением, не PASS ожидания missing-cart. Дваruntime success=true/errors=[]/exit0/propsrestore/mainmetadata; exact QA570/after571/client241/protected SHA/process0 PASS. Клиентские старые3ERROR/3missing-model сохранены, новых в сравниваемыхсемействах нет. Код/JAR/механики/Release/индекс/HEAD/commit/push не менялись. [Матрица, доказательства и ограничения](modules/railway-journey.md), OBS-0042. TASK-0009/LAN/Release/остальная очередь открыты.
+
+### TASK-0035
+
+- Status: done
+- Source: Пользователь16декабря2026 спросил о критичности BUG-0025/0026 и поручил исправить их, если исправление необходимо.
+- Components: Оценка серьёзности Realm enclosure и Philips Ruins attachment ERROR по проверенным результатам
+- Related: TASK-0034, TEST-0041, BUG-0025, BUG-0026, OBS-0041, INV-0001, INV-0006, INV-0007
+- Goal: Определить необходимость обязательного исправления без необоснованного изменения генерации/совместимости.
+- Scope: Оценка текущих доказательств и обновление памяти. Условие пользователя о необходимом исправлении не признано выполненным: критического/требующего срочной правки поведения не подтверждено; код/баланс/runtime/развёртывание не меняются.
+- Acceptance: Для каждого случая указаны наблюдаемое влияние, ограничение уверенности и решение о необходимости исправления; открытые дефекты/ERROR и неполная приёмка не скрыты.
+- Result: Оба случая некритичны в проверенной области. BUG-0026 — установленный ERROR совместимости при структурном создании, но конкретные рамка/clock/координаты/поворот сохранены; crash/save corruption/loss не подтверждены. BUG-0025 — одна скрытая находка, допускаемая текущими фильтрами; требования обязательной видимости всех останков нет, необходимость менять частоту/ниши не доказана. Обязательного исправления сейчас нет. Оба BUG остаются reported, TEST-0040 blocked сохраняется; возможный будущий compatibility-патч рассматривается как отдельный технический долг перед Release, без подавления ERROR и без объявления текущего лога чистым. Игровые файлы/JAR/миры/индекс/commit/push не изменялись, новых игровых проверок нет; основание — TEST-0041. Документационная проверка:55документов/174записи/0ошибок, git diff --check PASS.
+
+
+### TASK-0034
+
+- Status: done
+- Source: Пользователь16декабря2026 поручил приступить к адресной диагностике найденных проблем TASK-0033, аннотация2c0511d5-8827-48ba-8430-1aa4941edf03.
+- Components: Realm worldgen; кальцит/аметист и cave_skeletons; BlockAttachedEntity/structure entity NBT; локальные JAR/сохранённые QA-доказательства
+- Related: TASK-0033, TEST-0040, TEST-0041, OBS-0040, OBS-0041, BUG-0025, BUG-0026, OBS-0015, BUG-0003, INV-0001, INV-0002, INV-0006, INV-0007
+- Goal: Установить причину enclosure и источник BlockAttachedEntityERROR настолько, насколько позволяют первичные локальные данные; отделить доказанные причины от гипотез.
+- Scope: Адресное чтение bytecode/ресурсов установленных модов и сохранённого world_after; одноразовая read-only оснастка в scratch/qa/realm-diagnostics. Правила/баланс/JAR/миры/runtime/Release/Gitindex/commit/push не менять; завершённые scenes/guards/1536матрицу/TEST-0023 не повторять.
+- Acceptance: Прослежены пути генерации/сериализации, найденные источники связаны с конкретными файлами/координатами/условиями; причины подтверждены первичными данными либо явно остаются гипотезами; результаты/ограничения и предлагаемый узкий следующий шаг сохранены, защищённые SHA/Git прежние.
+- Result: TEST-0041 static/offlinePASS: среди6905NBT74JAR найден единственный старый Tile[7,-56,83] в Philips Ruins walkway3, совпавший с фактическим lost_soul_dungeon piece и сохранившейся рамкой/clock. BUG-0026diagnosed/reported; Realm к ERROR не относится. BUG-0025reported: оба источника dungeon_crawler допускают закрытуюодноячейку,5JSON-model casesPASS; exactoriginalorder неизвестен, native replay не выполнялся. Старые80receiptSHA, archive666/QA570/main6781 и защищённые SHA совпали. Никаких игровых исправлений/runtime/commit/push. [Цепочка/ограничения/следующие узкие предложения](modules/realm-natural.md#адресная-диагностика-task-0034--test-0041), OBS-0041.
+
+### TASK-0033
+
+- Status: done
+- Source: Пользователь 16 декабря 2026 поручил продолжить разработку согласно AGENTS.md, сначала предоставить план; следующий незакрытый пункт TASK-0009 / BACKLOG после TASK-0032.
+- Components: Realm RPG Fallen Adventurers; естественная генерация новых чанков; tldb_core; существующий QA-мир smoke_skel
+- Related: TASK-0009, OBS-0015, BUG-0003, TEST-0008, TEST-0040, OBS-0040, INV-0001, INV-0002, INV-0006, INV-0007
+- Goal: Измерить текущую естественную плотность останков и проверить соответствие размещения окружению без изменения генерации и лута.
+- Scope: Пользователь принял план TEST-0040 и разрешил исполнение. Текущее исполнение — новые чанки существующего QA-мира с новым полным снимком, естественная генерация, локальный подсчёт и клиентские наблюдения, штатное завершение и точное восстановление. Основной мир, старые чанки, игровые настройки, JAR, Release и Git index/commit/push не изменять.
+- Acceptance: Зафиксированы входы/seed/новизна чанков, заранее выбранные области и знаменатели плотности; результаты подсчёта и визуального осмотра разделены, ошибки/редкие непопавшие варианты явно обозначены, восстановление подтверждено SHA. Числовой норматив плотности не придумывать; оценка желаемой редкости остаётся отдельным решением пользователя по результатам.
+- Result: QA-этап выполнен: все1536corechunk full,1512останков/минимум26точных камер,12nativeF2,11мест с успешными native block conditions,10визуальныхPASS/одинскалковыйI/одинenclosureOBS. Все1512позиций/states/биомов и сводки прежние после осмотра. TEST-0040 blocked для полной приёмки: неизвестная причина6solid enclosure и одного BlockAttachedEntityERROR, целевой норматив плотности не утверждён. Runtime01overallfalse/02true, обаnormalstop/exit0/propsrestore/mainmetadata; exactworld570/after666/client241/protected SHA PASS, процессы/порт0. Source/JAR/правила/Gitindex не менялись, коммит/push не создавались. [Полный отчёт, выборка и ограничения](modules/realm-natural.md), OBS-0040.
+
+### TASK-0032
+
+- Status: done
+- Source: Пользователь 16 декабря 2026 поручил продолжение, затем принял план TASK-0032 и разрешил исполнение TEST-0039; ограниченный этап TASK-0009 / BACKLOG, пункт 6.
+- Components: Ванильные сундуки; tldb_ru; GeForceLegend’s 3D Default; EMF/Respackopts; установленный клиент Development
+- Related: TASK-0009, TEST-0039, OBS-0039, OBS-0016, INV-0001, INV-0002, INV-0006
+- Goal: Проверить уже установленное возвращение ванильных сундуков при сохранении остальных моделей и ресурсов сборки.
+- Scope: Пользователь принял план и разрешил исполнение TEST-0039: сверка клиентских ресурсов/приоритета паков/EMF с исходными настройками, адресные игровые наблюдения на существующем QA-стенде с новым снимком и точным восстановлением. Realm RPG, поезд, звук, шейдерный подбор и изменение механик относятся к отдельным этапам.
+- Acceptance: TEST-0039 содержит раздельные результаты формы/текстуры/анимации и работоспособности всех пяти вариантов сундуков; подтверждены контрольные 3D-модели, сохранность после reload/повторного входа и точное восстановление QA/клиентских настроек. Ошибки и непроверенное названы явно. При необходимости изменения межмодовой совместимости обязателен независимый Reviewer по SUBAGENTS; диагностика не разрешает самовольное исправление защищённых областей.
+- Result: TEST-0039 scopedPASS: пять вариантов сундуков/GUI/крышек, dry после F3+T, reconnect shape5/GUI1/NBT7 подтверждены; 37 nativeF2/10nativechecks/87receiptSHA. Факел/фонарь 3D от первого лица, Ухо — иконка/3D от третьего; first-person Уха/обычной трубы I без установленной причины. Вода на первом участке и неудачный selective drain сохранены; dry V2 отдельно. Runtime normalstop true/errors[]/exit0/forcedfalse, exactrestore570/after571/client241, main6781/config175/mods74+108/packs5/source176/resources180/AGENTS/properties прежние, Java/runner/port0. Аудит v1 ошибочно счёл historical backup активным recovery, v2 PASS с его прежним SHA; исходный отказ сохранён. [Отчёт, ограничения и доказательства](modules/vanilla-chests.md). Source/JAR/resources/build/deploy/Release/Git index/commit/push не менялись; TASK-0009/Realm RPG/поезд остаются открыты.
+
 ### TASK-0031
 
 - Status: done
